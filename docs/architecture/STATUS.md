@@ -1,8 +1,32 @@
 # Roadmap status
 
-**Current phase: 9 — the studio: the screen that prepares the show**
-([ADR-030](ADR-030-the-studio.md)). Planned with Fabiano on 2026-11-10 and corrected by him the
-same day: two screens, one to prepare the show and one to play it.
+**Current phase: 10 — the sound, with what is already on the machine**
+([ADR-031](ADR-031-the-sound.md)). The songs got better faster than the band did. Nothing is
+installed: Live Lite's own devices and GarageBand's library. One change at a time, each heard
+before the next.
+
+## Phase 10 exit criteria
+
+[ADR-031](ADR-031-the-sound.md). One stage, one listen, one verdict quoted verbatim.
+
+- [x] **A. The guitar is hard-picked in a chorus.** Built and measured 2026-11-11
+      (`phase-10-findings.md` §1): 83.2% of a chorus's ringing notes, from 6.7%, n = 47 424.
+      A first listen was confounded by a doubled preset; heard in its place on 2026-11-12,
+      together with B: *"Track 5 soa muito bem."*
+- [x] **B. The bass and the kit are not dry.** A Compressor and a Saturator in each preset
+      (§2). Lite runs both. Heard with A; what each adds alone is not known.
+- [ ] **C. A mix, as code:** faders and sends in `session.toml`, the main track's devices
+      checked by name.
+- [ ] **D. A second guitar that is a second guitar.**
+- [ ] **E. A kit that is played:** a ride in the chorus, ghost notes, fills on the toms.
+- [ ] **F. A lead with a voice.**
+- [ ] **Nothing is installed**, and nothing regresses: suite, `ruff`, `mypy` clean.
+
+## Phase 9 — shipped as V2, two criteria open
+
+**The studio: the screen that prepares the show** ([ADR-030](ADR-030-the-studio.md)). Planned
+with Fabiano on 2026-11-10 and corrected by him the same day: two screens, one to prepare the
+show and one to play it.
 
 V1 has a stage and no studio. This phase builds the other room: what kind of song, when the
 songwriter writes it, which songs play and in what order, all from one screen. The songwriter

@@ -74,10 +74,18 @@ CORE_LIBRARY: Final = Path("Contents/App-Resources/Core Library")
 RACK_TEMPLATE: Final = Path("Racks/Instrument Racks/Guitar/Guitar Electric Clean.adg")
 SATURATOR_TEMPLATE: Final = Path("Devices/Audio Effects/Saturator/Analog Clip.adv")
 EQ_TEMPLATE: Final = Path("Devices/Audio Effects/EQ Three/Hi.adv")
+COMPRESSOR_TEMPLATE: Final = Path("Devices/Audio Effects/Compressor/Generic Compressor.adv")
 
 # A muted chug is written at most around 82 and a ringing strum at least around 75; the band
 # clamps both to this split (`engines.guitar.articulated`), so it moves a few notes, never many.
 DEFAULT_PALM_MUTE_BELOW: Final = 80
+# Where the hard-picked ringing note begins (ADR-031). The band writes a ringing strum at
+# 87 in a bridge and at 100 in a chorus, ten more on the beat (`engines/guitar.py`), and the
+# humaniser moves each by up to 12. Logic's own proportions put the hard pick at 122, which
+# only the last chorus's accents reached: every chorus heard in Phase 8 was soft-picked. At 98
+# a chorus is mostly hard-picked and a bridge mostly soft, and a strum near the line takes
+# either sample, which is also what keeps a run of eighths from being one sample repeated.
+DEFAULT_HARD_FROM: Final = 98
 # GarageBand's samples peak near 0 dBFS, and a power chord is three of them: 12 dB of room
 # keeps the chord out of clipping before the Saturator, which is where the drive belongs. The
 # sustain and the velocity's pull on the volume are the template's, which the Strat was
@@ -135,6 +143,43 @@ CABINET: Final = (
 
 
 @dataclass(frozen=True)
+class Squeeze:
+    """A compressor: how loud a note gets before it is held back, and how hard.
+
+    `threshold_db` becomes the amplitude Live stores. `attack_ms` is how long the start of a
+    note is let through untouched, which is where a drum's hit and a pick's click are.
+    """
+
+    threshold_db: float
+    ratio: float
+    attack_ms: float
+    release_ms: float
+
+
+@dataclass(frozen=True)
+class Grit:
+    """A little Saturator: harmonics that let a low note be heard on a small speaker."""
+
+    pre_drive_db: float
+    post_drive_db: float
+
+
+# The bass and the kit were dry through all of Phase 8 (ADR-031). Both are starting points,
+# to be moved by ear in Live, as the guitars' drive was.
+#
+# The bass is evened out first and then given some grit: a picked bass jumps between notes,
+# and a rock bass is the one part that must not. The grit comes after, so it is the same on a
+# quiet note and a loud one.
+BASS_SQUEEZE: Final = Squeeze(threshold_db=-20.0, ratio=4.0, attack_ms=12.0, release_ms=120.0)
+BASS_GRIT: Final = Grit(pre_drive_db=8.0, post_drive_db=-6.0)
+# The kit is squeezed with a slow attack, which lets each hit through and pulls up what rings
+# after it: the room, the shell, the tail of a cymbal. That is most of what makes a sampled
+# kit sound played in one place. Then a touch of grit holds the loudest hits together.
+KIT_SQUEEZE: Final = Squeeze(threshold_db=-18.0, ratio=3.0, attack_ms=25.0, release_ms=90.0)
+KIT_GRIT: Final = Grit(pre_drive_db=4.0, post_drive_db=-3.0)
+
+
+@dataclass(frozen=True)
 class Source:
     name: str
     # Under `LOGIC_INSTRUMENTS`.
@@ -173,6 +218,7 @@ class Templates:
     rack: str
     saturator: str
     eq: str
+    compressor: str
 
 
 class NotOnThisMacError(RuntimeError):
@@ -184,13 +230,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     families = list(dict.fromkeys(args.only or FAMILIES))
     try:
         split = args.palm_mute_below or _split_from(args.session)
+        hard = args.hard_from
         templates = None if args.dry_run else _templates(args.live)
         for family in families:
             for source in FAMILIES[family]:
                 instrument = _instrument(source)
-                parts = _parts(family, instrument, split)
+                parts = _parts(family, instrument, split, hard)
                 if args.dry_run:
-                    heading = _heading(family, split)
+                    heading = _heading(family, split, hard)
                     sys.stdout.write(_table(source, instrument, parts, heading))
                     continue
                 assert templates is not None
@@ -222,6 +269,13 @@ def _parse(argv: Sequence[str] | None) -> argparse.Namespace:
         default=None,
         help=f"the velocity split (default: session.toml's, else {DEFAULT_PALM_MUTE_BELOW})",
     )
+    parser.add_argument(
+        "--hard-from",
+        type=int,
+        default=DEFAULT_HARD_FROM,
+        help="the velocity the guitar's hard-picked ringing note begins at "
+        f"(default: {DEFAULT_HARD_FROM}, where the band writes a chorus)",
+    )
     parser.add_argument("--session", type=Path, default=DEFAULT_SESSION)
     parser.add_argument("--user-library", type=Path, default=USER_LIBRARY)
     parser.add_argument(
@@ -242,38 +296,48 @@ def _templates(live: Path | None) -> Templates:
     apps = [live] if live else sorted(Path("/Applications").glob("Ableton Live 12*.app"))
     for app in apps:
         library = app / CORE_LIBRARY
-        paths = [library / RACK_TEMPLATE, library / SATURATOR_TEMPLATE, library / EQ_TEMPLATE]
+        paths = [
+            library / RACK_TEMPLATE,
+            library / SATURATOR_TEMPLATE,
+            library / EQ_TEMPLATE,
+            library / COMPRESSOR_TEMPLATE,
+        ]
         if all(path.is_file() for path in paths):
-            rack, saturator, eq = (gzip.decompress(p.read_bytes()).decode("utf-8") for p in paths)
-            return Templates(rack=rack, saturator=saturator, eq=eq)
+            rack, saturator, eq, compressor = (
+                gzip.decompress(p.read_bytes()).decode("utf-8") for p in paths
+            )
+            return Templates(rack=rack, saturator=saturator, eq=eq, compressor=compressor)
     raise NotOnThisMacError(
         "Could not find Live 12 in /Applications with the Core Library presets this import "
         f"copies its shape from ({RACK_TEMPLATE.name}, {SATURATOR_TEMPLATE.name}, "
-        f"{EQ_TEMPLATE.name}). Pass --live with Live's .app."
+        f"{EQ_TEMPLATE.name}, {COMPRESSOR_TEMPLATE.name}). Pass --live with Live's .app."
     )
 
 
-def _parts(family: str, instrument: ExsInstrument, split: int) -> tuple[Part, ...]:
+def _parts(family: str, instrument: ExsInstrument, split: int, hard: int) -> tuple[Part, ...]:
     if family == "guitar":
-        return guitar_parts(instrument, split)
+        return guitar_parts(instrument, split, hard)
     if family == "bass":
         return multisample_parts(instrument, BASS_OCTAVE_DOWN)
     return kit_parts(instrument)
 
 
 def _presets(family: str, source: Source, templates: Templates) -> tuple[Preset, ...]:
-    """A guitar once per drive; a bass and a kit once, dry."""
+    """A guitar once per drive; a bass and a kit once, each with its own chain (ADR-031)."""
     if family == "guitar":
         return tuple(
             Preset(source.name + drive.suffix, GUITAR_VOICE, _effects(drive, templates))
             for drive in DRIVES
         )
-    return (Preset(source.name, BASS_VOICE if family == "bass" else KIT_VOICE, ()),)
+    if family == "bass":
+        chain = _dynamics(BASS_SQUEEZE, BASS_GRIT, templates)
+        return (Preset(source.name, BASS_VOICE, chain),)
+    return (Preset(source.name, KIT_VOICE, _dynamics(KIT_SQUEEZE, KIT_GRIT, templates)),)
 
 
-def _heading(family: str, split: int) -> str:
+def _heading(family: str, split: int, hard: int) -> str:
     if family == "guitar":
-        return f"palm mute below velocity {split}"
+        return f"palm mute below velocity {split}, hard pick from {hard}"
     if family == "bass":
         return "an octave below GarageBand's keys, the low E on 28"
     return "each piece on the note the band writes"
@@ -355,6 +419,41 @@ def _effects(drive: Drive, templates: Templates) -> tuple[Effect, ...]:
     )
     cabinet = Effect(template=templates.eq, name="Cabinet", settings=CABINET)
     return (saturator, cabinet)
+
+
+def _dynamics(squeeze: Squeeze, grit: Grit, templates: Templates) -> tuple[Effect, ...]:
+    """A compressor and then a little Saturator, every knob of both set.
+
+    Every knob, because a template keeps whatever is not set (phase-8-findings §4): this one's
+    own threshold is 21 dB down at 2:1, and its Saturator colours the sound.
+    """
+    compressor = Effect(
+        template=templates.compressor,
+        name="Squeeze",
+        settings=(
+            # Live stores the threshold as an amplitude: 1 is 0 dB.
+            ("Threshold", f"{10 ** (squeeze.threshold_db / 20):.6g}"),
+            ("Ratio", f"{squeeze.ratio:g}"),
+            ("Attack", f"{squeeze.attack_ms:g}"),
+            ("Release", f"{squeeze.release_ms:g}"),
+            # Makeup gain by the device, so squeezing harder does not also mean quieter.
+            ("GainCompensation", "true"),
+            ("Gain", "0"),
+            ("DryWet", "1"),
+        ),
+    )
+    saturator = Effect(
+        template=templates.saturator,
+        name="Grit",
+        settings=(
+            ("PreDrive", f"{grit.pre_drive_db:g}"),
+            ("Type", MEDIUM_CURVE),
+            ("PostDrive", f"{grit.post_drive_db:g}"),
+            ("PreDcFilter", "true"),
+            ("Oversampling", "true"),
+        ),
+    )
+    return (compressor, saturator)
 
 
 def _roots_in_order(parts: Sequence[Part]) -> dict[ExsZone, int]:

@@ -40,7 +40,9 @@
   - `ADR-030-the-studio.md` — Phase 9: a second screen, where the show is prepared. What kind
     of song, when the songwriter writes, which songs play and in what order; styles as files;
     the songwriter's model as configuration.
-- `phase-0-findings.md` … `phase-9-findings.md` — what the measurements and the
+  - `ADR-031-the-sound.md` — Phase 10: the sound, with nothing installed. One change at a
+    time, each heard before the next: the hard pick, a chain for the bass and the kit, a mix.
+- `phase-0-findings.md` … `phase-10-findings.md` — what the measurements and the
   integrations actually met, as opposed to what ADR-000 assumed.
 
 ADR format: context, decision, rejected alternatives, consequences.

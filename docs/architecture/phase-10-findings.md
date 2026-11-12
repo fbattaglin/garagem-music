@@ -1,0 +1,105 @@
+# Phase 10 findings
+
+## 1. The hard pick, where a chorus is (stage A)
+
+**Found by reading the import's own table.** `import_garageband.py --dry-run` printed the
+Strat's ringing layers as soft 80–121 and hard 122–127. `engines/guitar.py` writes a ringing
+strum at 48 + 13 × `dyn`: 87 in a bridge, 100 in a chorus, ten more on the beat. Every chorus
+heard in Phase 8, and every song written in the studio, was soft-picked.
+
+**Built:** `--hard-from`, default 98. Soft 80–97, hard 98–127.
+
+**Measured**, over 40 arranged songs, as the share of ringing guitar notes that reach the hard
+pick:
+
+| Section | Ringing notes | Before | After |
+|---|---|---|---|
+| chorus | 47 424 | 6.7% | 83.2% |
+| bridge | 23 424 | 0.0% | 27.6% |
+| solo | 5 952 | 0.0% | 27.5% |
+
+A strum near the line now takes either sample, as the humaniser moves it, so a run of eighths
+is no longer one sample repeated.
+
+**Checked before the listen:** the Set saved at 20:03 holds both presets with the new layers
+(18 muted zones at 1–79, 20 soft at 80–97, 20 hard at 98–127), and Live's log has no refused
+preset.
+
+**Heard, 2026-11-11**, in "Smoking and Driving", a song Fabiano had heard twice that day with
+the soft pick: *"Melhorou. Achei o som bem bom."*
+
+**The verdict is on two changes, and only one was meant.** The check above counted the Set's
+velocity layers and did not read its device tree. Read an hour later, the Set saved at 20:03
+has GTR's new preset dropped *inside* the old rack instead of in its place:
+
+```
+GTR   rack › rack › samples, Drive, Cabinet › Drive, Cabinet     (the chain, twice)
+GTR 2 rack › samples, Drive Heavy, Cabinet                       (as built)
+```
+
+So the first guitar was heard through 15 dB of drive twice and the cabinet's cut twice (lows
+12 dB down, highs 30 dB down), on top of the hard pick. Whether he liked the hard pick, the
+second drive or both is not known. Stage A is heard again with the preset in its place; if
+that sounds weaker, a second drive stage is something the import can build on purpose.
+
+**What the check now does:** it prints the device tree of every track that was changed, and
+compares its shape with the preset file's, before a listen is asked for.
+
+## 2. The bass and the kit get a chain (stage B)
+
+**Built:** in each preset, a Compressor and then a Saturator, every knob that matters set
+rather than inherited from the template.
+
+| | Threshold | Ratio | Attack | Release | Then |
+|---|---|---|---|---|---|
+| Bass | −20 dB | 4:1 | 12 ms | 120 ms | Saturator, 8 dB in, 6 dB out |
+| Kit | −18 dB | 3:1 | 25 ms | 90 ms | Saturator, 4 dB in, 3 dB out |
+
+The presets are rebuilt in the User Library and their settings were read back from the files.
+They are not in the Set yet: each has to be dragged onto its track.
+
+**A listen that heard nothing new, 2026-11-11.** Fabiano listened and said *"Soou melhor."*
+The Set saved at 21:28, a minute before, still holds the bass and the kit as single racks of
+85 Simplers with no device after them: the dry presets. Nothing had changed between that
+listen and the one before it, so the sentence is not a verdict on this stage. The instruction
+was the fault: "drag onto the track's name" had already put one preset in the wrong place.
+
+**Lite runs the Compressor.** The Set saved at 21:45 has, on BASS and on DRUMS, one rack
+holding the samples, then `Compressor2` "Squeeze" and `Saturator` "Grit", both on. GTR is one
+rack again: samples, Drive, Cabinet, once. Live's log names no preset.
+
+**Heard, 2026-11-12**, in "Smoking and Driving", with stages A and B both in their place:
+*"Track 5 soa muito bem."* He was asked two questions, the guitar against the doubled drive
+and the rhythm section against the dry one, and answered neither apart. So: the sound as
+built is approved, the doubled drive is not missed, and what each stage adds alone is not
+known. A and B close on that.
+
+## 3. "Repetitivas e até juvenil": the arena style, as it was worded
+
+In the same message: *"as duas composicoes que fiz do estilo 'arena' soam muito repetitivas e
+até juvenil. Minha expectativa seria algo mais foo fighters."* This is the songwriter's
+direction, not the sound, and it reads off the bake. Next to the desert song he approved:
+
+| | arena ("Untitled 1") | desert ("Smoking and Driving") |
+|---|---|---|
+| Key, chords | C# major: I–vi–IV–V, IV–V–I–I | F# minor: i–i–VI–VII |
+| Bass | the root on every eighth, in verse, chorus and solo | a syncopated riff with the flat seventh |
+| Guitar, chorus | every eighth, all eight bars | the riff's rhythm |
+
+`styles/arena.toml` had asked for exactly this: "the bass holds the root", "simple chords",
+"a melody a crowd could sing back after hearing it once". And a major key takes the floor's
+major charts, of which I–vi–IV–V is one.
+
+**Changed:** the direction asks for a two-bar riff that moves and pushes, a chorus on the
+riff's rhythm, halves of a section that differ, a melody that is urgent rather than
+singable; the palette is minor only. Songs already baked are not touched.
+
+**Heard, 2026-11-12.** He composed his second arena song again ("Bubble Bath", sketched before
+the change and so still in G# major, I–vi–IV–V) and said: *"Gostei dos improvements."* What the
+songwriter wrote this time: a two-bar bass riff on the root, the seventh, the fifth and the
+third with pushes on slots 4, 7 and 12, the guitar on that rhythm in verse and chorus, accents
+off the beat, and bars 5–8 adding to bars 1–4. The words did it; the minor palette was not
+part of what he heard.
+
+**Not fixed here:** the floor's charts are diatonic, so the borrowed chords that style lives
+on in a major key (flat VI, flat VII) cannot be asked for. That is Phase 11's.

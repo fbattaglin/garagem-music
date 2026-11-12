@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from itertools import pairwise
 
+import pytest
 from exs_bytes import Sample, Zone, exs
 from hypothesis import given
 from hypothesis import strategies as st
@@ -232,3 +233,36 @@ def test_layers_that_met_still_meet_once_rescaled(edges: list[int], low: int, wi
 
 def test_pitches_are_named_with_middle_c_as_c4() -> None:
     assert [note_name(p) for p in (28, 40, 60, 69)] == ["E1", "E2", "C4", "A4"]
+
+
+# ----------------------------------------------- the hard pick, where a chorus is (ADR-031)
+
+
+def test_logics_own_proportions_put_the_hard_pick_out_of_a_chorus_reach() -> None:
+    """Why `hard_from` exists: 114 of 127 in Logic becomes 122 in a band that starts at 80."""
+    hard = [p for p in guitar_parts(a_strat(), 80) if p.name.endswith("main hard")]
+    assert {p.vel_lo for p in hard} == {122}
+
+
+@pytest.mark.parametrize("split", [60, 80, 97])
+def test_given_a_line_the_soft_pick_runs_up_to_it_and_the_hard_pick_from_it(split: int) -> None:
+    parts = guitar_parts(a_strat(), split, 98)
+    soft = [p for p in parts if p.name.endswith("main soft")]
+    hard = [p for p in parts if p.name.endswith("main hard")]
+    assert soft and hard
+    assert {(p.vel_lo, p.vel_hi) for p in soft} == {(split, 97)}
+    assert {(p.vel_lo, p.vel_hi) for p in hard} == {(98, 127)}
+    assert {(p.vel_lo, p.vel_hi) for p in parts if "mute" in p.name} == {(1, split - 1)}
+
+
+def test_with_the_line_moved_every_key_and_velocity_still_plays_exactly_one_sample() -> None:
+    parts = guitar_parts(a_strat(), 80, 98)
+    for key in range(36, 80):
+        for velocity in range(1, 128):
+            assert len(playing(parts, key, velocity)) == 1, (key, velocity)
+
+
+@pytest.mark.parametrize("hard_from", [80, 79, 128, 0])
+def test_a_hard_pick_at_or_under_the_palm_mute_or_past_the_top_is_refused(hard_from: int) -> None:
+    with pytest.raises(ValueError, match="hard_from"):
+        guitar_parts(a_strat(), 80, hard_from)

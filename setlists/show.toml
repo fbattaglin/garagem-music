@@ -78,3 +78,23 @@ seconds = 200
 seed = 46
 bpm = 138
 style = "arena"
+
+[[song]]
+title = "She likes to drink Aperol"
+key = 5
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 47
+bpm = 148
+style = "interlock"
+
+[[song]]
+title = "Bubble Bath"
+key = 8
+scale = "major"
+feel = "straight8"
+seconds = 200
+seed = 48
+bpm = 138
+style = "arena"

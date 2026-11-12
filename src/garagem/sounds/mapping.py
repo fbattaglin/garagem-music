@@ -58,18 +58,35 @@ class Part:
     root: int
 
 
-def guitar_parts(instrument: ExsInstrument, palm_mute_below: int) -> tuple[Part, ...]:
+def guitar_parts(
+    instrument: ExsInstrument, palm_mute_below: int, hard_from: int | None = None
+) -> tuple[Part, ...]:
     """Each key on one string; a palm mute under `palm_mute_below`, a ringing note at or over.
 
     The split is the one `engines.guitar.articulated` clamps every guitar note to on its way
     out, so a chug never reaches the ringing samples and a strum never the muted ones.
+
+    `hard_from` is where the hard-picked ringing note begins (ADR-031). Left out, the two
+    ringing layers keep Logic's proportions, which puts the hard one in the top six velocities
+    of the band: a player at Logic's keyboard reaches them, and a band that writes a chorus at
+    100 never does. Given, the soft layer runs up to it and the hard layer from it.
     """
     if not MIN_VELOCITY < palm_mute_below <= MAX_VELOCITY:
         raise ValueError(f"palm_mute_below must be in 2..127, got {palm_mute_below}")
+    if hard_from is not None and not palm_mute_below < hard_from <= MAX_VELOCITY:
+        raise ValueError(
+            f"hard_from must be above the palm mute's split ({palm_mute_below}) and at most "
+            f"{MAX_VELOCITY}, got {hard_from}"
+        )
     bands = {
         "Mute": (MIN_VELOCITY, palm_mute_below - 1),
         "Main": (palm_mute_below, MAX_VELOCITY),
     }
+    strengths = (
+        {}
+        if hard_from is None
+        else {" soft": (palm_mute_below, hard_from - 1), " hard": (hard_from, MAX_VELOCITY)}
+    )
     parts: list[Part] = []
     for zone in instrument.zones:
         if zone.group < 0:
@@ -86,7 +103,11 @@ def guitar_parts(instrument: ExsInstrument, palm_mute_below: int) -> tuple[Part,
         velocities = group_velocities(instrument, zone)
         if velocities is None:
             continue
-        vel_lo, vel_hi = rescale(*velocities, bands[articulation])
+        strength = _layer(zone) if articulation == "Main" else ""
+        if strength in strengths:
+            vel_lo, vel_hi = strengths[strength]
+        else:
+            vel_lo, vel_hi = rescale(*velocities, bands[articulation])
         if vel_lo > vel_hi:
             # A soft layer squeezed out of a band one velocity wide.
             continue

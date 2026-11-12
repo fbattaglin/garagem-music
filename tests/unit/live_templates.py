@@ -130,6 +130,22 @@ SATURATOR = """<?xml version="1.0" encoding="UTF-8"?>
 </Ableton>
 """
 
+COMPRESSOR = """<?xml version="1.0" encoding="UTF-8"?>
+<Ableton MajorVersion="5" MinorVersion="12.0_12402">
+  <Compressor2>
+    <UserName Value="Generic Compressor" />
+    <Threshold><Manual Value="0.08451673388" /></Threshold>
+    <Ratio><Manual Value="2" /></Ratio>
+    <Attack><Manual Value="10.0000029" /></Attack>
+    <Release><Manual Value="100" /></Release>
+    <Gain><Manual Value="0" /></Gain>
+    <GainCompensation><Manual Value="true" /></GainCompensation>
+    <DryWet><Manual Value="1" /></DryWet>
+    <Model><Manual Value="0" /></Model>
+  </Compressor2>
+</Ableton>
+"""
+
 EQ_THREE = """<?xml version="1.0" encoding="UTF-8"?>
 <Ableton MajorVersion="5" MinorVersion="12.0_12402">
   <FilterEQ3>

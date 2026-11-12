@@ -45,7 +45,10 @@ written to a file is in English.
 - `uv run python scripts/import_garageband.py` — rebuilds GarageBand's guitars, basses and Drum
   Kit Designer kits as Live 12 Lite presets in the User Library (ADR-029). Reads Apple's files,
   decodes with macOS's `afconvert`; downloads nothing, commits nothing. `--only guitar|bass|drums`,
-  `--dry-run` shows the zones; `--palm-mute-below` must match `session.toml`.
+  `--dry-run` shows the zones; `--palm-mute-below` must match `session.toml`. `--hard-from` is
+  where the guitar's hard pick begins (ADR-031); a test holds it where the band writes a chorus.
+  The bass and the kit come with a Compressor and a Saturator. A rebuilt preset must be dragged
+  onto its track again.
 - `uv run python scripts/probe_live.py` — walks every AbletonOSC address the adapter uses
   and reports what came back. Read-only; the cheapest place to find a wrong constant.
 - `uv run python scripts/install_abletonosc.py` — installs AbletonOSC into Live's Remote

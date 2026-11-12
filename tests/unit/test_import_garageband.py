@@ -16,7 +16,7 @@ from types import ModuleType
 
 import pytest
 from exs_bytes import Sample, Zone, exs
-from live_templates import EQ_THREE, RACK, SATURATOR
+from live_templates import COMPRESSOR, EQ_THREE, RACK, SATURATOR
 from test_sounds_audio import ramp
 from test_sounds_kit import kit_exs
 from test_sounds_mapping import bass_exs
@@ -74,7 +74,9 @@ def garageband(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(
         importer,
         "_templates",
-        lambda live: importer.Templates(rack=RACK, saturator=SATURATOR, eq=EQ_THREE),
+        lambda live: importer.Templates(
+            rack=RACK, saturator=SATURATOR, eq=EQ_THREE, compressor=COMPRESSOR
+        ),
     )
     return tmp_path / "User Library"
 
@@ -225,13 +227,12 @@ def test_without_a_declared_split_the_default_is_used(tmp_path: Path) -> None:
     assert importer._split_from(session) == importer.DEFAULT_PALM_MUTE_BELOW
 
 
-def test_a_kit_rings_out_dry_and_takes_its_dynamics_from_velocity(garageband: Path) -> None:
+def test_a_kit_rings_out_and_takes_its_dynamics_from_velocity(garageband: Path) -> None:
     """Drum Kit Designer's layers are normalised: a kit that ignored velocity, or cut a crash
     when its note ends, would play every hit the same and short."""
     importer.main(["--only", "drums", "--user-library", str(garageband)])
     preset = garageband / "Presets/Instruments/Instrument Rack/GARAGEM/GB SoCal Kit.adg"
     rack = ET.fromstring(gzip.decompress(preset.read_bytes()))
-    assert rack.find(".//Saturator") is None
 
     def manual(simpler: ET.Element, path: str) -> float:
         found = simpler.find(f"VolumeAndPan/{path}/Manual")
@@ -244,3 +245,48 @@ def test_a_kit_rings_out_dry_and_takes_its_dynamics_from_velocity(garageband: Pa
         assert manual(simpler, "VolumeVelScale") == 1.0
         assert manual(simpler, "Envelope/SustainLevel") == 1.0
         assert manual(simpler, "Envelope/ReleaseTime") == 60000.0
+
+
+def knob(device: ET.Element, name: str) -> str:
+    found = device.find(f"{name}/Manual")
+    assert found is not None, name
+    return found.get("Value", "")
+
+
+@pytest.mark.parametrize(
+    ("family", "preset", "threshold_db", "ratio", "attack_ms", "drive_db"),
+    [
+        ("bass", "GB Picked Rock Bass", -20.0, "4", "12", "8"),
+        ("drums", "GB SoCal Kit", -18.0, "3", "25", "4"),
+    ],
+)
+def test_the_bass_and_the_kit_are_squeezed_and_given_grit_in_that_order(
+    garageband: Path,
+    family: str,
+    preset: str,
+    threshold_db: float,
+    ratio: str,
+    attack_ms: str,
+    drive_db: str,
+) -> None:
+    """ADR-031: neither is dry any more, and every knob that matters is set, not inherited."""
+    importer.main(["--only", family, "--user-library", str(garageband)])
+    path = garageband / f"Presets/Instruments/Instrument Rack/GARAGEM/{preset}.adg"
+    rack = ET.fromstring(gzip.decompress(path.read_bytes()))
+    order = [e.tag for e in rack.iter() if e.tag in ("Compressor2", "Saturator", "FilterEQ3")]
+    assert order == ["Compressor2", "Saturator"]
+    squeeze = next(rack.iter("Compressor2"))
+    assert float(knob(squeeze, "Threshold")) == pytest.approx(10 ** (threshold_db / 20), rel=1e-4)
+    assert (knob(squeeze, "Ratio"), knob(squeeze, "Attack")) == (ratio, attack_ms)
+    assert knob(squeeze, "GainCompensation") == "true"
+    grit = next(rack.iter("Saturator"))
+    assert knob(grit, "PreDrive") == drive_db
+    assert knob(grit, "PreDcFilter") == "true"
+
+
+def test_the_guitars_chain_is_still_a_drive_and_a_cabinet(garageband: Path) -> None:
+    importer.main(["--only", "guitar", "--user-library", str(garageband)])
+    path = garageband / "Presets/Instruments/Instrument Rack/GARAGEM/GB Vintage Strat.adg"
+    rack = ET.fromstring(gzip.decompress(path.read_bytes()))
+    order = [e.tag for e in rack.iter() if e.tag in ("Compressor2", "Saturator", "FilterEQ3")]
+    assert order == ["Saturator", "FilterEQ3"]
