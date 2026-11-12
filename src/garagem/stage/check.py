@@ -159,8 +159,25 @@ def _session(path: Path, findings: list[Finding]) -> SessionSpec | None:
     return spec
 
 
+def _busy(exc: DawUnavailableError) -> Finding:
+    return Finding(
+        Level.FAIL,
+        LIVE,
+        f"cannot be reached: {exc}",
+        "close the other GARAGEM command talking to Live (the studio, a show, a sound check), "
+        "then run this again",
+        "live_busy",
+    )
+
+
 def _live(spec: SessionSpec | None, probes: Probes, findings: list[Finding], *, fix: bool) -> None:
-    daw = probes.connect()
+    try:
+        daw = probes.connect()
+    except DawUnavailableError as exc:
+        # The reply port is bound when the adapter is built, so a studio left open fails here,
+        # before there is anything to warm (found on 2026-11-12, as a traceback).
+        findings.append(_busy(exc))
+        return
     try:
         try:
             daw.warm()
@@ -176,16 +193,7 @@ def _live(spec: SessionSpec | None, probes: Probes, findings: list[Finding], *, 
             )
             return
         except DawUnavailableError as exc:
-            findings.append(
-                Finding(
-                    Level.FAIL,
-                    LIVE,
-                    f"cannot be reached: {exc}",
-                    "close the other GARAGEM command talking to Live (a jam, a sound check), "
-                    "then run this again",
-                    "live_busy",
-                )
-            )
+            findings.append(_busy(exc))
             return
         findings.append(Finding(Level.OK, LIVE, "answers"))
         try:

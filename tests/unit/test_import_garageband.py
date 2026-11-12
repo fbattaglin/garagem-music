@@ -121,9 +121,10 @@ def test_each_guitar_becomes_a_crunch_and_a_heavy_preset_and_each_bass_and_kit_o
     strat = sorted(p.name for p in (garageband / "Samples/GARAGEM/GB Vintage Strat").iterdir())
     assert strat == ["001 40.wav", "002 40.wav", "003 40.wav", "004 45.wav", "005 45.wav"]
     out = capsys.readouterr().out
-    assert "Drag GB Vintage Strat onto the GTR track" in out
-    assert "Drag GB Picked Rock Bass onto the BASS track's name." in out
-    assert "Drag GB SoCal Kit onto the DRUMS track's name." in out
+    assert "double-click GB Vintage Strat." in out
+    assert "double-click GB Warm Electric Heavy." in out
+    assert "double-click GB Picked Rock Bass." in out
+    assert "double-click GB SoCal Kit." in out
     assert "palm_mute_below = 80" in out
     assert out.rstrip().endswith("uv run python scripts/soundcheck.py")
 

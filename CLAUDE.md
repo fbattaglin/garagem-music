@@ -47,8 +47,8 @@ written to a file is in English.
   decodes with macOS's `afconvert`; downloads nothing, commits nothing. `--only guitar|bass|drums`,
   `--dry-run` shows the zones; `--palm-mute-below` must match `session.toml`. `--hard-from` is
   where the guitar's hard pick begins (ADR-031); a test holds it where the band writes a chorus.
-  The bass and the kit come with a Compressor and a Saturator. A rebuilt preset must be dragged
-  onto its track again.
+  The bass and the kit come with a Compressor and a Saturator. A rebuilt preset must be loaded
+  onto its track again: click the track's name, double-click the preset. Never drag.
 - `uv run python scripts/probe_live.py` — walks every AbletonOSC address the adapter uses
   and reports what came back. Read-only; the cheapest place to find a wrong constant.
 - `uv run python scripts/install_abletonosc.py` — installs AbletonOSC into Live's Remote

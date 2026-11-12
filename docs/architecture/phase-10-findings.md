@@ -132,3 +132,24 @@ he called good.
 **Not known:** what a send's 0.65 is in decibels. **Not built:**
 the check of the main track's devices by name. AbletonOSC reaches neither the main track nor
 a return, so that check has to read the saved Set file.
+
+## 5. A second guitar that is a second guitar (stage D)
+
+**Found:** nothing had to be built. The import has made "GB Warm Electric Heavy" since
+ADR-029, with the same three layers as the Strat (48 zones, hard pick from 98), and the double
+already plays the first guitar's timing mirrored (`engines/double.py`). What made the two
+guitars one was the sample: the same Strat on both sides, one with more drive.
+
+**Changed:** `session.toml` asks GTR 2 for "GB Warm Electric Heavy". This is also where
+*"um pouco mais raw nao seria problema"* (§4) is answered first. The import's closing
+instructions say click and double-click, since a drag is what doubled a chain in §1.
+
+**Beside it:** `garagem check` with the studio still open printed a traceback, because the
+reply port is bound when the adapter is built and only `warm()` was guarded. It is a finding
+now, with its fix.
+
+**Heard, 2026-11-12**, in "Smoking and Driving", after the Set was read (GTR 2: one rack,
+Warm Electric Heavy, Drive Heavy, Cabinet; KEYS at the new fader). Asked whether the chorus
+guitars were wider and dirtier and whether the organ could be heard: *"Guitarra mais suja e
+orgao mais alto."* Both changes are audible and neither is objected to. It is a description,
+not praise; he approved the song in the studio in the same sitting.

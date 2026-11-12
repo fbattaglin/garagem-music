@@ -535,17 +535,18 @@ def _next_steps(families: Sequence[str], split: int) -> str:
     roles: list[str] = []
     if "guitar" in families:
         steps += [
-            "Drag GB Vintage Strat onto the GTR track's name. Live swaps its instrument.",
+            "Click the GTR track's name once, then double-click GB Vintage Strat. Live swaps\n"
+            "     its instrument. Dragging can drop a preset inside the old one.",
             "If there is no GTR 2 yet: click GTR's name, press Cmd-D to duplicate it, and\n"
             "     rename the copy GTR 2 (Cmd-R). It must sit right under GTR.",
-            "Drag GB Vintage Strat Heavy onto GTR 2's name.",
+            "Click GTR 2's name, then double-click GB Warm Electric Heavy.",
         ]
         roles += ["guitar", "guitar_double"]
     if "bass" in families:
-        steps.append("Drag GB Picked Rock Bass onto the BASS track's name.")
+        steps.append("Click the BASS track's name, then double-click GB Picked Rock Bass.")
         roles.append("bass")
     if "drums" in families:
-        steps.append("Drag GB SoCal Kit onto the DRUMS track's name.")
+        steps.append("Click the DRUMS track's name, then double-click GB SoCal Kit.")
         roles.append("drums")
     steps.append("Save the Set (Cmd-S).")
     lines = ["", "In Live, with the Set open:"]

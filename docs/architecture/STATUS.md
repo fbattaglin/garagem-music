@@ -18,7 +18,8 @@ before the next.
 - [x] **C. A mix, as code.** Faders and sends in `session.toml`, Live's own room, mix
       compressor and limiter placed by hand (§4): *"A banda soa estar tocando em um studio."*
       Open inside it: the main track's devices are not checked by name.
-- [ ] **D. A second guitar that is a second guitar.**
+- [x] **D. A second guitar that is a second guitar.** GTR 2 plays GarageBand's other electric
+      (§5): *"Guitarra mais suja e orgao mais alto."*
 - [ ] **E. A kit that is played:** a ride in the chorus, ghost notes, fills on the toms.
 - [ ] **F. A lead with a voice.**
 - [ ] **Nothing is installed**, and nothing regresses: suite, `ruff`, `mypy` clean.

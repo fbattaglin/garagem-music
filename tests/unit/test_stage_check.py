@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -137,6 +138,18 @@ def test_a_closed_live_is_one_failure_and_the_rest_still_runs() -> None:
 def test_another_program_holding_the_port_is_named_as_such() -> None:
     daw = matching_daw(fail_with=DawUnavailableError("port taken"), fail_after=0)
     assert kinds(check(probes(daw))) == {"live_busy"}
+
+
+def test_a_port_taken_before_the_adapter_exists_is_a_finding_and_not_a_traceback() -> None:
+    """The studio left open: the reply port fails to bind when the adapter is built."""
+
+    def taken() -> FakeDawAdapter:
+        raise DawUnavailableError("cannot bind the AbletonOSC reply port 11001")
+
+    findings = check(replace(probes(matching_daw()), connect=taken))
+
+    assert kinds(findings) == {"live_busy"}
+    assert "the studio" in next(f.fix for f in findings if f.kind == "live_busy")
 
 
 def test_live_going_quiet_in_the_middle_of_the_check() -> None:
