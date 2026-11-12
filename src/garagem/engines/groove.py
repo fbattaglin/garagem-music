@@ -22,7 +22,18 @@ from typing import Final
 
 from garagem.domain import SIXTEENTHS_PER_BAR, SIXTEENTHS_PER_BEAT, Feel, Grid, parse_grid
 from garagem.engines.humanise import MAX_TIMING_BEATS
-from garagem.theory.percussion import CLOSED_HAT, MIN_KICK_INTERVAL_MS, OPEN_HAT
+from garagem.theory.percussion import (
+    CLOSED_HAT,
+    MIN_KICK_INTERVAL_MS,
+    OPEN_HAT,
+    RIDE,
+    SNARE,
+    TOM_FLOOR,
+    TOM_HIGH,
+    TOM_LOW,
+    TOM_MID,
+    TOMS,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,12 +104,34 @@ GROOVES: Final[dict[Feel, tuple[Groove, ...]]] = {
 
 # The last bar of a section. Ordered by density, so `tension` indexes into them: a fill
 # is how a band says the next thing is coming, and a quiet section says it quietly.
-FILLS: Final[tuple[Grid, ...]] = (
-    parse_grid("............x..."),
-    parse_grid("............x.x."),
-    parse_grid("........x.x.x.x."),
-    parse_grid("........x.xxx.xx"),
-    parse_grid("....x.xxx.xxx.xx"),
+#
+# Written as what the hands hit (ADR-031 stage E): `s` the snare, then `h`, `m`, `l`, `f` down
+# the toms to the floor. A quiet fill is a snare or two. From the third one up it ends by
+# coming down the toms, which is the difference between a fill and a snare roll: until
+# Phase 10 every one of these was all snare, and the kit's four toms were only ever heard
+# from the fill pad.
+FILL_HANDS: Final[tuple[str, ...]] = (
+    "............s...",
+    "............s.s.",
+    "........s.s.h.l.",
+    # Broken rather than rolled, and ending on the floor tom twice: the first versions ran
+    # straight down in sixteenths and were heard as a real drummer who "um pouco mais pesada
+    # e quebrada seriam mais cool" (2026-11-12). The gaps are the breaks.
+    "........s.sh.lff",
+    "....s.sh.hm.mlff",
+)
+# How much harder a tom in a fill is struck than the groove around it. The other half of
+# "mais pesada": a fill at the groove's velocity is the groove on other drums.
+FILL_WEIGHT: Final = 10
+HAND_PITCHES: Final[dict[str, int]] = {
+    "s": SNARE,
+    "h": TOM_HIGH,
+    "m": TOM_MID,
+    "l": TOM_LOW,
+    "f": TOM_FLOOR,
+}
+FILLS: Final[tuple[Grid, ...]] = tuple(
+    parse_grid("".join("." if hand == "." else "x" for hand in hands)) for hands in FILL_HANDS
 )
 
 
@@ -111,16 +144,25 @@ PHRASE_BARS: Final = 4
 # cymbal wash, so it keeps the closed hat at every dynamic.
 CLOSED_FEELS: Final[frozenset[Feel]] = frozenset({Feel.STRAIGHT16})
 
+# The climax, the one section a song lifts above its choruses (`arranger`): the right hand
+# leaves the hat for the ride (ADR-031 stage E). Every chorus used to be the same open hat,
+# so the last one had nothing left to add but volume.
+RIDE_DYN: Final = 5
+
 
 def hat_for(feel: Feel, dyn: int, slot: int) -> int:
-    """Which hi-hat a hat attack is: open on a chorus's eighths, closed everywhere else.
+    """Which cymbal a hat attack is: open on a chorus's eighths, the ride at the climax, closed
+    everywhere else.
 
     Shared by the floor and by `dsl/realise.py`, because the notation's `H` is "the hat" and
     the arrangement decides which one. A model's sixteenth hat in a chorus opens on the
     eighths and stays closed between them, which is what a drummer's foot does.
     """
-    opening = dyn >= OPEN_HAT_DYN and feel not in CLOSED_FEELS and slot % 2 == 0
-    return OPEN_HAT if opening else CLOSED_HAT
+    if feel in CLOSED_FEELS:
+        return CLOSED_HAT
+    if dyn >= RIDE_DYN:
+        return RIDE
+    return OPEN_HAT if dyn >= OPEN_HAT_DYN and slot % 2 == 0 else CLOSED_HAT
 
 
 def crash_on(dyn: int, bar: int) -> bool:
@@ -175,5 +217,22 @@ def _playable(groove: Groove, bpm: float) -> bool:
 
 def fill_for(tension: float) -> Grid:
     """The fill a section with this much tension ends on."""
-    index = min(int(tension * len(FILLS)), len(FILLS) - 1)
-    return FILLS[index]
+    return FILLS[_fill_index(tension)]
+
+
+def fill_drum(tension: float, slot: int) -> int:
+    """Which drum that fill strikes on `slot`: the snare, or a tom on the way down.
+
+    Shared with `dsl/realise.py`, like `hat_for`: the fill is the arrangement's, so a
+    model's take ends on the same hands as the floor's.
+    """
+    return HAND_PITCHES.get(FILL_HANDS[_fill_index(tension)][slot], SNARE)
+
+
+def fill_weight(drum: int) -> int:
+    """What a fill adds to a hit's velocity: a tom is leaned into, the snare is not."""
+    return FILL_WEIGHT if drum in TOMS else 0
+
+
+def _fill_index(tension: float) -> int:
+    return min(int(tension * len(FILLS)), len(FILLS) - 1)

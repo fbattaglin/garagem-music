@@ -44,7 +44,7 @@ from garagem.domain import (
 from garagem.dsl.lines import TOP_DEGREE, WIRE_INSTRUMENTS
 from garagem.dsl.realise import LEAD_BEATS, _at_degree
 from garagem.theory.chords import render_chart, render_key
-from garagem.theory.percussion import CRASH, GHOST_VELOCITY, HATS, KICK, SNARE
+from garagem.theory.percussion import CRASH, GHOST_VELOCITY, KICK, SNARE, TIMEKEEPERS
 from garagem.theory.scales import DEGREES, degree_to_pitch, pitch_of, steps_of
 from garagem.theory.validator import grid_slots
 from garagem.theory.voicings import RANGES, Register
@@ -52,7 +52,7 @@ from garagem.theory.voicings import RANGES, Register
 DRUM_LINES: Final[tuple[tuple[str, tuple[int, ...]], ...]] = (
     ("K", (KICK,)),
     ("S", (SNARE,)),
-    ("H", tuple(sorted(HATS))),
+    ("H", tuple(sorted(TIMEKEEPERS))),
     ("C", (CRASH,)),
 )
 

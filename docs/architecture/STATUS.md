@@ -20,7 +20,9 @@ before the next.
       Open inside it: the main track's devices are not checked by name.
 - [x] **D. A second guitar that is a second guitar.** GTR 2 plays GarageBand's other electric
       (§5): *"Guitarra mais suja e orgao mais alto."*
-- [ ] **E. A kit that is played:** a ride in the chorus, ghost notes, fills on the toms.
+- [ ] **E. A kit that is played:** fills on the toms, heard (§6): *"As viradas soam mais como
+      um baterista de verdade."* Then made heavier and broken as he asked, and a ride at the
+      climax: both built, not heard. Ghost notes follow.
 - [ ] **F. A lead with a voice.**
 - [ ] **Nothing is installed**, and nothing regresses: suite, `ruff`, `mypy` clean.
 

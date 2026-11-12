@@ -30,7 +30,14 @@ from garagem.domain import (
     Section,
     beats_of,
 )
-from garagem.engines.groove import crash_on, fill_for, groove_for, hat_for
+from garagem.engines.groove import (
+    crash_on,
+    fill_drum,
+    fill_for,
+    fill_weight,
+    groove_for,
+    hat_for,
+)
 from garagem.engines.humanise import humanise, separate
 from garagem.theory.percussion import CRASH, KICK, SNARE
 
@@ -61,7 +68,8 @@ def play(section: Section, rng: Random) -> Part:
                 notes.append(_hit(KICK, at, velocity, slot))
             if filling:
                 if fill_for(section.tension)[slot]:
-                    notes.append(_hit(SNARE, at, velocity, slot))
+                    drum = fill_drum(section.tension, slot)
+                    notes.append(_hit(drum, at, velocity + fill_weight(drum), slot))
                 continue
             if groove.snare[slot]:
                 notes.append(_hit(SNARE, at, velocity, slot))

@@ -36,6 +36,11 @@ TOMS: Final[tuple[int, ...]] = (TOM_HIGH, TOM_MID, TOM_LOW, TOM_FLOOR)
 # and audibly wrong, which is the `hihat_conflict` rule.
 HATS: Final[frozenset[int]] = frozenset({CLOSED_HAT, PEDAL_HAT, OPEN_HAT})
 
+# What the right hand keeps time on: a hat, or the ride (ADR-031 stage E). The notation's `H`
+# is this hand, and a fill lifts it off whichever one it was on. Not `HATS`: a ride and a
+# pedalled hat in one slot are two limbs, and no conflict.
+TIMEKEEPERS: Final[frozenset[int]] = HATS | {RIDE}
+
 # The DSL's `DRM` line writes one grid per voice, tagged by letter.
 DRUM_VOICES: Final[dict[str, int]] = {
     "K": KICK,

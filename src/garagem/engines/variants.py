@@ -80,7 +80,7 @@ from garagem.engines.transitions import (
     reference_velocity,
     slot_of,
 )
-from garagem.theory.percussion import CRASH, HATS, KICK, SNARE, TOMS
+from garagem.theory.percussion import CRASH, KICK, SNARE, TIMEKEEPERS, TOMS
 from garagem.theory.validator import grid_slots
 
 # The weakest fill a person gets for striking "fill": FILLS[3], eighths into sixteenths.
@@ -203,7 +203,7 @@ def _stopped(part: Part, section: Section, slots: tuple[float, ...], rng: Random
 
 
 def _filled(part: Part, section: Section, slots: tuple[float, ...], rng: Random) -> list[Note]:
-    kept = [note for note in part.notes if note.pitch != SNARE and note.pitch not in HATS]
+    kept = [note for note in part.notes if note.pitch != SNARE and note.pitch not in TIMEKEEPERS]
     fill = fill_for(max(section.tension, FILL_CUE_TENSION))
     velocity = reference_velocity(part, SNARE)
     added = [

@@ -153,3 +153,33 @@ Warm Electric Heavy, Drive Heavy, Cabinet; KEYS at the new fader). Asked whether
 guitars were wider and dirtier and whether the organ could be heard: *"Guitarra mais suja e
 orgao mais alto."* Both changes are audible and neither is objected to. It is a description,
 not praise; he approved the song in the studio in the same sitting.
+
+## 6. A kit that is played (stage E), one piece at a time
+
+**Found:** every fill a section ended on was all snare. The kit's four toms were sampled,
+mapped and only ever struck by the fill pad.
+
+**Built:** `groove.FILL_HANDS` writes each fill as what the hands hit, and the grid is read off
+it. The two quiet fills stay on the snare. From tension 0.4 up a fill ends by coming down the
+toms: a bridge closes snare, snare, high tom, low tom; a chorus and a solo add the floor tom;
+the last chorus starts on the snare and crosses all four. `fill_drum` is shared with
+`dsl/realise.py`, as `hat_for` is, so the songwriter's takes end on the same hands and no
+song is baked again. Same slots, same velocities, same seeds: 31 golden and regression files
+moved, each by the pitch of two to six notes in a last bar.
+
+**Heard, 2026-11-12:** *"As viradas soam mais como um baterista de verdade. Apesar de que
+ser fosse um pouco mais pesada e quebrada seriam mais cool."* The toms stay.
+
+**Then, for the second half of that sentence:** the two loud fills are broken up, gaps inside
+them instead of a run of sixteenths, and both end on the floor tom twice (`s.sh.lff` and
+`s.sh.hm.mlff`); a tom in a fill is struck 10 harder than the groove around it. Not heard.
+
+**The ride, built while he composed, not heard.** Every chorus was the same open hat, so the
+climax, the one section a song lifts above its choruses, had only volume to add. At `dyn` 5
+the right hand now plays the ride (`groove.RIDE_DYN`, in `hat_for`, so the songwriter's takes
+get it too). Each of the ten songs in the show has exactly one such section. The sixteenth-hat
+feel keeps its closed hat. `TIMEKEEPERS`, the hat or the ride, is what a fill lifts the hand
+off and what the notation's `H` writes; `HATS` stays the pedal's conflict rule.
+
+**Still to come in this stage:** ghost notes, held back until these two are heard, since they
+would be everywhere at once.

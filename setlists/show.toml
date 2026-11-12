@@ -98,3 +98,13 @@ seconds = 200
 seed = 48
 bpm = 138
 style = "arena"
+
+[[song]]
+title = "Sand Wells"
+key = 1
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 49
+bpm = 130
+style = "desert"

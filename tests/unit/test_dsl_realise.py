@@ -30,7 +30,17 @@ from garagem.engines import MAX_TIMING_BEATS
 from garagem.engines.groove import fill_for, groove_for
 from garagem.llm import EVENT_ADAPTER, StreamEvent
 from garagem.theory import POWER_ROOTS, RANGES, parse_chart, validate
-from garagem.theory.percussion import CLOSED_HAT, CRASH, GHOST_VELOCITY, KICK, OPEN_HAT, SNARE
+from garagem.theory.percussion import (
+    CLOSED_HAT,
+    CRASH,
+    GHOST_VELOCITY,
+    KICK,
+    OPEN_HAT,
+    RIDE,
+    SNARE,
+    TOM_HIGH,
+    TOM_LOW,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CASSETTES = ("anthropic_section", "google_section", "google_section_flash")
@@ -152,7 +162,14 @@ def test_the_last_bar_is_a_fill_and_not_the_models_snare() -> None:
     )
     part = realise(parsed, 7).part(Instrument.DRUMS)
     assert slots(part, 0, SNARE) == (4,)
-    assert slots(part, 3, SNARE) == attacks_of(fill_for(0.4))
+    assert slots(part, 3, SNARE) == (8, 10)
+    # The floor's fill, hands included: it ends by coming down the toms (ADR-031 stage E).
+    assert slots(part, 3, TOM_HIGH) == (12,)
+    assert slots(part, 3, TOM_LOW) == (14,)
+    struck = tuple(
+        sorted(slots(part, 3, SNARE) + slots(part, 3, TOM_HIGH) + slots(part, 3, TOM_LOW))
+    )
+    assert struck == attacks_of(fill_for(0.4))
 
 
 def test_the_fill_keeps_the_models_kick_and_silences_the_hat() -> None:
@@ -359,10 +376,25 @@ def test_a_chorus_opens_the_hat_on_the_eighths() -> None:
 
 
 def test_a_sixteenth_hat_in_a_chorus_opens_on_the_eighths_and_closes_between() -> None:
-    parsed = parsed_from("DRM H:xxxxxxxxxxxxxxxx\n", a_section(bars=1, dyn=5, feel=Feel.HALFTIME))
+    parsed = parsed_from("DRM H:xxxxxxxxxxxxxxxx\n", a_section(bars=1, dyn=4, feel=Feel.STRAIGHT8))
     part = realise(parsed, 7).part(Instrument.DRUMS)
-    assert slots(part, 0, OPEN_HAT, Feel.HALFTIME) == (0, 2, 4, 6, 8, 10, 12, 14)
-    assert slots(part, 0, CLOSED_HAT, Feel.HALFTIME) == (1, 3, 5, 7, 9, 11, 13, 15)
+    assert slots(part, 0, OPEN_HAT) == (0, 2, 4, 6, 8, 10, 12, 14)
+    assert slots(part, 0, CLOSED_HAT) == (1, 3, 5, 7, 9, 11, 13, 15)
+
+
+def test_at_the_climax_the_hand_leaves_the_hat_for_the_ride() -> None:
+    """ADR-031 stage E: the last chorus has a cymbal the others did not."""
+    parsed = parsed_from("DRM H:x.x.x.x.x.x.x.x.\n", a_section(bars=1, dyn=5, feel=Feel.STRAIGHT8))
+    part = realise(parsed, 7).part(Instrument.DRUMS)
+    assert slots(part, 0, RIDE) == (0, 2, 4, 6, 8, 10, 12, 14)
+    assert slots(part, 0, OPEN_HAT) == slots(part, 0, CLOSED_HAT) == ()
+
+
+def test_sixteenth_hats_that_are_the_feel_stay_closed_even_at_the_climax() -> None:
+    parsed = parsed_from("DRM H:xxxxxxxxxxxxxxxx\n", a_section(bars=1, dyn=5, feel=Feel.STRAIGHT16))
+    part = realise(parsed, 7).part(Instrument.DRUMS)
+    assert slots(part, 0, RIDE, Feel.STRAIGHT16) == ()
+    assert len(slots(part, 0, CLOSED_HAT, Feel.STRAIGHT16)) == 16
 
 
 def test_a_chorus_crashes_every_phrase_and_a_verse_only_its_first_bar() -> None:
@@ -381,7 +413,7 @@ def test_a_swung_hat_is_left_alone_however_loud_the_section() -> None:
     """
     parsed = parsed_from("DRM H:x.x.x.x.x.x.x.x.\n", a_section(bars=1, dyn=5, feel=Feel.SHUFFLE))
     part = realise(parsed, 7).part(Instrument.DRUMS)
-    assert slots(part, 0, OPEN_HAT, Feel.SHUFFLE) == (0, 2, 4, 6, 8, 10, 12, 14)
+    assert slots(part, 0, RIDE, Feel.SHUFFLE) == (0, 2, 4, 6, 8, 10, 12, 14)
 
 
 def test_a_quiet_section_keeps_the_hat_the_model_wrote() -> None:
@@ -428,5 +460,7 @@ def test_an_engine_section_is_never_lifted(feel: Feel, dyn: int) -> None:
     engine_hat = groove_for(feel, dyn, section.bpm)
     parsed = parsed_from(f"DRM H:{render_grid(engine_hat.hat)}\n", section)
     part = realise(parsed, 7).part(Instrument.DRUMS)
-    hats = {*slots(part, 0, CLOSED_HAT, feel), *slots(part, 0, OPEN_HAT, feel)}
+    hats = {
+        slot for cymbal in (CLOSED_HAT, OPEN_HAT, RIDE) for slot in slots(part, 0, cymbal, feel)
+    }
     assert tuple(sorted(hats)) == attacks_of(engine_hat.hat)

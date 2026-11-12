@@ -72,7 +72,14 @@ from garagem.domain import (
 )
 from garagem.dsl.lines import BarLine, BassLine, ChordLine, DrumLine, LeadLine, rhythm_of
 from garagem.dsl.stream import ORDER, ParsedSection
-from garagem.engines.groove import crash_on, fill_for, groove_for, hat_for
+from garagem.engines.groove import (
+    crash_on,
+    fill_drum,
+    fill_for,
+    fill_weight,
+    groove_for,
+    hat_for,
+)
 from garagem.engines.humanise import humanise, separate
 from garagem.theory.percussion import CLOSED_HAT, CRASH, GHOST_VELOCITY, KICK, SNARE
 from garagem.theory.scales import (
@@ -204,15 +211,25 @@ def _drums(lines: tuple[BarLine, ...], section: Section, straighten: bool = Fals
             for slot, attack in enumerate(grid):
                 if not attack:
                     continue
+                drum = _struck(field, pitch, bar, slot, section)
                 notes.append(
                     Note(
-                        pitch=hat_for(section.feel, section.dyn, slot) if field == "hat" else pitch,
+                        pitch=drum,
                         start_beats=beats_of(offset + slot, section.feel),
                         duration_beats=HIT_BEATS,
-                        velocity=_accented(velocity, slot),
+                        velocity=_accented(velocity + fill_weight(drum), slot),
                     )
                 )
     return notes
+
+
+def _struck(field: str, pitch: int, bar: int, slot: int, section: Section) -> int:
+    """The drum an attack lands on: the arrangement picks the hat, and the fill's toms."""
+    if field == "hat":
+        return hat_for(section.feel, section.dyn, slot)
+    if field == "snare" and bar == section.bars - 1 and section.bars > 1:
+        return fill_drum(section.tension, slot)
+    return pitch
 
 
 def _arranged(

@@ -59,7 +59,7 @@ from garagem.domain import (
 from garagem.engines.arranger import BRIDGE, CHORUS, SOLO, VERSE
 from garagem.engines.groove import fill_for
 from garagem.engines.humanise import MIN_DURATION_BEATS, RELEASE_BEATS, humanise, separate
-from garagem.theory.percussion import CRASH, GHOST_VELOCITY, HATS, KICK, SNARE
+from garagem.theory.percussion import CRASH, GHOST_VELOCITY, KICK, SNARE, TIMEKEEPERS
 from garagem.theory.validator import grid_slots
 
 
@@ -227,7 +227,8 @@ def _announced(part: Part, section: Section, slots: tuple[float, ...], rng: Rand
     kept = [
         note
         for note in part.notes
-        if note.pitch not in HATS or not beat <= slot_of(slots, note) < beat + SIXTEENTHS_PER_BEAT
+        if note.pitch not in TIMEKEEPERS
+        or not beat <= slot_of(slots, note) < beat + SIXTEENTHS_PER_BEAT
     ]
     velocity = max(1, reference_velocity(part, SNARE) - PICKUP_DROP)
     leaning = [
@@ -254,7 +255,7 @@ def _build(part: Part, section: Section, slots: tuple[float, ...], rng: Random) 
         kept = [
             note
             for note in part.notes
-            if _bar(slots, note) < first or (note.pitch != SNARE and note.pitch not in HATS)
+            if _bar(slots, note) < first or (note.pitch != SNARE and note.pitch not in TIMEKEEPERS)
         ]
         notes = kept + list(humanise(_roll(part, section, first), rng, feel=section.feel))
     else:

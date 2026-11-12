@@ -24,7 +24,7 @@ from typing import Final
 
 from garagem.domain import Instrument, Note, Part
 from garagem.engines.humanise import separate
-from garagem.theory.percussion import CLOSED_HAT, OPEN_HAT, SNARE
+from garagem.theory.percussion import CLOSED_HAT, OPEN_HAT, RIDE, SNARE
 
 # The room the grid leaves: `validator.GRID_TOLERANCE_BEATS` (0.03) less the humaniser's
 # `MAX_TIMING_BEATS` (0.02). A test pins it against both.
@@ -36,6 +36,7 @@ DRUM_LEANS: Final[dict[int, float]] = {
     SNARE: 0.008,
     CLOSED_HAT: -0.003,
     OPEN_HAT: -0.003,
+    RIDE: -0.003,
 }
 
 # Whole parts that sit behind the beat.

@@ -29,6 +29,8 @@ from garagem.engines import (
     humanise,
     separate,
 )
+from garagem.engines.groove import FILL_HANDS, FILL_WEIGHT, HAND_PITCHES, fill_drum, fill_weight
+from garagem.theory.percussion import SNARE, TOM_FLOOR
 
 DYN_LEVELS = (1, 2, 3, 4, 5)
 
@@ -215,3 +217,31 @@ def test_output_is_in_time_order() -> None:
     )
     starts = [note.start_beats for note in separate(scattered)]
     assert starts == sorted(starts)
+
+
+def test_a_fill_is_written_as_hands_and_the_grid_is_read_off_them() -> None:
+    """One table: what is struck and when cannot disagree."""
+    for hands, fill in zip(FILL_HANDS, FILLS, strict=True):
+        assert len(hands) == SIXTEENTHS_PER_BAR
+        assert set(hands) <= {".", *HAND_PITCHES}
+        assert tuple(hand != "." for hand in hands) == tuple(bool(slot) for slot in fill)
+
+
+def test_a_quiet_fill_stays_on_the_snare_and_a_loud_one_comes_down_the_toms() -> None:
+    assert {fill_drum(0.1, slot) for slot in range(SIXTEENTHS_PER_BAR)} == {SNARE}
+    loud = [fill_drum(0.95, slot) for slot, hit in enumerate(fill_for(0.95)) if hit]
+    assert loud[0] == SNARE
+    assert loud[-1] == TOM_FLOOR
+    toms = [drum for drum in loud if drum != SNARE]
+    assert toms == sorted(toms, reverse=True), "a fill that climbs back up is not this one"
+    assert SNARE not in loud[loud.index(toms[0]) :]
+
+
+def test_a_loud_fill_is_broken_and_its_toms_are_leaned_into() -> None:
+    """Heard as "mais pesada e quebrada seriam mais cool": gaps inside it, weight on the toms."""
+    for hands in FILL_HANDS[3:]:
+        played = hands.strip(".")
+        assert "." in played, "a fill with no gap is a roll"
+        assert hands.endswith("ff")
+    assert fill_weight(TOM_FLOOR) == FILL_WEIGHT > 0
+    assert fill_weight(SNARE) == 0
