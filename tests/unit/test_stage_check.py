@@ -37,6 +37,7 @@ def matching_daw(**extra: object) -> FakeDawAdapter:
         "device_names": [(track.instrument,) for track in tracks],
         "volumes": [DEFAULT_VOLUME if t.volume is None else t.volume for t in tracks],
         "pans": [0.0 if track.pan is None else track.pan for track in tracks],
+        "sends": [track.sends for track in tracks],
         "scenes": 8,
         "tempo_bpm": 132.0,
     }

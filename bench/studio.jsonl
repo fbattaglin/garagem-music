@@ -32,3 +32,9 @@
 {"at_beats":0.0,"kind":"song_composed","detail":{"concert":"show","title":"Untitled 2","model":"claude-opus-5-5","takes":8,"missed":0,"theme":true}}
 {"at_beats":0.0,"kind":"song_listened","detail":{"concert":"show","title":"Untitled 2"}}
 {"at_beats":0.0,"kind":"song_edited","detail":{"concert":"show","title":"Bubble Bath","fields":"title"}}
+{"at_beats":0.0,"kind":"song_composed","detail":{"concert":"show","title":"Untitled 1","model":"claude-opus-5-5","takes":6,"missed":0,"theme":true}}
+{"at_beats":0.0,"kind":"song_listened","detail":{"concert":"show","title":"Untitled 1"}}
+{"at_beats":0.0,"kind":"song_edited","detail":{"concert":"show","title":"Upside down Ice Cream Cone","fields":"title"}}
+{"at_beats":0.0,"kind":"song_listened","detail":{"concert":"show","title":"Smoking and Driving"}}
+{"at_beats":0.0,"kind":"song_approved","detail":{"concert":"show","title":"Smoking and Driving"}}
+{"at_beats":0.0,"kind":"song_listened","detail":{"concert":"show","title":"Smoking and Driving"}}

@@ -15,8 +15,9 @@ before the next.
       together with B: *"Track 5 soa muito bem."*
 - [x] **B. The bass and the kit are not dry.** A Compressor and a Saturator in each preset
       (§2). Lite runs both. Heard with A; what each adds alone is not known.
-- [ ] **C. A mix, as code:** faders and sends in `session.toml`, the main track's devices
-      checked by name.
+- [x] **C. A mix, as code.** Faders and sends in `session.toml`, Live's own room, mix
+      compressor and limiter placed by hand (§4): *"A banda soa estar tocando em um studio."*
+      Open inside it: the main track's devices are not checked by name.
 - [ ] **D. A second guitar that is a second guitar.**
 - [ ] **E. A kit that is played:** a ride in the chorus, ghost notes, fills on the toms.
 - [ ] **F. A lead with a voice.**

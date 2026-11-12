@@ -58,6 +58,7 @@ class FakeDawAdapter:
         soloed: Sequence[bool] | None = None,
         volumes: Sequence[float] | None = None,
         pans: Sequence[float] | None = None,
+        sends: Sequence[Sequence[float] | None] | None = None,
         scenes: int = 2,
         tempo_bpm: float = 120.0,
         quantization: Quantization = Quantization.BAR,
@@ -82,6 +83,9 @@ class FakeDawAdapter:
         )
         self._pans = list(pans) if pans is not None else [0.0] * len(self._track_names)
         self._sends = [[0.0] * DEFAULT_RETURNS for _ in self._track_names]
+        # `zip`, because a test may name fewer tracks than it has levels for.
+        for track, levels in zip(range(len(self._track_names)), sends or (), strict=False):
+            self._sends[track][: len(levels or ())] = levels or ()
         self._scenes = scenes
         self._tempo_bpm = tempo_bpm
         self._quantization = quantization

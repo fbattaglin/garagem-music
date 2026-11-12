@@ -103,3 +103,32 @@ part of what he heard.
 
 **Not fixed here:** the floor's charts are diatonic, so the borrowed chords that style lives
 on in a major key (flat VI, flat VII) cannot be asked for. That is Phase 11's.
+
+## 4. A mix, as code (stage C)
+
+**Found:** the plumbing was already there (`volume`, `pan`, `sends` in `session.toml`, applied
+by `garagem check --fix`, ADR-028). What was missing was a mix. And Live ships the devices as
+its own presets, so nothing is built: Reverb › Room › "Drums Room" (1.2 s, where return A had
+Live's default 2.5 s), Compressor › "Mix Gel" (1.2:1, 4 dB of gain) and Limiter › "Lookahead"
+(ceiling −0.3 dB) for the main track.
+
+**Written, as a place for the ear to start:**
+
+| Track | Fader | Room (A) | Delay (B) |
+|---|---|---|---|
+| DRUMS | 0.80 | 0.65 | 0 |
+| BASS | 0.78 | 0 | 0 |
+| GTR, GTR 2 | 0.74 | 0.60 | 0 |
+| KEYS | 0.62 | 0.62 | 0 |
+| LEAD | 0.78 | 0.70 | 0.35 |
+
+**Heard, 2026-11-12**, in "Smoking and Driving", after the Set was read (main track:
+Compressor then Limiter; return A: the 1.2 s room): *"A banda soa estar tocando em um studio.
+Som bem limpo um pouco mais raw nao seria problema, mas está bom. As KEYS desaparecem um
+pouco."* The mix stays. KEYS go from 0.62 to 0.70, not heard yet. "More raw" is an invitation,
+not a complaint: it is taken up with the second guitar (stage D) rather than by dirtying a mix
+he called good.
+
+**Not known:** what a send's 0.65 is in decibels. **Not built:**
+the check of the main track's devices by name. AbletonOSC reaches neither the main track nor
+a return, so that check has to read the saved Set file.

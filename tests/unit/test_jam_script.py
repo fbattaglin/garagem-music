@@ -75,6 +75,7 @@ def live(monkeypatch: pytest.MonkeyPatch) -> FakeDawAdapter:
         device_names=[(track.instrument,) for track in spec.tracks],
         volumes=[DEFAULT_VOLUME if t.volume is None else t.volume for t in spec.tracks],
         pans=[0.0 if track.pan is None else track.pan for track in spec.tracks],
+        sends=[track.sends for track in spec.tracks],
         scenes=max(len(spec.scenes), 4),
         tempo_bpm=spec.tempo_bpm,
         quantization=spec.quantization,

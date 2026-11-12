@@ -44,6 +44,7 @@ def matching_daw(**extra: object) -> FakeDawAdapter:
         # And the mix it pins, where it pins one.
         "volumes": [DEFAULT_VOLUME if t.volume is None else t.volume for t in tracks],
         "pans": [0.0 if track.pan is None else track.pan for track in tracks],
+        "sends": [track.sends for track in tracks],
         # As many as `session.toml` declares: ADR-022 lays out eight.
         "scenes": 8,
         "tempo_bpm": 132.0,

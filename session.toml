@@ -51,6 +51,10 @@ role = "drums"
 # "GB Heavy Kit" is the other one. Before it, Core Library's Gen Purpose Kit.
 instrument = "GB SoCal Kit"
 armed = false
+# The mix (ADR-031 stage C), a starting point written before it was heard: the kit a little
+# under 0 dB so the main track has room, and some of it in the room on return A.
+volume = 0.80
+sends = [0.65, 0.00]
 # Where this kit keeps the pieces the band writes as the General MIDI notes in
 # `theory/percussion.py`. The import puts every piece on its note (`sounds/kit.py`), so the
 # table is empty. Gen Purpose Kit needed { 50 = 47, 47 = 45, 45 = 43, 43 = 41 }: its four toms
@@ -66,6 +70,9 @@ role = "bass"
 # Core Library's Electric Bass Raw.
 instrument = "GB Picked Rock Bass"
 armed = false
+# Dry: a bass in a room is mud.
+volume = 0.78
+sends = [0.00, 0.00]
 
 [[track]]
 index = 2
@@ -77,6 +84,9 @@ role = "guitar"
 # double in a chorus. 0.6 each way is a starting point for the ear (2026-10-25).
 instrument = "GB Vintage Strat"
 armed = false
+# Under the kit and the bass, a little of the room.
+volume = 0.74
+sends = [0.60, 0.00]
 pan = -0.6
 # The preset plays its palm mutes below this velocity and its ringing notes from it. The import
 # builds it from this number, so the two change together.
@@ -90,6 +100,9 @@ role = "guitar_double"
 # panned right. Silent below a chorus.
 instrument = "GB Vintage Strat Heavy"
 armed = false
+# The same as the guitar it doubles.
+volume = 0.74
+sends = [0.60, 0.00]
 pan = 0.6
 palm_mute_below = 80
 
@@ -102,6 +115,9 @@ role = "keys"
 # the preset. Drift's "Organ Analog" is the stand-in that needs no licence.
 instrument = "Analog Lab"
 armed = false
+# Behind the band, but heard: at 0.62 "as KEYS desaparecem um pouco" (2026-11-12).
+volume = 0.70
+sends = [0.62, 0.00]
 
 [[track]]
 index = 5
@@ -111,6 +127,9 @@ role = "lead"
 # against the rhythm guitars: the hook has to come through the band.
 instrument = "Guitar Electric Clean"
 armed = false
+# In front, with the most room and the only delay (return B).
+volume = 0.78
+sends = [0.70, 0.35]
 
 # Two scenes minimum: ADR-001 writes into the one that is not playing, so with a single
 # scene there is nowhere safe to write. The other six are ADR-022's layout for cues from the
