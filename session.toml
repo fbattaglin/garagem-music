@@ -124,9 +124,11 @@ sends = [0.62, 0.00]
 index = 5
 name = "LEAD"
 role = "lead"
-# Core Library, Simpler-based, so every edition of Live can load it. A clean electric
-# against the rhythm guitars: the hook has to come through the band.
-instrument = "Guitar Electric Clean"
+# The Strat again, built by the import as a lead (ADR-031 stage F): no palm mute at any
+# velocity, the heavy drive's curve so a held note sings, a brighter speaker than the rhythm
+# guitars'. "GB Warm Electric Lead" is the darker one. Before it, Core Library's
+# "Guitar Electric Clean", which was one clean sample.
+instrument = "GB Vintage Strat Lead"
 armed = false
 # In front, with the most room and the only delay (return B).
 volume = 0.78

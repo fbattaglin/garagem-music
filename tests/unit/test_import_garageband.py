@@ -114,8 +114,10 @@ def test_each_guitar_becomes_a_crunch_and_a_heavy_preset_and_each_bass_and_kit_o
         "GB Picked Rock Bass.adg",
         "GB SoCal Kit.adg",
         "GB Vintage Strat Heavy.adg",
+        "GB Vintage Strat Lead.adg",
         "GB Vintage Strat.adg",
         "GB Warm Electric Heavy.adg",
+        "GB Warm Electric Lead.adg",
         "GB Warm Electric.adg",
     ]
     strat = sorted(p.name for p in (garageband / "Samples/GARAGEM/GB Vintage Strat").iterdir())
@@ -123,6 +125,7 @@ def test_each_guitar_becomes_a_crunch_and_a_heavy_preset_and_each_bass_and_kit_o
     out = capsys.readouterr().out
     assert "double-click GB Vintage Strat." in out
     assert "double-click GB Warm Electric Heavy." in out
+    assert "double-click GB Vintage Strat Lead." in out
     assert "double-click GB Picked Rock Bass." in out
     assert "double-click GB SoCal Kit." in out
     assert "palm_mute_below = 80" in out

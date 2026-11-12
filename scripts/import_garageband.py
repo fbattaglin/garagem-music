@@ -14,6 +14,8 @@ velocity:
   and velocities under `palm_mute_below` play the palm mute. The rack sits inside another,
   followed by Lite's Saturator and an EQ Three standing in for a speaker cabinet. Each guitar
   comes twice: a crunch for GTR (the indie verse) and a heavier one for GTR 2 (the arena chorus).
+  And once more as a lead (ADR-031): the same strings ringing at every velocity, driven hard
+  enough to sing, through a brighter speaker.
 - **Basses:** Picked Rock and Fingerstyle, in their five velocity layers, an octave below where
   GarageBand maps them, so the band's low E is the string's.
 - **Kits:** Drum Kit Designer's SoCal and Heavy, each piece on the note the band writes for it
@@ -54,7 +56,13 @@ from garagem.sounds.live_preset import (
     Voice,
     instrument_rack,
 )
-from garagem.sounds.mapping import BASS_OCTAVE_DOWN, Part, guitar_parts, multisample_parts
+from garagem.sounds.mapping import (
+    BASS_OCTAVE_DOWN,
+    Part,
+    guitar_parts,
+    lead_parts,
+    multisample_parts,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SESSION = ROOT / "session.toml"
@@ -140,6 +148,18 @@ CABINET: Final = (
     ("GainHi", MINUS_15_DB),
     ("FreqHi", "5000"),
 )
+# The lead's voice (ADR-031 stage F): the heavy drive's hard curve, which holds a single note
+# up as it dies and so makes it sing, and a brighter speaker than the rhythm guitars', highs
+# down 6 dB where theirs are down 15, so the line is heard over two of them. Its samples have
+# no palm mute: see `lead_parts`.
+LEAD: Final = Drive(suffix=" Lead", pre_drive_db=24.0, curve=HARD_CURVE, post_drive_db=-18.0)
+LEAD_CABINET: Final = (
+    ("GainLo", MINUS_6_DB),
+    ("FreqLo", "120"),
+    ("GainMid", UNITY),
+    ("GainHi", MINUS_6_DB),
+    ("FreqHi", "5000"),
+)
 
 
 @dataclass(frozen=True)
@@ -211,6 +231,9 @@ class Preset:
     name: str
     voice: Voice
     effects: tuple[Effect, ...]
+    # Its own zones, when they are not the instrument's: the lead rings where a rhythm guitar
+    # mutes. Always zones the instrument's parts also play, so the samples are written once.
+    parts: tuple[Part, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -241,7 +264,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     sys.stdout.write(_table(source, instrument, parts, heading))
                     continue
                 assert templates is not None
-                presets = _presets(family, source, templates)
+                presets = _presets(family, source, templates, instrument, hard)
                 built = _build(
                     source, instrument, parts, presets, templates.rack, args.user_library
                 )
@@ -322,13 +345,23 @@ def _parts(family: str, instrument: ExsInstrument, split: int, hard: int) -> tup
     return kit_parts(instrument)
 
 
-def _presets(family: str, source: Source, templates: Templates) -> tuple[Preset, ...]:
-    """A guitar once per drive; a bass and a kit once, each with its own chain (ADR-031)."""
+def _presets(
+    family: str, source: Source, templates: Templates, instrument: ExsInstrument, hard: int
+) -> tuple[Preset, ...]:
+    """A guitar once per drive and once as a lead; a bass and a kit once, each with its own
+    chain (ADR-031)."""
     if family == "guitar":
-        return tuple(
+        rhythm = tuple(
             Preset(source.name + drive.suffix, GUITAR_VOICE, _effects(drive, templates))
             for drive in DRIVES
         )
+        lead = Preset(
+            source.name + LEAD.suffix,
+            GUITAR_VOICE,
+            _effects(LEAD, templates, LEAD_CABINET),
+            lead_parts(instrument, hard),
+        )
+        return (*rhythm, lead)
     if family == "bass":
         chain = _dynamics(BASS_SQUEEZE, BASS_GRIT, templates)
         return (Preset(source.name, BASS_VOICE, chain),)
@@ -378,34 +411,41 @@ def _build(
     preset_dir = library / PRESETS
     roots = _roots_in_order(parts)
     files = _write_samples(instrument, roots, library / SAMPLES / source.name, preset_dir)
-    chains = [
-        Chain(
-            name=part.name,
-            key_lo=part.key_lo,
-            key_hi=part.key_hi,
-            vel_lo=part.vel_lo,
-            vel_hi=part.vel_hi,
-            root=part.root,
-            tune_cents=part.zone.tune_cents,
-            gain_db=part.gain_db,
-            sample=files[part.zone],
-        )
-        for part in parts
-    ]
+
+    def chains_of(these: Sequence[Part]) -> list[Chain]:
+        return [
+            Chain(
+                name=part.name,
+                key_lo=part.key_lo,
+                key_hi=part.key_hi,
+                vel_lo=part.vel_lo,
+                vel_hi=part.vel_hi,
+                root=part.root,
+                tune_cents=part.zone.tune_cents,
+                gain_db=part.gain_db,
+                sample=files[part.zone],
+            )
+            for part in these
+        ]
+
+    chains = chains_of(parts)
     annotation = (
         f"GarageBand's {instrument.name or source.exs.stem}, rebuilt by "
         "garagem's scripts/import_garageband.py (ADR-029)."
     )
     preset_dir.mkdir(parents=True, exist_ok=True)
     for preset in presets:
-        data = instrument_rack(rack, preset.name, annotation, chains, preset.voice, preset.effects)
+        own = chains if preset.parts is None else chains_of(preset.parts)
+        data = instrument_rack(rack, preset.name, annotation, own, preset.voice, preset.effects)
         (preset_dir / f"{preset.name}.adg").write_bytes(data)
     megabytes = sum(file.size for file in files.values()) / 1e6
     names = " and ".join(preset.name for preset in presets)
     return f"{names}: {len(chains)} zones over {len(files)} samples, {megabytes:.0f} MB\n"
 
 
-def _effects(drive: Drive, templates: Templates) -> tuple[Effect, ...]:
+def _effects(
+    drive: Drive, templates: Templates, cabinet_settings: tuple[tuple[str, str], ...] = CABINET
+) -> tuple[Effect, ...]:
     saturator = Effect(
         template=templates.saturator,
         name="Drive" + drive.suffix,
@@ -417,7 +457,7 @@ def _effects(drive: Drive, templates: Templates) -> tuple[Effect, ...]:
             ("Oversampling", "true"),
         ),
     )
-    cabinet = Effect(template=templates.eq, name="Cabinet", settings=CABINET)
+    cabinet = Effect(template=templates.eq, name="Cabinet", settings=cabinet_settings)
     return (saturator, cabinet)
 
 
@@ -548,6 +588,9 @@ def _next_steps(families: Sequence[str], split: int) -> str:
     if "drums" in families:
         steps.append("Click the DRUMS track's name, then double-click GB SoCal Kit.")
         roles.append("drums")
+    if "guitar" in families:
+        steps.append("Click the LEAD track's name, then double-click GB Vintage Strat Lead.")
+        roles.append("lead")
     steps.append("Save the Set (Cmd-S).")
     lines = ["", "In Live, with the Set open:"]
     lines += [f"  {number}. {step}" for number, step in enumerate(steps, start=1)]

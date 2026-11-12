@@ -202,3 +202,26 @@ As the show's ten songs now play, counted from the bake:
 **Three things in this stage are unheard at once** (broken fills, the ride, ghost notes). They
 are in different places, the end of a chorus, the last chorus and every verse, so one listen
 can still answer them apart.
+
+## 7. Stage F: the lead gets a voice
+
+**Found:** the lead was Core Library's "Guitar Electric Clean", one clean sample, against two
+driven guitars. None of the band's own guitar presets could replace it: the lead sings a verse
+at velocity 66, and under 80 those presets play a palm-muted string.
+
+**Built:** the import now makes each guitar a third time, as a lead. `lead_parts` keeps the
+ringing strings only, the soft pick from velocity 1 up to the hard pick's line (98, the same
+line as the rhythm guitars, which a lead reaches from `dyn` 4). The drive is 24 dB into the
+hard curve, which holds a single note up as it dies; the speaker's highs are down 6 dB where
+the rhythm guitars' are down 15. `session.toml` names "GB Vintage Strat Lead"; "GB Warm
+Electric Lead" is the darker alternative. No note of any song moved.
+
+**Checked in the file, not by ear:** 41 chains, none muted, velocities 1 to 97 and 98 to 127,
+`PreDrive` 24, `PostDrive` -18.
+
+**Heard on 2026-11-12**, after he loaded it onto the LEAD track; the saved Set shows "GB
+Vintage Strat Lead" alone on the track, and `garagem check` is clean. His verdict, on more
+than one song: *"Escutei mais de uma música achei muito bom. O lead finalmente ganhou uma voz e destaque."* That closes stage F and the phase. It is also the only verdict on stage
+E's broken fills, ride and ghost notes: they were in everything he heard and he named none of
+them, so they pass together and none is known alone. Left out of this stage: the lead's repeated notes ("machine gun"), which is a matter
+of what it is given to play and belongs with Phase 11's notation.

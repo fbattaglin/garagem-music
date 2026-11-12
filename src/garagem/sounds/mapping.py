@@ -127,6 +127,21 @@ def guitar_parts(
     return without_overlaps(parts)
 
 
+def lead_parts(instrument: ExsInstrument, hard_from: int) -> tuple[Part, ...]:
+    """The same strings with no palm mute: every velocity rings (ADR-031 stage F).
+
+    The lead sings a verse at 66, where a rhythm guitar's preset plays a muted string. Here the
+    soft pick runs from the bottom up to `hard_from` and the hard pick from it, so a quiet line
+    is a quiet ringing note and never a chug.
+    """
+    lowest = MIN_VELOCITY + 1
+    return tuple(
+        replace(part, vel_lo=MIN_VELOCITY) if part.vel_lo == lowest else part
+        for part in guitar_parts(instrument, lowest, hard_from)
+        if not part.name.endswith(" mute")
+    )
+
+
 def multisample_parts(instrument: ExsInstrument, transpose: int = 0) -> tuple[Part, ...]:
     """Every zone where Logic maps it, `transpose` semitones away, without its release noises.
 

@@ -16,6 +16,7 @@ from garagem.sounds.mapping import (
     Part,
     group_velocities,
     guitar_parts,
+    lead_parts,
     multisample_parts,
     note_name,
     rescale,
@@ -260,6 +261,22 @@ def test_with_the_line_moved_every_key_and_velocity_still_plays_exactly_one_samp
     for key in range(36, 80):
         for velocity in range(1, 128):
             assert len(playing(parts, key, velocity)) == 1, (key, velocity)
+
+
+def test_a_lead_rings_at_every_velocity_and_never_plays_a_palm_mute() -> None:
+    """The lead sings a verse at 66, under the rhythm guitars' split (ADR-031 stage F)."""
+    parts = lead_parts(a_strat(), 98)
+    assert parts and not any("mute" in part.name for part in parts)
+    assert {p.zone for p in parts} <= {p.zone for p in guitar_parts(a_strat(), 80, 98)}
+    for key in range(36, 80):
+        for velocity in range(1, 128):
+            assert len(playing(parts, key, velocity)) == 1, (key, velocity)
+
+
+def test_a_lead_picks_hard_from_the_same_line_as_the_guitars() -> None:
+    parts = lead_parts(a_strat(), 98)
+    assert {(p.vel_lo, p.vel_hi) for p in parts if p.name.endswith("soft")} == {(1, 97)}
+    assert {(p.vel_lo, p.vel_hi) for p in parts if p.name.endswith("hard")} == {(98, 127)}
 
 
 @pytest.mark.parametrize("hard_from", [80, 79, 128, 0])
