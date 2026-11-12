@@ -144,6 +144,18 @@ PHRASE_BARS: Final = 4
 # cymbal wash, so it keeps the closed hat at every dynamic.
 CLOSED_FEELS: Final[frozenset[Feel]] = frozenset({Feel.STRAIGHT16})
 
+# Where the left hand drops a ghost note between the backbeats (ADR-031 stage E). Under a
+# shuffle they sit on the swung eighths, and in halftime where the backbeat would have been.
+GHOSTS: Final[dict[Feel, Grid]] = {
+    Feel.STRAIGHT8: parse_grid(".......x.x......"),
+    Feel.STRAIGHT16: parse_grid(".......x.x......"),
+    Feel.SHUFFLE: parse_grid("......x...x....."),
+    Feel.HALFTIME: parse_grid("....x.......x..."),
+}
+# An intro's bare backbeat stays bare.
+GHOST_DYN: Final = 2
+NO_GHOSTS: Final[Grid] = parse_grid("................")
+
 # The climax, the one section a song lifts above its choruses (`arranger`): the right hand
 # leaves the hat for the ride (ADR-031 stage E). Every chorus used to be the same open hat,
 # so the last one had nothing left to add but volume.
@@ -163,6 +175,11 @@ def hat_for(feel: Feel, dyn: int, slot: int) -> int:
     if dyn >= RIDE_DYN:
         return RIDE
     return OPEN_HAT if dyn >= OPEN_HAT_DYN and slot % 2 == 0 else CLOSED_HAT
+
+
+def ghosts_for(feel: Feel, dyn: int) -> Grid:
+    """The slots a ghost note falls on in a bar of this feel, none in the quietest section."""
+    return GHOSTS[feel] if dyn >= GHOST_DYN else NO_GHOSTS
 
 
 def crash_on(dyn: int, bar: int) -> bool:

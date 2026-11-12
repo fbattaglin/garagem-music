@@ -44,7 +44,14 @@ from garagem.domain import (
 from garagem.dsl.lines import TOP_DEGREE, WIRE_INSTRUMENTS
 from garagem.dsl.realise import LEAD_BEATS, _at_degree
 from garagem.theory.chords import render_chart, render_key
-from garagem.theory.percussion import CRASH, GHOST_VELOCITY, KICK, SNARE, TIMEKEEPERS
+from garagem.theory.percussion import (
+    CRASH,
+    GHOST_VELOCITY,
+    KICK,
+    SNARE,
+    SNARE_GHOST,
+    TIMEKEEPERS,
+)
 from garagem.theory.scales import DEGREES, degree_to_pitch, pitch_of, steps_of
 from garagem.theory.validator import grid_slots
 from garagem.theory.voicings import RANGES, Register
@@ -172,8 +179,14 @@ def _slot_index(slots: Sequence[float], at: float) -> int:
 
 def _grid(slots: dict[int, list[Note]], pitches: tuple[int, ...]) -> str:
     wanted = set(pitches)
+    # A ghost note is the drummer's, not the chart's: reading a part back never writes one.
     return "".join(
-        ATTACK if any(note.pitch in wanted for note in slots.get(slot, ())) else REST
+        ATTACK
+        if any(
+            note.pitch in wanted and not (note.pitch == SNARE and note.velocity <= SNARE_GHOST)
+            for note in slots.get(slot, ())
+        )
+        else REST
         for slot in range(SIXTEENTHS_PER_BAR)
     )
 

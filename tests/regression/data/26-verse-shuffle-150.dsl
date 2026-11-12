@@ -1,4 +1,4 @@
-# DRM=91 BAS=32 GTR=144 KEY=32; notes sha256 143fef07a45866be
+# DRM=98 BAS=32 GTR=144 KEY=32; notes sha256 0d77669f70c05402
 SEC verse bars=8 key=D# feel=shuffle bpm=150 dyn=2 tension=0.35
 CHD | D# | Cm | G# | A# |
 DRM K:x.....x.x...x... S:....x.......x... H:x.x...x.x...x.x. C:x...............

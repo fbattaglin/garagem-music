@@ -1,4 +1,4 @@
-# DRM=89 BAS=32 GTR=144 KEY=48; notes sha256 acd902885ddae412
+# DRM=103 BAS=32 GTR=144 KEY=48; notes sha256 2586015d366ac39e
 SEC verse bars=8 key=F# feel=straight8 bpm=96 dyn=2 tension=0.35
 CHD | F# | D#m | B | C# |
 DRM K:x.......x....... S:....x.......x... H:x.x.x.x.x.x.x.x. C:x...............

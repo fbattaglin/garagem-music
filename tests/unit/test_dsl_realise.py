@@ -38,6 +38,7 @@ from garagem.theory.percussion import (
     OPEN_HAT,
     RIDE,
     SNARE,
+    SNARE_GHOST,
     TOM_HIGH,
     TOM_LOW,
 )
@@ -97,6 +98,9 @@ def slots(
     limit = beats_of((bar + 1) * SIXTEENTHS_PER_BAR, feel)
     found: set[int] = set()
     for note in part.notes:
+        if note.pitch == SNARE and note.velocity <= SNARE_GHOST:
+            # The drummer's ghost notes (ADR-031 stage E) are not what a line wrote.
+            continue
         if pitch is not None and note.pitch != pitch:
             continue
         if not grid[0] - 0.1 <= note.start_beats < limit - 0.1:
@@ -464,3 +468,48 @@ def test_an_engine_section_is_never_lifted(feel: Feel, dyn: int) -> None:
         slot for cymbal in (CLOSED_HAT, OPEN_HAT, RIDE) for slot in slots(part, 0, cymbal, feel)
     }
     assert tuple(sorted(hats)) == attacks_of(engine_hat.hat)
+
+
+# ---------------------------------------------------------------------------- ghost notes
+
+
+def ghost_slots(part: Part, bar: int) -> tuple[int, ...]:
+    return tuple(
+        round((note.start_beats - bar * 4) * 4)
+        for note in part.notes
+        if note.pitch == SNARE
+        and note.velocity == SNARE_GHOST
+        and bar * 4 <= note.start_beats < bar * 4 + 4
+    )
+
+
+def test_a_take_with_a_backbeat_gets_ghost_notes_between_its_strokes() -> None:
+    line = "DRM K:x.......x....... S:....x.......x... H:x.x.x.x.x.x.x.x.\n"
+    part = realise(parsed_from(line, a_section(bars=4, dyn=2)), 7).part(Instrument.DRUMS)
+    assert ghost_slots(part, 0) == (7, 9)
+    assert ghost_slots(part, 3) == (), "the fill's bar is the fill's"
+
+
+def test_a_ghost_never_lands_where_the_take_already_strikes() -> None:
+    line = "DRM K:x........x...... S:....x..x....x...\n"
+    part = realise(parsed_from(line, a_section(bars=2, dyn=3)), 7).part(Instrument.DRUMS)
+    assert ghost_slots(part, 0) == ()
+
+
+def test_a_bar_the_snare_sits_out_and_an_intro_stay_bare() -> None:
+    kick_only = "DRM K:x.......x.......\n"
+    part = realise(parsed_from(kick_only, a_section(bars=2, dyn=3)), 7).part(Instrument.DRUMS)
+    assert ghost_slots(part, 0) == ()
+    line = "DRM K:x.......x....... S:....x.......x...\n"
+    intro = realise(parsed_from(line, a_section(bars=2, dyn=1)), 7).part(Instrument.DRUMS)
+    assert ghost_slots(intro, 0) == ()
+
+
+def test_ghost_notes_move_no_other_note_of_the_take() -> None:
+    """They are added after the humaniser and draw nothing from the seed."""
+    line = "DRM K:x.......x....... S:....x.......x... H:x.x.x.x.x.x.x.x.\n"
+    part = realise(parsed_from(line, a_section(bars=4, dyn=2)), 7).part(Instrument.DRUMS)
+    full = [
+        note for note in part.notes if not (note.pitch == SNARE and note.velocity == SNARE_GHOST)
+    ]
+    assert len(full) + 6 == len(part.notes)

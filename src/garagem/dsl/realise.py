@@ -72,6 +72,7 @@ from garagem.domain import (
 )
 from garagem.dsl.lines import BarLine, BassLine, ChordLine, DrumLine, LeadLine, rhythm_of
 from garagem.dsl.stream import ORDER, ParsedSection
+from garagem.engines.drums import ghosted
 from garagem.engines.groove import (
     crash_on,
     fill_drum,
@@ -180,10 +181,10 @@ def _part(
         notes = _lead(lines, section)
     else:
         notes = _chordal(instrument, lines, section)
-    return Part(
-        instrument=instrument,
-        notes=separate(humanise(notes, rng, feel=section.feel)),
-    )
+    played = humanise(notes, rng, feel=section.feel)
+    if instrument is Instrument.DRUMS:
+        played = ghosted(played, section)
+    return Part(instrument=instrument, notes=separate(played))
 
 
 def _for_bar(lines: tuple[BarLine, ...], bar: int) -> BarLine:

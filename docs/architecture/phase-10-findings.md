@@ -181,5 +181,24 @@ get it too). Each of the ten songs in the show has exactly one such section. The
 feel keeps its closed hat. `TIMEKEEPERS`, the hat or the ride, is what a fill lifts the hand
 off and what the notation's `H` writes; `HATS` stays the pedal's conflict rule.
 
-**Still to come in this stage:** ghost notes, held back until these two are heard, since they
-would be everywhere at once.
+**Ghost notes, built on his "Seguimos em frente", not heard.** Between the backbeats the left
+hand drops a snare stroke at velocity 40 (`SNARE_GHOST`; the quietest full stroke is 47):
+slots 8 and 10 of sixteen in the straight feels, the swung eighths in a shuffle, where the
+backbeat would have been in halftime (`groove.GHOSTS`). Only from `dyn` 2, only in a bar that
+has a backbeat, never in the fill's bar, never where the hands or the kick already are.
+`drums.ghosted` adds them after the humaniser and draws nothing from the seed, so no other
+note of any song moved; `dsl/realise.py` calls it too, and the serialiser never writes a ghost
+as an `S`.
+
+As the show's ten songs now play, counted from the bake:
+
+| | Ghost notes | Ride | Toms |
+|---|---|---|---|
+| Smoking and Driving | 98 of 900 drum notes | 62 | 21 |
+| the ten songs | 10 to 112 | 0 (the two sixteenth-hat songs) to 112 | 13 to 25 |
+
+"Paper Crowns", the shuffle, gets 10: its kick is on most of the swung eighths already.
+
+**Three things in this stage are unheard at once** (broken fills, the ride, ghost notes). They
+are in different places, the end of a chorus, the last chorus and every verse, so one listen
+can still answer them apart.

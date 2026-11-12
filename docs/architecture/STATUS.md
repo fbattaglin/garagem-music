@@ -21,8 +21,8 @@ before the next.
 - [x] **D. A second guitar that is a second guitar.** GTR 2 plays GarageBand's other electric
       (§5): *"Guitarra mais suja e orgao mais alto."*
 - [ ] **E. A kit that is played:** fills on the toms, heard (§6): *"As viradas soam mais como
-      um baterista de verdade."* Then made heavier and broken as he asked, and a ride at the
-      climax: both built, not heard. Ghost notes follow.
+      um baterista de verdade."* Then made heavier and broken as he asked, a ride at the
+      climax, and ghost notes: all three built, none heard.
 - [ ] **F. A lead with a voice.**
 - [ ] **Nothing is installed**, and nothing regresses: suite, `ruff`, `mypy` clean.
 

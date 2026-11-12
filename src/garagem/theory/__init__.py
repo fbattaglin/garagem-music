@@ -37,6 +37,7 @@ from garagem.theory.percussion import (
     PEDAL_HAT,
     RIDE,
     SNARE,
+    SNARE_GHOST,
     TIMEKEEPERS,
 )
 from garagem.theory.repairer import repair
@@ -110,6 +111,7 @@ __all__ = [
     "SCALES",
     "SEMITONES_PER_OCTAVE",
     "SNARE",
+    "SNARE_GHOST",
     "STYLES",
     "SUFFIXES",
     "TIMEKEEPERS",

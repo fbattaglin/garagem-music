@@ -32,6 +32,12 @@ TOM_LOW: Final = 45
 TOM_FLOOR: Final = 43
 TOMS: Final[tuple[int, ...]] = (TOM_HIGH, TOM_MID, TOM_LOW, TOM_FLOOR)
 
+# A ghost note on the snare (ADR-031 stage E): the stick dropped from an inch, between the
+# backbeats. Far enough under the quietest full stroke the band writes (59, less the
+# humaniser's 12) that the notation can tell them apart: a ghost is the drummer's, and is
+# never written down as an `S`.
+SNARE_GHOST: Final = 40
+
 # One pedal, one hi-hat: two of these sounding in the same slot is physically impossible
 # and audibly wrong, which is the `hihat_conflict` rule.
 HATS: Final[frozenset[int]] = frozenset({CLOSED_HAT, PEDAL_HAT, OPEN_HAT})

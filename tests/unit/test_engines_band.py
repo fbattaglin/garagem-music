@@ -27,7 +27,7 @@ from garagem.engines.guitar import play as play_guitar
 from garagem.engines.keys import KEYS_FLOOR, ORGAN_DYN, ORGAN_FLOOR
 from garagem.engines.keys import play as play_keys
 from garagem.theory import POWER_ROOTS, RANGES, parse_chart, repair, validate
-from garagem.theory.percussion import CRASH, KICK, SNARE, TOMS
+from garagem.theory.percussion import CRASH, KICK, SNARE, SNARE_GHOST, TOMS
 
 PROGRESSION = parse_chart("| Em | C | G | D |")
 
@@ -97,7 +97,11 @@ def test_a_section_opens_with_a_crash_and_ends_with_a_fill() -> None:
     earlier = [note for note in part.notes if BEATS_PER_BAR <= note.start_beats < 2 * BEATS_PER_BAR]
     hands = {SNARE, *TOMS}
     struck_last = sum(1 for note in last_bar if note.pitch in hands)
-    struck_earlier = sum(1 for note in earlier if note.pitch in hands)
+    # Full strokes: the ghost notes between the backbeats are not what a fill is measured by.
+    struck_earlier = sum(
+        1 for note in earlier if note.pitch in hands and note.velocity > SNARE_GHOST
+    )
+    assert not any(note.velocity == SNARE_GHOST for note in last_bar)
     assert struck_last > struck_earlier
     assert any(note.pitch in TOMS for note in last_bar)
     assert not any(note.pitch in TOMS for note in earlier)
