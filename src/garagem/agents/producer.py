@@ -88,6 +88,7 @@ class Producer:
         model: ModelSpec,
         seed: int = 0,
         route: Route = everything,
+        on_disk: bool = False,
     ) -> None:
         self._provider = provider
         self._buffer = buffer
@@ -97,6 +98,10 @@ class Producer:
         self._model = model
         self._seed = seed
         self._route = route
+        # The answers were written before the performance (ADR-024) and arrive at once, so a
+        # section the route admits is never too short to ask for: without this the riff that
+        # opens a song (ADR-032), four bars long, would always be the floor's.
+        self._on_disk = on_disk
 
         # Attempted once and never again, whatever the outcome (P7). A section that came
         # back malformed is not more likely to come back well the second time, and the
@@ -189,7 +194,7 @@ class Producer:
         self._attempted.add((index, section))
         request = request_for(section, self._model)
 
-        if not worth_asking(section):
+        if not worth_asking(section) and not (self._on_disk and self._route(section)):
             # Not enough musical time for any model to answer inside the deadline.
             # Spending the call would buy a cancelled stream and the fallback we already
             # have for free.

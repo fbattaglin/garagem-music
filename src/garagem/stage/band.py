@@ -86,7 +86,13 @@ def build_setlist_provider(
     )
 
 
-def prime(buffer: ScoreBuffer, first: Section, *, margin_s: float = PRIME_MARGIN_S) -> float:
+def prime(
+    buffer: ScoreBuffer,
+    first: Section,
+    *,
+    margin_s: float = PRIME_MARGIN_S,
+    on_disk: bool = False,
+) -> float:
     """Wait for the first section, or give up. Returns how long it took, in seconds.
 
     The one place that sleeps, and it is before the music starts rather than during it —
@@ -97,8 +103,11 @@ def prime(buffer: ScoreBuffer, first: Section, *, margin_s: float = PRIME_MARGIN
     declines it and plays the floor — and waiting 3.9 s for an answer nobody requested
     delayed the downbeat of every performance for nothing. Found in `bench/jam-phase3.jsonl`
     on 2026-09-01, one run after the floor was raised from 1.5 s to a measured 5.0 s.
+
+    `on_disk` says the first section's take was written before the performance: it is waited
+    for whatever its length, and it arrives at once.
     """
-    if not worth_asking(first):
+    if not worth_asking(first) and not on_disk:
         return 0.0
     timeout_s = deadline_for(first) + margin_s
     started = time.monotonic()

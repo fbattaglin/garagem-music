@@ -7,7 +7,8 @@ bpm = [124, 148]
 # What the songwriter is told, with every question about a song in this style.
 # Rewritten on 2026-11-12 (`phase-10-findings.md` §3): the first wording asked for "simple
 # chords", a bass that "holds the root" and a melody "a crowd could sing back", and got a
-# nursery rhyme. Minor only until the floor has darker charts in a major key.
+# nursery rhyme. Minor only: the charts below make a major song darker too, but the players'
+# own melody rubs against them (`phase-11-findings.md` §1), and neither has been heard.
 direction = """
 Arena rock with weight and urgency: driven and a little dark even at its loudest, never
 cheerful and never a sing-along. The song stands on a riff, not on strummed chords. The bass
@@ -24,3 +25,27 @@ The verse melody is low, rhythmic and on few notes, starting off the beat. The c
 starts high and urgent, a short phrase of quick notes answered by one long held note, and its
 second phrase climbs higher than its first. A bridge drops to bass and drums, then builds.
 """
+
+# The style's own chords (ADR-032), as a rock chart writes them: a degree of the major scale,
+# `b` for flat, `m` for minor. Chords from outside the key are what keeps a loud song from
+# sounding cheerful: in a minor song the major four under the verse, in a major song the flat
+# six and flat seven where the diatonic charts had I, IV and V. A kind left out keeps the
+# arranger's chart.
+[charts.minor]
+verse = [["1m", "b3", "b7", "4"], ["1m", "1m", "b6", "b7"]]
+chorus = [["b6", "b7", "1m", "1m"], ["b6", "b3", "b7", "1m"]]
+bridge = [["4", "b6", "1m", "b7"], ["b3", "4", "b6", "b7"]]
+
+[charts.major]
+verse = [["1", "b7", "4", "1"], ["1", "1", "b3", "4"]]
+chorus = [["b6", "b7", "1", "1"], ["4", "b6", "b7", "1"]]
+bridge = [["b3", "4", "b6", "b7"], ["6m", "4", "b7", "5"]]
+
+# The style's own form (ADR-032), in place of the arranger's walk. The riff opens the song
+# alone, every chorus is climbed into through a pre-chorus, and the last one comes out of a
+# break. `top` and `end` are played once; the rounds between them are played in this order,
+# again from the first, until the song is as long as it was asked to be.
+[[forms]]
+top = ["riff", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["solo"], ["verse", "prechorus", "chorus"], ["bridge"]]
+end = ["break", "chorus", "outro"]

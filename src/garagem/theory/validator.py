@@ -148,9 +148,14 @@ def _bass_root_on_chord_change(part: Part, section: Section) -> list[Violation]:
     """A chord change with no root under it does not sound like that chord.
 
     The exemption above `ROOTLESS_TENSION` is the DSL's own: at high tension the bass is
-    allowed to sit on a third or a fifth and let the harmony float.
+    allowed to sit on a third or a fifth and let the harmony float. A bass that sits the
+    whole section out is exempt too.
     """
     if part.instrument is not Instrument.BASS or section.tension > ROOTLESS_TENSION:
+        return []
+    if not part.notes:
+        # A bass with no notes chose not to play (the riff alone, ADR-032), and the repair
+        # for this rule would write it a part.
         return []
 
     violations: list[Violation] = []

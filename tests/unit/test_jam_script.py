@@ -322,7 +322,7 @@ def test_the_producer_is_started_and_stopped_in_the_finally(
     monkeypatch.setattr(jam.Scheduler, "run", finished)
     # This test is about start/stop. The wait for a first section has its own test, and
     # leaving it in would spend the whole deadline waiting for a producer that is a stub.
-    monkeypatch.setattr(jam, "prime", lambda buffer, first: 0.0)
+    monkeypatch.setattr(jam, "prime", lambda buffer, first, **kwargs: 0.0)
     with_argv(monkeypatch, "--seconds", "10", "--generate", "--log", str(tmp_path / "jam.jsonl"))
 
     assert jam.main() == 0
@@ -369,7 +369,7 @@ def test_a_generated_run_logs_what_it_spent_and_reads_the_criteria_back(
     monkeypatch.setattr(jam, "Producer", Idle)
     monkeypatch.setattr(jam, "build_provider", lambda spec, catalog, budget: guarded)
     monkeypatch.setattr(jam.Scheduler, "run", finished)
-    monkeypatch.setattr(jam, "prime", lambda buffer, first: 0.0)
+    monkeypatch.setattr(jam, "prime", lambda buffer, first, **kwargs: 0.0)
     log = tmp_path / "jam.jsonl"
     with_argv(monkeypatch, "--seconds", "10", "--generate", "--log", str(log))
 
@@ -402,7 +402,7 @@ def test_the_producer_is_stopped_even_when_the_run_fails(
 
     monkeypatch.setattr(jam, "Producer", Recording)
     monkeypatch.setattr(jam, "build_provider", lambda spec, catalog, budget: object())
-    monkeypatch.setattr(jam, "prime", lambda buffer, first: 0.0)
+    monkeypatch.setattr(jam, "prime", lambda buffer, first, **kwargs: 0.0)
     monkeypatch.setattr(jam.Scheduler, "run", explode)
     with_argv(monkeypatch, "--seconds", "10", "--generate", "--log", str(tmp_path / "jam.jsonl"))
 
@@ -879,7 +879,7 @@ def test_a_setlist_run_plays_from_disk_and_never_builds_a_model_provider(
 
     monkeypatch.setattr(jam, "Producer", Idle)
     monkeypatch.setattr(jam.Scheduler, "run", finished)
-    monkeypatch.setattr(jam, "prime", lambda buffer, first: 0.0)
+    monkeypatch.setattr(jam, "prime", lambda buffer, first, **kwargs: 0.0)
     log = tmp_path / "jam.jsonl"
     with_argv(monkeypatch, "--setlist", str(a_fake_bake(tmp_path)), "--log", str(log))
 

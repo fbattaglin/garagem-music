@@ -110,11 +110,35 @@ bpm = 130
 style = "desert"
 
 [[song]]
-title = "Untitled 1"
-key = 7
+title = "Long Run"
+key = 3
 scale = "minor"
-feel = "shuffle"
+feel = "straight8"
 seconds = 200
-seed = 50
-bpm = 126
-style = "duo"
+seed = 51
+bpm = 144
+style = "arena"
+notes = "escura, refrão enorme"
+
+[[song]]
+title = "Space Sex"
+key = 9
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 53
+bpm = 114
+style = "desert"
+verdict = "approved"
+
+[[song]]
+title = "Surfing Odissey"
+key = 2
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 54
+bpm = 136
+style = "arena"
+notes = "Algo grandioso estilo Foo Fighters"
+verdict = "approved"

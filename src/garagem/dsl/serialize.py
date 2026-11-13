@@ -202,7 +202,9 @@ def _bass_line(
     notes = [note for slot in sorted(bar) for note in bar[slot]]
     rhythm = "".join(ATTACK if slot in bar else REST for slot in range(SIXTEENTHS_PER_BAR))
     if not notes:
-        return f"BAS deg=0 oct=0 rhy:{rhythm}"
+        # A bar the bass sits out, as a line that reads back: `deg=0` is no degree, and the
+        # first written rest (the riff alone, ADR-032) could not be parsed.
+        return f"BAS deg=1 oct=2 rhy:{rhythm}"
     first = notes[0]
     octave = first.pitch // 12 - 1
     ghosts = _positions(bar, lambda note: note.velocity < GHOST_VELOCITY)

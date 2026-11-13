@@ -15,17 +15,20 @@ anything to disagree with.
 is. The same policy therefore works in every key and in both modalities, and a chart can
 never fall outside its own key.
 
-A written form file can be layered on top later without touching this module: `arrange`
-returns sections, and the scheduler does not care who chose them.
+**A style may bring its own form** (ADR-032): a `Form`, laid out in place of the walk, with
+three kinds only a written form reaches: the riff alone at the top, a pre-chorus, and the
+break before the last chorus. A song that names no such style is walked as before, draw
+for draw.
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import re
+from collections.abc import Mapping, Sequence
 from random import Random
-from typing import Final
+from typing import Final, Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from garagem.domain import MAX_DYN, MIN_DYN, PITCH_CLASSES, Chart, Chord, Feel, Quality, Section
 from garagem.theory.errors import TheoryError
@@ -39,6 +42,40 @@ CHORUS: Final = "chorus"
 BRIDGE: Final = "bridge"
 SOLO: Final = "solo"
 OUTRO: Final = "outro"
+# Reached only from a style's written form (ADR-032), never by the walk.
+RIFF: Final = "riff"
+PRECHORUS: Final = "prechorus"
+BREAK: Final = "break"
+
+
+class Form(BaseModel):
+    """A song's form as a style writes it (ADR-032): how it opens, what it goes round, how
+    it ends.
+
+    `top` and `end` are played once. `rounds` are played between them in the order written,
+    again from the first when they run out, as many as the song's length asks for: the
+    part of a song that can be longer or shorter without becoming another song.
+    """
+
+    model_config = FROZEN
+
+    top: tuple[str, ...] = Field(min_length=1)
+    rounds: tuple[tuple[str, ...], ...] = ()
+    end: tuple[str, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _can_be_played(self) -> Self:
+        for kind in (*self.top, *(kind for round_ in self.rounds for kind in round_), *self.end):
+            if kind not in SHAPES:
+                raise ValueError(
+                    f"no section is called {kind!r}; a form is made of {', '.join(SHAPES)}"
+                )
+        if not all(self.rounds):
+            raise ValueError("a round of a form needs at least one section")
+        if self.end[-1] != OUTRO:
+            # The cue that ends a song early lands on the outro, and so must the song.
+            raise ValueError(f"a form ends on its {OUTRO}, not on {self.end[-1]!r}")
+        return self
 
 
 class SongBrief(BaseModel):
@@ -53,6 +90,12 @@ class SongBrief(BaseModel):
     minimum_seconds: float = Field(gt=0.0)
     # The song's tune (`Section.tune`). `arrange` takes the song's seed when none is given.
     tune: int | None = None
+    # A style's own charts (ADR-032): per kind of section, the chord rows a seed chooses
+    # among, written as `chord_named` reads them. A kind left out keeps the diatonic table.
+    charts: Mapping[str, tuple[tuple[str, ...], ...]] = Field(default_factory=dict)
+    # A style's own forms (ADR-032): the seed chooses one, and it is laid out in place of the
+    # walk. None, and the song is walked.
+    forms: tuple[Form, ...] = ()
 
 
 class Shape(BaseModel):
@@ -78,6 +121,13 @@ SHAPES: Final[dict[str, Shape]] = {
     # than at one. Tension above a bridge's, because the section is a peak and not a rest.
     SOLO: Shape(bars=8, dyn=3, tension=0.65),
     OUTRO: Shape(bars=4, dyn=2, tension=0.15),
+    # The riff alone: the guitar states it and the band has not come in (`band.SITS_OUT`).
+    RIFF: Shape(bars=4, dyn=2, tension=0.30),
+    # Half a verse long, between a verse and a chorus in size and nearer the chorus in
+    # tension: it exists to make the chorus arrive.
+    PRECHORUS: Shape(bars=4, dyn=3, tension=0.55),
+    # The floor drops out from under the song so the last chorus has somewhere to land from.
+    BREAK: Shape(bars=4, dyn=1, tension=0.40),
 }
 
 # What may follow what, and how often. No kind may follow itself: two identical adjacent
@@ -90,6 +140,11 @@ TRANSITIONS: Final[dict[str, tuple[tuple[str, int], ...]]] = {
     CHORUS: ((VERSE, 5), (BRIDGE, 3), (SOLO, 2)),
     BRIDGE: ((CHORUS, 7), (VERSE, 1)),
     SOLO: ((CHORUS, 7), (VERSE, 1)),
+    # The walk never reaches these three. They are here for the tail after a jump out of a
+    # written form (`continue_from`), which is walked from whatever kind was playing.
+    RIFF: ((VERSE, 1),),
+    PRECHORUS: ((CHORUS, 1),),
+    BREAK: ((CHORUS, 1),),
 }
 
 # Kinds that break a run of verse and chorus. A solo breaks it by existing, which is half of
@@ -124,6 +179,10 @@ MINOR_CHARTS: Final[dict[str, tuple[tuple[int, ...], ...]]] = {
     # been soloing over for sixty years.
     SOLO: ((1, 7, 6, 5), (1, 4, 5, 1)),
     OUTRO: ((1, 6, 1, 1), (1, 7, 1, 1)),
+    RIFF: ((1, 1), (1, 7)),
+    # A pre-chorus leaves on a chord that is not home, so the chorus is what resolves it.
+    PRECHORUS: ((4, 4, 7, 7), (6, 6, 7, 7)),
+    BREAK: ((1, 1), (1, 6)),
 }
 
 MAJOR_CHARTS: Final[dict[str, tuple[tuple[int, ...], ...]]] = {
@@ -133,9 +192,21 @@ MAJOR_CHARTS: Final[dict[str, tuple[tuple[int, ...], ...]]] = {
     BRIDGE: ((6, 4, 1, 5), (2, 5, 1, 6)),
     SOLO: ((1, 4, 5, 4), (6, 4, 5, 1)),
     OUTRO: ((1, 4, 1, 1), (1, 5, 1, 1)),
+    RIFF: ((1, 1), (1, 4)),
+    PRECHORUS: ((4, 4, 5, 5), (2, 4, 5, 5)),
+    BREAK: ((1, 1), (6, 4)),
 }
 
 MINOR_THIRD: Final = 3
+
+# A chord as a rock chart writes it (ADR-032): a degree of the **major** scale, a `b` before
+# it for a semitone lower, an `m` after it for a minor chord. `b6` in C is A flat major, `1m`
+# is C minor, `4` is F major. Counted from the major scale whatever the song's own, so the
+# same word is the same chord in every style file, and a chord from outside the key (the
+# flat six and flat seven of a major-key rock chorus, the major four of a minor verse) is
+# written the way a chord inside it is.
+CHORD_NAME: Final = re.compile(r"^(b?)([1-7])(m?)$")
+MAJOR_STEPS: Final = (0, 2, 4, 5, 7, 9, 11)
 
 # How much bigger the last chorus is than the others: one step of `dyn`, a little more
 # tension. One step, because `dyn` indexes the groove table and two would skip a pattern.
@@ -165,6 +236,10 @@ def arrange(brief: SongBrief, seed: int) -> tuple[Section, ...]:
     charts = _charts_for(brief.scale)
     rng = Random(seed)
 
+    if brief.forms:
+        kinds = _laid_out(brief, rng.choice(brief.forms))
+        return tuple(_section(brief, kind, charts, rng) for kind in kinds)
+
     kinds = [INTRO]
     run = 0
     seconds = _seconds(brief, INTRO)
@@ -176,6 +251,35 @@ def arrange(brief: SongBrief, seed: int) -> tuple[Section, ...]:
     kinds.append(OUTRO)
 
     return tuple(_section(brief, kind, charts, rng) for kind in kinds)
+
+
+def _laid_out(brief: SongBrief, form: Form) -> list[str]:
+    """A written form at the song's length: rounds added, in order, until it is long enough.
+
+    A form with no rounds is the length it was written, whatever was asked.
+    """
+    kinds = list(form.top)
+    seconds = sum(_seconds(brief, kind) for kind in (*form.top, *form.end))
+    turn = 0
+    while form.rounds and seconds < brief.minimum_seconds:
+        round_ = form.rounds[turn % len(form.rounds)]
+        kinds.extend(round_)
+        seconds += sum(_seconds(brief, kind) for kind in round_)
+        turn += 1
+    return [*kinds, *form.end]
+
+
+def chord_named(key: int, name: str) -> Chord:
+    """The chord a chart word names in `key`: `b7` in E is D major, `6m` is C sharp minor."""
+    match = CHORD_NAME.match(name)
+    if match is None:
+        raise TheoryError(
+            f"{name!r} is not a chord a chart can name: a degree 1 to 7, a b before it "
+            "for flat, an m after it for minor, as in b7 or 6m"
+        )
+    flat, degree, minor = match.groups()
+    root = key + MAJOR_STEPS[int(degree) - 1] - (1 if flat else 0)
+    return Chord(root=root % PITCH_CLASSES, quality=Quality.MINOR if minor else Quality.MAJOR)
 
 
 def _following(last: str, run: int, rng: Random) -> str:
@@ -353,7 +457,13 @@ def _section(
     rng: Random,
 ) -> Section:
     shape = SHAPES[kind]
-    degrees = rng.choice(charts[kind])
+    # One draw either way, so a style's charts move no other choice the seed makes.
+    if kind in brief.charts:
+        chords = tuple(chord_named(brief.key, name) for name in rng.choice(brief.charts[kind]))
+    else:
+        chords = tuple(
+            diatonic(brief.key, brief.scale, degree) for degree in rng.choice(charts[kind])
+        )
     return Section(
         name=kind,
         bars=shape.bars,
@@ -363,13 +473,18 @@ def _section(
         bpm=brief.bpm,
         dyn=shape.dyn,
         tension=shape.tension,
-        chart=Chart(chords=tuple(diatonic(brief.key, brief.scale, degree) for degree in degrees)),
+        chart=Chart(chords=chords),
         tune=brief.tune,
     )
 
 
 def _seconds(brief: SongBrief, kind: str) -> float:
     return SHAPES[kind].bars * BEATS_PER_BAR * SECONDS_PER_MINUTE / brief.bpm
+
+
+def is_minor(scale: str) -> bool:
+    """Whether a scale's third is minor: which of a style's two sets of charts a song takes."""
+    return steps_of(scale)[2] <= MINOR_THIRD
 
 
 def _charts_for(scale: str) -> dict[str, tuple[tuple[int, ...], ...]]:

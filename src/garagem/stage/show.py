@@ -177,6 +177,7 @@ def run_show(
             takes=len(song.playable()),
             serving="baked",
         )
+        held = only(briefings(song))
         producer = Producer(
             provider,
             buffer,
@@ -184,10 +185,11 @@ def run_show(
             plan,
             model=by_id(catalog, setlist.model),
             seed=song.seed,
-            route=only(briefings(song)),
+            route=held,
+            on_disk=True,
         )
         producer.start()
-        prime(buffer, song.form[0])
+        prime(buffer, song.form[0], on_disk=held(song.form[0]))
         keyboard.start(cues.offer)
         if minilab is not None:
             try:

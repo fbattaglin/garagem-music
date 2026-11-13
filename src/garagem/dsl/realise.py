@@ -72,6 +72,7 @@ from garagem.domain import (
 )
 from garagem.dsl.lines import BarLine, BassLine, ChordLine, DrumLine, LeadLine, rhythm_of
 from garagem.dsl.stream import ORDER, ParsedSection
+from garagem.engines.arranger import RIFF
 from garagem.engines.drums import ghosted
 from garagem.engines.groove import (
     crash_on,
@@ -248,6 +249,9 @@ def _arranged(
     the whole of it. Same guard as the engine's `section.bars > 1`.
     """
     if field == "crash":
+        if section.name == RIFF:
+            # The riff alone (ADR-032): nobody has come in, the cymbal included.
+            return NO_ATTACKS
         return CRASH_HEAD if crash_on(section.dyn, bar) else NO_ATTACKS
     if bar == section.bars - 1 and section.bars > 1:
         if field == "snare":

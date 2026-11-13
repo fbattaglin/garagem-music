@@ -475,6 +475,30 @@ NOT_THE_EXAMPLE: Final = (
 )
 
 
+# What a kind of section only a style's written form reaches is (ADR-032), said in the message:
+# the system block names verse, chorus, bridge and solo and is a cache prefix. A kind that is
+# not here is briefed in exactly the words it always was.
+KIND_NOTES: Final[dict[str, str]] = {
+    "riff": (
+        "This is the riff alone, at the top of the song: the guitar plays the song's riff by "
+        "itself, as written in the material, and nobody else has come in yet. Write BAS, KEY "
+        "and LED as rests in every bar. The drums rest too, except for a fill in the last bar "
+        "that brings the band in.\n"
+    ),
+    "prechorus": (
+        "This is a pre-chorus: a short climb out of the verse that makes the chorus arrive. "
+        "Tighter and more insistent than the verse, rising bar by bar, and never as full as "
+        "the chorus it sets up. The lead may hold one rising phrase or rest.\n"
+    ),
+    "break": (
+        "This is the break before the last chorus: the band drops out from under the song so "
+        "the chorus after it lands as the biggest moment. Only the drums and the bass play, "
+        "quiet and tense, and the last bar swells. Write GTR, KEY and LED as rests in every "
+        "bar.\n"
+    ),
+}
+
+
 def songwriter_brief(
     section: Section,
     theme: str,
@@ -503,6 +527,7 @@ def songwriter_brief(
         + (f"The song's material:\n{material}\n\n" if material else "")
         + (f"{place}\n" if place else "")
         + _which_melody(section.name, material)
+        + KIND_NOTES.get(section.name, "")
         + f"SEC {section.name} bars={section.bars} "
         f"key={render_key(section.key, section.scale)} "
         f"feel={section.feel} bpm={section.bpm:g} dyn={section.dyn} "

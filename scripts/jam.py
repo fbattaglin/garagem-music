@@ -575,9 +575,12 @@ def main() -> int:
                 )
             else:
                 sys.stderr.write(f"generating with {model.id}\n")
-            producer = Producer(provider, buffer, log, shared, model=model, seed=seed, route=route)
+            baked = setlist is not None
+            producer = Producer(
+                provider, buffer, log, shared, model=model, seed=seed, route=route, on_disk=baked
+            )
             producer.start()
-            waited = prime(buffer, form[0])
+            waited = prime(buffer, form[0], on_disk=baked and route(form[0]))
             if setlist is not None:
                 pass  # Nothing about who wrote the first section: curation listens blind.
             elif buffer.take(0) is not None:

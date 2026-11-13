@@ -3,6 +3,7 @@
 from garagem.engines.arranger import (
     SHAPES,
     TRANSITIONS,
+    Form,
     SongBrief,
     arrange,
     candidate_for,
@@ -52,6 +53,7 @@ __all__ = [
     "TRANSITIONS",
     "Ending",
     "FillStyle",
+    "Form",
     "Groove",
     "SongBrief",
     "arrange",

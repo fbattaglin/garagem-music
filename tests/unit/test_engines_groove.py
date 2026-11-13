@@ -8,6 +8,7 @@ either ever moves, this fails rather than the music.
 
 from __future__ import annotations
 
+from itertools import pairwise
 from random import Random
 
 import pytest
@@ -182,13 +183,40 @@ def test_a_different_pitch_at_the_same_moment_is_left_alone() -> None:
     assert separate(chord) == tuple(sorted(chord, key=lambda n: (n.start_beats, n.pitch)))
 
 
-def test_separating_never_loses_a_note_or_makes_one_silent() -> None:
+def test_separating_never_loses_a_note_it_has_room_for_or_makes_one_silent() -> None:
     crowded = tuple(
         Note(pitch=40, start_beats=index * 0.05, duration_beats=2.0) for index in range(10)
     )
     separated = separate(crowded)
     assert len(separated) == len(crowded)
     assert all(note.duration_beats > 0.0 for note in separated)
+
+
+def test_two_attacks_too_close_to_shorten_between_are_one_stroke() -> None:
+    """Heard as a song stuck on one section: Live cut the first note under the shortest a
+    note may be, and the write never confirmed (`phase-11-findings.md` §2)."""
+    snare = (
+        Note(pitch=38, start_beats=27.6685, duration_beats=0.25, velocity=105),
+        Note(pitch=38, start_beats=27.6762, duration_beats=0.25, velocity=40),
+        Note(pitch=38, start_beats=29.0, duration_beats=0.25, velocity=40),
+        Note(pitch=38, start_beats=29.01, duration_beats=0.25, velocity=90),
+    )
+    separated = separate(snare)
+    assert [(note.start_beats, note.velocity) for note in separated] == [
+        (27.6685, 105),
+        (29.01, 90),
+    ]
+    assert separate(separated) == separated
+
+
+def test_what_is_separated_never_overlaps_its_own_pitch() -> None:
+    rng = Random(7)
+    crowded = tuple(
+        Note(pitch=38, start_beats=rng.uniform(0.0, 4.0), duration_beats=0.5) for _ in range(200)
+    )
+    separated = separate(crowded)
+    for first, second in pairwise(separated):
+        assert first.start_beats + first.duration_beats <= second.start_beats
 
 
 def test_separating_is_idempotent() -> None:

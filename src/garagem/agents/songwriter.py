@@ -42,6 +42,7 @@ from garagem.dsl import (
 )
 from garagem.dsl.errors import DslError
 from garagem.dsl.fragments import StringField
+from garagem.dsl.schema import KIND_NOTES
 from garagem.engines import Ending, completed, play_section
 from garagem.llm import (
     Budget,
@@ -131,13 +132,28 @@ class Planned:
     direction: str = ""
 
 
+def worth_writing(section: Section) -> bool:
+    """Whether the songwriter is asked for this section.
+
+    What has the musical time for a live call (`worth_asking`, which a bake inherited), and
+    the kinds a style's written form adds (ADR-032): each is four bars, too short for that
+    rule at any tempo, and the riff alone is the one section that has to be the song's own.
+    """
+    return worth_asking(section) or section.name in KIND_NOTES
+
+
 def plan_song(song: SongSpec, bpm: float, styles: Mapping[str, Style] | None = None) -> Planned:
-    form, endings = arranged(song, bpm)
+    style = (styles or {}).get(song.style)
+    form, endings = (
+        arranged(song, bpm)
+        if style is None
+        else arranged(song, bpm, style.charts_for(song.scale), style.forms)
+    )
     return Planned(
         song,
         form,
         endings,
-        askable(form, worth_asking),
+        askable(form, worth_writing),
         direction_for(song, dict(styles or {})),
     )
 
@@ -163,7 +179,7 @@ def planned_from(song: Song, direction: str = "") -> Planned:
         style=song.style,
         notes=song.notes,
     )
-    return Planned(spec, song.form, song.endings, askable(song.form, worth_asking), direction)
+    return Planned(spec, song.form, song.endings, askable(song.form, worth_writing), direction)
 
 
 def place_of(song: Planned, index: int) -> str:

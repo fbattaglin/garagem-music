@@ -29,6 +29,7 @@ from random import Random
 from typing import Final
 
 from garagem.domain import Instrument, Part, Section, SectionScore
+from garagem.engines.arranger import BREAK, RIFF
 from garagem.engines.bass import play as play_bass
 from garagem.engines.double import double
 from garagem.engines.drums import play as play_drums
@@ -46,6 +47,15 @@ ENGINES: Final[tuple[tuple[Instrument, Callable[[Section, Random], Part]], ...]]
 )
 
 
+# Who does not play in a kind of section (ADR-032): the riff at the top is the guitar's alone,
+# and the break before the last chorus is the drums and the bass. Each still draws from the
+# generator and then plays nothing, so who sits out moves nobody else's part.
+SITS_OUT: Final[dict[str, frozenset[Instrument]]] = {
+    RIFF: frozenset({Instrument.DRUMS, Instrument.BASS, Instrument.KEYS, Instrument.LEAD}),
+    BREAK: frozenset({Instrument.GUITAR, Instrument.KEYS, Instrument.LEAD}),
+}
+
+
 def play_section(section: Section, seed: int) -> SectionScore:
     """Six parts and the seed that produced them. Pure, total, and offline.
 
@@ -55,7 +65,11 @@ def play_section(section: Section, seed: int) -> SectionScore:
     between a line of rests and no line at all.
     """
     rng = Random(seed)
-    parts = tuple(play(section, rng) for _, play in ENGINES)
+    out = SITS_OUT.get(section.name, frozenset())
+    parts = tuple(
+        Part(instrument=instrument) if instrument in out else part
+        for instrument, part in ((instrument, play(section, rng)) for instrument, play in ENGINES)
+    )
     return with_double(SectionScore(section=section, parts=parts, seed=seed))
 
 

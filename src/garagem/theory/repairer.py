@@ -169,7 +169,8 @@ def _root_on_every_change(notes: list[Note], section: Section) -> list[Note]:
     thing the rule exists to stop, and a bass line with one extra root note is closer to
     the briefing than one that skips the change.
     """
-    if section.tension > ROOTLESS_TENSION:
+    if section.tension > ROOTLESS_TENSION or not notes:
+        # No notes is a bass that sat the section out (`validator`), not one that missed.
         return notes
 
     repaired = list(notes)

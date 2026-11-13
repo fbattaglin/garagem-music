@@ -397,6 +397,7 @@ evidence, or when a criterion is explicitly waived in an ADR with its threshold 
 | 6 | The songwriter: whole songs composed offline, with riffs, bass lines and a lead voice | Closed · 2026-09-20 · one deviation, no waiver |
 | 7 | The arrangement: a solo section, relief in the form, an announced fill | Closed · 2026-10-10 · no deviation, no waiver |
 | 10 | The sound: a mix, guitars that hit harder, a kit that is played, a lead with a voice | Closed · 2026-11-12 · nothing installed · *"O lead finalmente ganhou uma voz e destaque"* ([ADR-031](docs/architecture/ADR-031-the-sound.md)) |
+| 11 | Songs with an identity: a style's own chords, its own form, a guitar line | **Current** · arena has its own chords, not heard yet ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) |
 | 9 | The studio: a second screen, where the show is prepared | **V2 · 2026-11-11** · used and heard: *"Um salto comparado com V1"* · two criteria open ([ADR-030](docs/architecture/ADR-030-the-studio.md)) |
 | 8 | The MVP: modern rock parts and sound, a melody, and a stage you can run | **V1 · 2026-11-11** · not gated: the whole setlist in one run is carried forward ([ADR-028](docs/architecture/ADR-028-the-mvp-stage.md), [ADR-029](docs/architecture/ADR-029-the-band-borrows-garagebands-library.md)) |
 

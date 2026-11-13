@@ -7,6 +7,9 @@ One file per style in `styles/`. Today a style has two readers:
 - **the studio**, which starts a new song from the style's palette: a feel, a tempo and a
   scale the style would choose.
 
+And (ADR-032) **the arranger**, which takes the style's own chords and its own form where
+the style wrote them.
+
 The players do not read it yet. They play every style with the same hands, which is why a
 style's direction describes the writing and promises nothing about the sound.
 
@@ -28,9 +31,14 @@ from typing import Any, Self
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from garagem.domain import Feel
+from garagem.engines.arranger import SHAPES, Form, chord_named, is_minor
 from garagem.setlist.setlist import SetlistError, SongSpec
+from garagem.theory import TheoryError
 
 FROZEN = ConfigDict(frozen=True, extra="forbid")
+# A style's charts: under `major` or `minor`, per kind of section, the chord rows to choose from.
+Charts = dict[str, tuple[tuple[str, ...], ...]]
+MODES = ("major", "minor")
 # How long a new song is asked to be, until somebody says otherwise.
 DEFAULT_SECONDS = 200.0
 KEYS = 12
@@ -49,6 +57,36 @@ class Style(BaseModel):
     scales: tuple[str, ...] = Field(min_length=1)
     # The slowest and the fastest tempo the style would choose.
     bpm: tuple[float, float]
+    # The style's own chords (ADR-032), for a song in a major key and for one in a minor: per
+    # kind of section, rows written as `engines.arranger.chord_named` reads them. A kind or a
+    # mode left out plays the arranger's diatonic charts.
+    charts: dict[str, Charts] = Field(default_factory=dict)
+    # The style's own forms (ADR-032): how a song in it opens, what it goes round and how it
+    # ends. A new song takes one, chosen by its seed; a style with none is walked by the
+    # arranger.
+    forms: tuple[Form, ...] = ()
+
+    @model_validator(mode="after")
+    def _charts_can_be_played(self) -> Self:
+        for mode, kinds in self.charts.items():
+            if mode not in MODES:
+                raise ValueError(f"{self.name}: charts are for {' or '.join(MODES)}, not {mode!r}")
+            for kind, rows in kinds.items():
+                if kind not in SHAPES:
+                    raise ValueError(f"{self.name}: no section is called {kind!r}")
+                if not rows or not all(rows):
+                    raise ValueError(f"{self.name}: {mode} {kind} needs at least one chord")
+                try:
+                    for row in rows:
+                        for name in row:
+                            chord_named(0, name)
+                except TheoryError as exc:
+                    raise ValueError(f"{self.name}: {exc}") from exc
+        return self
+
+    def charts_for(self, scale: str) -> Charts:
+        """The style's charts for a song in `scale`; none when it wrote none for that mode."""
+        return self.charts.get("minor" if is_minor(scale) else "major", {})
 
     @model_validator(mode="after")
     def _tempo_is_a_range(self) -> Self:

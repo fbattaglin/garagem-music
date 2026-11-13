@@ -56,7 +56,7 @@ from garagem.domain import (
     beats_of,
     parse_grid,
 )
-from garagem.engines.arranger import BRIDGE, CHORUS, SOLO, VERSE
+from garagem.engines.arranger import BRIDGE, CHORUS, PRECHORUS, SOLO, VERSE
 from garagem.engines.groove import fill_for
 from garagem.engines.humanise import MIN_DURATION_BEATS, RELEASE_BEATS, humanise, separate
 from garagem.theory.percussion import CRASH, GHOST_VELOCITY, KICK, SNARE, TIMEKEEPERS
@@ -83,6 +83,9 @@ ENDINGS: Final[dict[tuple[str, str], Ending]] = {
     # is the band coming up under the soloist's last phrase. The stop is still saved for the
     # last chorus, whatever came before it — `endings_for` sees to that.
     (SOLO, CHORUS): Ending.BUILD,
+    # What a pre-chorus is for. A break is not listed: it comes before the last chorus,
+    # which `endings_for` reaches with a stop.
+    (PRECHORUS, CHORUS): Ending.BUILD,
 }
 
 # Two bars of an eight-bar section swell, and one of anything shorter: a two-bar build in a

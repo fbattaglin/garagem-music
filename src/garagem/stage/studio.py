@@ -40,7 +40,7 @@ from typing import Final, TextIO
 
 from pydantic import ValidationError
 
-from garagem.agents import composer, worth_asking
+from garagem.agents import composer
 from garagem.agents.songwriter import (
     Planned,
     compose_song,
@@ -51,6 +51,7 @@ from garagem.agents.songwriter import (
     plan_song,
     planned_from,
     redo,
+    worth_writing,
 )
 from garagem.daw import load_session
 from garagem.domain import Feel
@@ -283,7 +284,7 @@ class Studio:
     def _written(self, baked: Song | None) -> str:
         if baked is None:
             return "-"
-        asked = len(askable(baked.form, worth_asking))
+        asked = len(askable(baked.form, worth_writing))
         marks = sum(1 for take in baked.takes if take.status is not TakeStatus.UNMARKED)
         return f"{len(baked.takes)}/{asked}" + (f" {marks}m" if marks else "")
 

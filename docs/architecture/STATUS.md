@@ -1,9 +1,23 @@
 # Roadmap status
 
+**Current phase: 11 — songs with an identity**
+([ADR-032](ADR-032-songs-with-an-identity.md)). A style reaches more than the songwriter: its
+own chords, then its own form, a guitar that can be given a line, and the players.
+
+## Phase 11 exit criteria
+
+- [x] **A. A style has its own chords.** Chart words (`b6`, `b7`, `1m`) and arena's charts
+      (`phase-11-findings.md` §1). Heard in "Long Run" on 2026-11-12: *"Achei tudo ótimo."*
+- [x] **B. A style has its own form.** `[[forms]]` in a style file, and three kinds a written
+      form reaches: `riff`, `prechorus`, `break`; arena's form (`phase-11-findings.md` §3).
+      Heard in "Surfing Odissey" on 2026-11-12: *"Até achei a música de teste a mais
+      elaborada composta até agora."*
+- [ ] **C. The guitar can be given a line.**
+- [ ] **D. A style reaches the players.**
+
 **Phase 10 — the sound — closed on 2026-11-12** ([ADR-031](ADR-031-the-sound.md)), on
-Fabiano's *"Escutei mais de uma música achei muito bom. O lead finalmente ganhou uma voz e destaque."* and his "Fechar fase 10 e seguir adiante". Nothing was installed. **Next:
-Phase 11**, songs with an identity: riff notation, form templates, borrowed chords, styles
-reaching the players. It has no ADR yet.
+Fabiano's *"Escutei mais de uma música achei muito bom. O lead finalmente ganhou uma voz e
+destaque."* and his "Fechar fase 10 e seguir adiante". Nothing was installed.
 
 Carried out of Phase 10, none blocking: the main track's devices are not checked by name; his
 "um pouco mais raw não seria problema"; the lead's repeated notes; the rewritten arena

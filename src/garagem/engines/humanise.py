@@ -36,6 +36,9 @@ RELEASE_BEATS: Final = 0.01
 # A note shortened by `separate` never becomes silence with a velocity.
 MIN_DURATION_BEATS: Final = 0.02
 
+# Rounding, when two attacks sit exactly as close as `separate` can still shorten between.
+EPSILON: Final = 1e-9
+
 MIN_VELOCITY: Final = 1
 TOP_VELOCITY: Final = 127
 
@@ -92,11 +95,30 @@ def separate(notes: Iterable[Note], *, gap_beats: float = RELEASE_BEATS) -> tupl
     that is still sounding, which is a different sound from the one that was written.
 
     Runs *after* humanising, because humanising is what creates the overlap.
+
+    **Two attacks of one pitch too close to shorten between are one stroke.** A note cannot
+    be made shorter than `MIN_DURATION_BEATS`, so a second attack inside that and the gap
+    would still overlap, and the section would never be written: a snare hit and a ghost
+    note 0.008 beats apart kept one song on the same section for a whole performance
+    (`phase-11-findings.md` §2). The louder of the two stays, the earlier on a tie.
     """
     ordered = sorted(notes, key=lambda note: (note.pitch, note.start_beats))
+    strokes: list[Note] = []
+    for note in ordered:
+        last = strokes[-1] if strokes else None
+        if (
+            last is not None
+            and last.pitch == note.pitch
+            and note.start_beats - last.start_beats < MIN_DURATION_BEATS + gap_beats - EPSILON
+        ):
+            if note.velocity > last.velocity:
+                strokes[-1] = note
+            continue
+        strokes.append(note)
+
     separated: list[Note] = []
-    for index, note in enumerate(ordered):
-        following = ordered[index + 1] if index + 1 < len(ordered) else None
+    for index, note in enumerate(strokes):
+        following = strokes[index + 1] if index + 1 < len(strokes) else None
         if following is None or following.pitch != note.pitch:
             separated.append(note)
             continue

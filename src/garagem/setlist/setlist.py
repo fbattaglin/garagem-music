@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import hashlib
 import tomllib
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
@@ -50,6 +50,7 @@ from garagem.dsl import brief, parse_text, realise, sec_line
 from garagem.dsl.lines import SEC
 from garagem.engines import (
     Ending,
+    Form,
     SongBrief,
     arrange,
     completed,
@@ -193,14 +194,25 @@ def save_spec(spec: SetlistSpec, path: Path) -> None:
     path.write_text(render_spec(spec, header), encoding="utf-8")
 
 
-def arranged(song: SongSpec, bpm: float) -> tuple[tuple[Section, ...], tuple[Ending, ...]]:
-    """The song's form and endings, as `jam.py` arranges one: at its own tempo, or at `bpm`."""
+def arranged(
+    song: SongSpec,
+    bpm: float,
+    charts: Mapping[str, tuple[tuple[str, ...], ...]] | None = None,
+    forms: Sequence[Form] = (),
+) -> tuple[tuple[Section, ...], tuple[Ending, ...]]:
+    """The song's form and endings, as `jam.py` arranges one: at its own tempo, or at `bpm`.
+
+    `charts` are its style's own chords and `forms` its own forms (ADR-032); without them
+    the arranger's.
+    """
     brief_ = SongBrief(
         key=song.key,
         scale=song.scale,
         bpm=bpm if song.bpm is None else song.bpm,
         feel=song.feel,
         minimum_seconds=song.seconds,
+        charts=dict(charts or {}),
+        forms=tuple(forms),
     )
     form = with_climax(arrange(brief_, song.seed))
     return form, endings_for(form)
