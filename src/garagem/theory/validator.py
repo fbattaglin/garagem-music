@@ -34,6 +34,7 @@ from garagem.domain import (
     SIXTEENTHS_PER_BEAT,
     Chart,
     Instrument,
+    Note,
     Part,
     Section,
     SectionScore,
@@ -144,6 +145,24 @@ def _range(part: Part, section: Section) -> list[Violation]:
 # ------------------------------------------------------------- bass root on chord change
 
 
+def holds_root(note: Note, root: int, downbeat: float) -> bool:
+    """Whether `note` is the root under a chord change at `downbeat`.
+
+    On it, within a sixteenth either way, or pushed (ADR-032): struck earlier and still
+    sounding a sixteenth into the bar. An ordinary bass note on the slot before the bar line
+    has stopped by then, so nothing written before a push could be said counts where it did
+    not.
+    """
+    if note.pitch % PITCH_CLASSES != root:
+        return False
+    if abs(note.start_beats - downbeat) <= ROOT_WINDOW_BEATS:
+        return True
+    return (
+        note.start_beats < downbeat
+        and note.start_beats + note.duration_beats >= downbeat + ROOT_WINDOW_BEATS
+    )
+
+
 def _bass_root_on_chord_change(part: Part, section: Section) -> list[Violation]:
     """A chord change with no root under it does not sound like that chord.
 
@@ -164,12 +183,7 @@ def _bass_root_on_chord_change(part: Part, section: Section) -> list[Violation]:
             continue
         downbeat = bar * BEATS_PER_BAR
         root = section.chart.at(bar).root
-        landed = any(
-            note.pitch % PITCH_CLASSES == root
-            and abs(note.start_beats - downbeat) <= ROOT_WINDOW_BEATS
-            for note in part.notes
-        )
-        if not landed:
+        if not any(holds_root(note, root, downbeat) for note in part.notes):
             violations.append(
                 Violation(
                     rule="bass_root_on_chord_change",

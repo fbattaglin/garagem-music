@@ -78,3 +78,67 @@ missed. In the session he played, all 17 sections before the outro came from the
 songwriter's takes, the four-bar ones included, and no beat was lost. Asked whether any of
 the three new parts bothered him: *"Nenhuma delas me incomodou. Até achei a música de teste
 a mais elaborada composta até agora."* He approved the song. Stage B is closed on that.
+
+## 4. Stage C: the guitar can be given a line
+
+**Built.** Three things the bake's notation can now say, each read only where it is written,
+so no stored take moves (the suite's golden files and the 88 takes in `setlists/show.json`
+use none of them):
+
+| Written | What is heard |
+|---|---|
+| `GTR oct=2 deg:1=1,4=1,7=5 palm=on` | the guitar one note at a time: a riff, not chords |
+| `push=15` on `BAS` and `GTR` | that hit is the next bar's chord, early, held over the bar line |
+| `stop=3` on the `DRM` line | from that slot to the bar line the whole band is silent |
+
+Unison needed no notation: the bass writes the riff's own map an octave down, and the
+songwriter is told to.
+
+**The song's material is now a guitar riff.** The theme call asks for two `GTR` lines where
+it asked for two `BAS` lines. A song composed before keeps its material and is still read.
+
+**Two things found by running a section through the whole path:**
+
+- The repairer wrote a bass root on the downbeat a push had just reached for, which kills
+  the push. A root struck early and still sounding a sixteenth into the bar now counts.
+- A stop has to be applied last: the arrangement's fill, the lifted hat and the ghost notes
+  each filled the silence when it was applied first.
+
+**Not known until a song is paid for:** whether the songwriter uses the three, and how
+often a line of the new kind is refused. A refused section is asked for once more and then
+played by the floor, as always; the studio prints how many were missed.
+
+**The show's own endings can cover a stop.** A stop the songwriter wrote in a section's last
+bar is under the fill, build or stop the scheduler writes there.
+
+**Heard, 2026-11-12,** in an arena song composed with it (C sharp minor, seed 55, 10 takes,
+none missed). The songwriter used the riff line in every section and a push in most; it
+wrote no stop. Fabiano: *"a guitarra soa como riff próprio. Estranhamente eu achei o baixo
+bem pickado, quase como se estivesse solando o tempo todo."*
+
+**The bass was told to do that.** The prompt said the bass plays the riff's own map under
+it, and the riff is now written for a guitar. Against the two arena songs before it:
+
+| | Notes a bar | Off the root | Bars with a note on beat 1 |
+|---|---|---|---|
+| "Long Run" | 5.8 | 54% | 100% |
+| "Surfing Odissey" | 5.0 | 51% | 94% |
+| this song | 5.6 | 65% | 41% |
+
+It is not busier; it left the downbeat and the root, in every section, the break included.
+
+**Changed:** the songwriter is now told the riff is not the bass's: slot 1 of every bar on
+the root, fewer notes than the guitar, unison as an emphasis. The notation is unchanged.
+
+**Heard, 2026-11-12.** He composed the same song again ("Lost Bass") and a new one in
+another style ("Hurricane", interlock, approved), 18 takes, none missed:
+
+| | Notes a bar | Off the root | Bars with a note on beat 1 | Unison bars |
+|---|---|---|---|---|
+| "Lost Bass", composed again | 5.0 | 47% | 81% | 8 of 68 |
+| "Hurricane" | 6.2 | 53% | 95% | 8 of 64 |
+
+*"Fiz um teste e achei excelente."* Stage C is closed on that.
+
+**Still open:** the songwriter has written no stop in 28 takes with the instruction in hand.
+It is in the notation and tested; nobody has heard one.

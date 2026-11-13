@@ -54,6 +54,15 @@ model can be asked for pitches.
     BAS oct=2 deg:1=1,5=5,9=7,13=1     a degree per struck slot: the line moves in the bar
     LED oct=4 deg:9=5,11=3,13=1 hold=13    the fifth voice; hold= rings to the next attack
     LED oct=4 deg:                     a bar the lead sits out, which is most of them
+    GTR oct=2 deg:1=1,4=1,7=5 palm=on  the guitar a note at a time: the riff (ADR-032)
+    GTR voi=pow rhy:1,7,11,15 push=15  a pushed slot plays the next bar's chord and rings on
+    DRM K:1 S:1 C:1 stop=3             from slot 3 to the bar line nobody plays
+
+- A `GTR` bar is a riff (`deg:`) or chords (`voi=` and `rhy:`); both in one bar is refused.
+  `push=` is read on `BAS`, `GTR` and `KEY`; in a section's last bar it stays on its own chord.
+- `stop=` is the band's and is written on the drum line. It is applied after the humaniser,
+  the ghost notes and the arrangement's own fill, so nothing the system adds fills it.
+- A pushed bass root counts as the root under the chord change it reaches for.
 
 - Slots are 1-indexed, like every other position in this notation. **The struck slots are
   the keys**: `deg:` carries the rhythm and the pitch together, so there is no `rhy:`

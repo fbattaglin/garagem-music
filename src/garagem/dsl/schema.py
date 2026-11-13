@@ -306,13 +306,13 @@ transposes through the whole song: 1 is the root, 3 the third, 5 the fifth. Degr
 to 14, counted the way a musician counts them — 8 is the root an octave up, 9 the ninth,
 13 the thirteenth — so a line can climb past the octave without changing oct=.
 
-BAS is the bass, one note at a time, oct=1: a rock bass lives on its two low strings. LED
-is the lead voice, oct=4, and it is the song's singer: hold= names the slots whose note
-rings on until the next one. Only a slot that deg: strikes can be held, and every field is
-written once.
+GTR is the guitar playing one note at a time, oct=2, on its low strings: the riff, which
+the bass will hold the root under. LED is the lead voice, oct=4, and it is the
+song's singer: hold= names the slots whose note rings on until the next one. Only a slot
+that deg: strikes can be held, and every field is written once.
 
 Write exactly six lines, in this order:
-    two BAS lines   the riff
+    two GTR lines   the riff
     two LED lines   the verse melody, two bars of it
     two LED lines   the chorus melody, two bars of it
 
@@ -325,8 +325,8 @@ Here is the material of two **other** songs, so you can see the shape of an answ
 
 A straight-eight rock song in E minor:
 
-    BAS oct=1 deg:1=1,4=1,7=5,11=1,14=5
-    BAS oct=1 deg:1=1,4=1,7=5,11=3,14=1
+    GTR oct=2 deg:1=1,4=1,7=5,11=1,14=5
+    GTR oct=2 deg:1=1,4=1,7=5,11=3,14=1
     LED oct=4 deg:5=1,7=2,9=3,13=5
     LED oct=4 deg:3=3,5=2,9=1 hold=9
     LED oct=4 deg:1=5,7=6,9=8 hold=9
@@ -334,8 +334,8 @@ A straight-eight rock song in E minor:
 
 A halftime song in G major, where the bar is emptier and the notes are longer:
 
-    BAS oct=1 deg:1=1,9=5
-    BAS oct=1 deg:1=1,9=3,15=5
+    GTR oct=2 deg:1=1,9=5
+    GTR oct=2 deg:1=1,9=3,15=5
     LED oct=4 deg:5=3,9=5 hold=9
     LED oct=4 deg:3=4,5=3,9=1 hold=9
     LED oct=4 deg:1=8 hold=1
@@ -346,7 +346,7 @@ what this song's feel and key would produce and the other two would not. The fee
 where the notes fall: a shuffle leans on the swung offbeats, halftime leaves the middle of
 the bar open, straight eighths can push against the beat.
 
-Make the riff and the melodies fit together: where the bass is busy the melody should be
+Make the riff and the melodies fit together: where the riff is busy the melody should be
 sparse, and the other way round. This material comes back in every section of the song, so it
 has to be worth hearing again — and it has to be recognisable as this song and not another
 one."""
@@ -408,6 +408,41 @@ ringing and accented in a chorus. KEY is an organ under the guitars: one long ch
 voi=sus2 or triad, and in a quiet verse it rests, which is a KEY line whose rhy: is all
 dots.
 
+**The riff is the guitar's.** A GTR bar can be written a second way, one note at a time, the
+way BAS is written:
+
+    GTR oct=2 deg:1=1,4=1,7=5,11=3,14=1 palm=on acc=1
+
+That is the song's riff, and it is how the material gives it to you. A GTR bar is either this
+or chords with voi= and rhy:, never both in one bar, and a section can move between them
+from bar to bar. A verse usually stands on the riff; a chorus opens up into ringing chords,
+and may come back to the riff in its last bars.
+
+**The riff is not the bass's.** Under it BAS is still the bass, the floor the riff stands on:
+it strikes slot 1 of every bar on the root, and it plays fewer notes than the guitar, most
+of them the root, on the riff's strongest slots, with a fifth or a seventh only where the
+riff leans on one. Guitar and bass in unison, the same deg: map at oct=1, is an emphasis
+and not a habit: the last bar of a phrase, or the bar before a chorus. Where GTR plays
+chords, BAS holds the root with the kick.
+
+**A chord can be pushed.** push= names a slot, 15 or 16 almost always, whose note belongs to
+the next bar's chord: the band arrives early and holds over the bar line. Write it on GTR
+and BAS together and leave slot 1 of the next bar unstruck on both, so the push rings:
+
+    BAS oct=1 deg:1=1,7=1,11=5,15=1 push=15
+    GTR voi=pow rhy:1,7,11,15 push=15
+
+Once or twice in a section is plenty. The last bar of a section has no next chord to push to.
+
+**The whole band can stop.** stop= on a DRM line names a slot from which nobody plays until
+the bar ends, whatever the other lines say:
+
+    DRM K:1 S:1 C:1 stop=3
+
+is one hit together and then silence to the bar line. Write the other instruments' bar as
+usual; what they play from that slot on is not heard. Use it rarely, for the hole in a riff
+or the bar before a chorus lands, and never in the first bar of a section.
+
 **A solo section is the lead's.** In one, the LED line plays in every bar and the rest of the
 band gets out of its way — thinner guitar, fewer keys, the drums holding the groove. The hook
 becomes a line that moves rather than a figure that repeats, and it is the only section where
@@ -429,8 +464,8 @@ would land above C6 comes back an octave lower.
 
 Outside a solo, leave rel= out: a melody belongs to its chords.
 
-GTR and KEY write voi= and rhy:, as before. voi= is one of exactly these six, and nothing
-else:
+GTR chords and KEY write voi= and rhy:, as before. voi= is one of exactly these six, and
+nothing else:
     pow     root and fifth, no third
     triad   root, third, fifth
     sus2    the second in place of the third
@@ -440,7 +475,8 @@ else:
 A chord quality such as min or maj7 is not a voicing. The chord comes from the CHD line;
 voi= says how to spread it.
 
-reg= is low, mid or high. palm= is on or off. ghost= and acc= use the same slot numbers.
+reg= is low, mid or high. palm= is on or off. ghost=, acc=, push= and stop= use the same
+slot numbers.
 
 Emit in this order and no other: SEC, CHD, DRM, BAS, GTR, KEY, LED.
 
@@ -568,10 +604,12 @@ def place_in(form: Sequence[str], indices: Sequence[int]) -> str:
 
 # The six lines `SYSTEM_THEME` asks for since ADR-028, in its order: what each pair is.
 MATERIAL_PARTS: Final[tuple[tuple[str, str], ...]] = (
-    ("riff", "BAS"),
+    ("riff", "GTR"),
     ("verse melody", "LED"),
     ("chorus melody", "LED"),
 )
+# The riff was the bass's until ADR-032, and a song composed before it keeps its material.
+RIFF_TAGS: Final = ("GTR", "BAS")
 
 
 def _labelled(material: str) -> str:
@@ -584,7 +622,7 @@ def _labelled(material: str) -> str:
     """
     lines = [line for line in material.splitlines() if line.strip()]
     tags = [line.split(maxsplit=1)[0] for line in lines]
-    if tags != [tag for _, tag in MATERIAL_PARTS for _ in range(2)]:
+    if tags[:2] not in ([tag, tag] for tag in RIFF_TAGS) or tags[2:] != ["LED"] * 4:
         return material
     blocks = (
         f"{name}:\n{lines[2 * index]}\n{lines[2 * index + 1]}"

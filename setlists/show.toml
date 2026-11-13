@@ -142,3 +142,25 @@ bpm = 136
 style = "arena"
 notes = "Algo grandioso estilo Foo Fighters"
 verdict = "approved"
+
+[[song]]
+title = "Lost Bass"
+key = 1
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 55
+bpm = 148
+style = "arena"
+verdict = "approved"
+
+[[song]]
+title = "Hurricane"
+key = 8
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 56
+bpm = 152
+style = "interlock"
+verdict = "approved"

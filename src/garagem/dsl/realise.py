@@ -70,7 +70,15 @@ from garagem.domain import (
     beats_of,
     parse_grid,
 )
-from garagem.dsl.lines import BarLine, BassLine, ChordLine, DrumLine, LeadLine, rhythm_of
+from garagem.dsl.lines import (
+    BarLine,
+    BassLine,
+    ChordLine,
+    DrumLine,
+    LeadLine,
+    RiffLine,
+    rhythm_of,
+)
 from garagem.dsl.stream import ORDER, ParsedSection
 from garagem.engines.arranger import RIFF
 from garagem.engines.drums import ghosted
@@ -111,6 +119,10 @@ HIT_BEATS: Final = 0.125
 BASS_BEATS: Final = 0.45
 MUTED_BEATS: Final = 0.12
 RING_BEATS: Final = 0.5
+# The longest a single note of a guitar riff rings when nothing follows it (ADR-032).
+RIFF_BEATS: Final = 1.0
+# How far from its slot a humanised note can be and still belong to it.
+STOP_MARGIN: Final = 0.03
 LEAD_BEATS: Final = 0.5
 
 REGISTERS: Final[dict[str, Register]] = {
@@ -156,13 +168,59 @@ def realise(parsed: ParsedSection, seed: int, *, straighten: bool = True) -> Sec
         parsed = straightened(parsed)
     section = parsed.section
     rng = Random(seed)
+    stops = _stops(parsed.lines.get(Instrument.DRUMS, ()), section)
     parts = [
         part
         for instrument in ORDER
-        if (part := _part(instrument, parsed.lines.get(instrument, ()), section, rng, straighten))
+        if (
+            part := _part(
+                instrument, parsed.lines.get(instrument, ()), section, rng, straighten, stops
+            )
+        )
         is not None
     ]
     return SectionScore(section=section, parts=tuple(parts), seed=seed)
+
+
+def _stops(lines: tuple[BarLine, ...], section: Section) -> tuple[tuple[float, float], ...]:
+    """Where the band stops (ADR-032): from a bar's `stop=` slot to the end of that bar."""
+    windows = []
+    for bar in range(min(section.bars, len(lines))):
+        line = lines[bar]
+        if isinstance(line, DrumLine) and line.stop is not None:
+            offset = bar * SIXTEENTHS_PER_BAR
+            windows.append(
+                (
+                    beats_of(offset + line.stop, section.feel),
+                    beats_of(offset + SIXTEENTHS_PER_BAR, section.feel),
+                )
+            )
+    return tuple(windows)
+
+
+def _stopped(notes: Iterable[Note], stops: tuple[tuple[float, float], ...]) -> tuple[Note, ...]:
+    """`notes` with the band's stops kept: nothing struck inside one, nothing ringing into it.
+
+    Run after the humaniser and the ghost notes, so nothing the system adds fills a silence
+    the songwriter wrote. A note is inside a stop when its grid slot is, which a humanised
+    start can miss by `MAX_TIMING_BEATS` either way: hence the margin, which is far under
+    the gap between two slots.
+    """
+    kept = []
+    for note in notes:
+        if any(start - STOP_MARGIN <= note.start_beats < end - STOP_MARGIN for start, end in stops):
+            continue
+        cut = min(
+            (start for start, _ in stops if note.start_beats < start),
+            default=note.start_beats + note.duration_beats,
+        )
+        length = min(note.duration_beats, cut - note.start_beats)
+        kept.append(note if length == note.duration_beats else _shortened(note, length))
+    return tuple(kept)
+
+
+def _shortened(note: Note, length: float) -> Note:
+    return note.model_copy(update={"duration_beats": max(HIT_BEATS / 2, length)})
 
 
 def _part(
@@ -171,6 +229,7 @@ def _part(
     section: Section,
     rng: Random,
     straighten: bool = False,
+    stops: tuple[tuple[float, float], ...] = (),
 ) -> Part | None:
     if not lines:
         return None
@@ -185,6 +244,8 @@ def _part(
     played = humanise(notes, rng, feel=section.feel)
     if instrument is Instrument.DRUMS:
         played = ghosted(played, section)
+    if stops:
+        played = _stopped(played, stops)
     return Part(instrument=instrument, notes=separate(played))
 
 
@@ -377,6 +438,7 @@ def _straight_line(line: BarLine) -> BarLine:
                 "snare": _onto_the_eighths(line.snare),
                 "hat": _onto_the_eighths(line.hat),
                 "crash": _onto_the_eighths(line.crash),
+                "stop": None if line.stop is None else _eighth_of(line.stop),
             }
         )
     if isinstance(line, BassLine):
@@ -386,6 +448,17 @@ def _straight_line(line: BarLine) -> BarLine:
                 "rhythm": _onto_the_eighths(line.rhythm),
                 "ghosts": _merged(line.rhythm, line.ghosts, keep=all),
                 "degrees": degrees,
+                "pushes": _merged(line.rhythm, line.pushes, keep=any),
+            }
+        )
+    if isinstance(line, RiffLine):
+        degrees = _merged_degrees(line.degrees)
+        return line.model_copy(
+            update={
+                "degrees": degrees,
+                "rhythm": rhythm_of(degrees),
+                "accents": _merged(line.rhythm, line.accents, keep=any),
+                "pushes": _merged(line.rhythm, line.pushes, keep=any),
             }
         )
     if isinstance(line, LeadLine):
@@ -401,6 +474,7 @@ def _straight_line(line: BarLine) -> BarLine:
         update={
             "rhythm": _onto_the_eighths(line.rhythm),
             "accents": _merged(line.rhythm, line.accents, keep=any),
+            "pushes": _merged(line.rhythm, line.pushes, keep=any),
         }
     )
 
@@ -452,7 +526,7 @@ def _bass(lines: tuple[BarLine, ...], section: Section) -> list[Note]:
         line = _for_bar(lines, bar)
         if not isinstance(line, BassLine):
             continue
-        chord = section.chart.at(bar)
+        chord, ahead = section.chart.at(bar), _chord_ahead(section, bar)
         # A degree per slot where the line has one, the bar's degree everywhere else. A
         # GARAGEM/0.1 line has an empty map, so every slot takes `line.degree` and the
         # music is what it was before ADR-026 — which is what the golden files say.
@@ -465,9 +539,18 @@ def _bass(lines: tuple[BarLine, ...], section: Section) -> list[Note]:
             degree = per_slot.get(slot, line.degree)
             notes.append(
                 Note(
-                    pitch=_inside(_at_degree(chord, degree, line.octave), low, high),
-                    start_beats=beats_of(offset + slot, section.feel),
-                    duration_beats=BASS_BEATS,
+                    pitch=_inside(
+                        _at_degree(ahead if slot in line.pushes else chord, degree, line.octave),
+                        low,
+                        high,
+                    ),
+                    start_beats=(at := beats_of(offset + slot, section.feel)),
+                    # A pushed note is held over the bar line it reaches for (ADR-032).
+                    duration_beats=(
+                        beats_of(offset + SIXTEENTHS_PER_BAR, section.feel) - at + BASS_BEATS
+                        if slot in line.pushes
+                        else BASS_BEATS
+                    ),
                     velocity=GHOST_VELOCITY - 1 if ghost else _accented(velocity, slot),
                 )
             )
@@ -523,26 +606,66 @@ def _chordal(instrument: Instrument, lines: tuple[BarLine, ...], section: Sectio
     previous: tuple[int, ...] = ()
     for bar in range(section.bars):
         line = _for_bar(lines, bar)
+        if isinstance(line, RiffLine):
+            notes.extend(_riff(line, bar, section, velocity))
+            continue
         if not isinstance(line, ChordLine):
             continue
         shape = _shape(section.chart.at(bar), line, instrument, previous)
         previous = shape
+        # A pushed attack is the next bar's chord, struck early and left to ring over the bar
+        # line (ADR-032). A line with no push never asks, so nothing written before moves.
+        pushed = (
+            _shape(_chord_ahead(section, bar), line, instrument, shape) if line.pushes else shape
+        )
         offset = bar * SIXTEENTHS_PER_BAR
         length = MUTED_BEATS if line.palm_muted else RING_BEATS
+        bar_end = beats_of(offset + SIXTEENTHS_PER_BAR, section.feel)
         for slot, attack in enumerate(line.rhythm):
             if not attack:
                 continue
             at = beats_of(offset + slot, section.feel)
             level = velocity + (ACCENT if slot in line.accents else 0)
+            push = slot in line.pushes
             notes.extend(
                 Note(
                     pitch=pitch,
                     start_beats=at,
-                    duration_beats=length,
+                    duration_beats=bar_end - at + RING_BEATS if push else length,
                     velocity=min(127, max(1, level)),
                 )
-                for pitch in shape
+                for pitch in (pushed if push else shape)
             )
+    return notes
+
+
+def _chord_ahead(section: Section, bar: int) -> Chord:
+    """The chord a push reaches for: the next bar's, or this one's in the section's last bar,
+    where what comes next is another section's to say."""
+    return section.chart.at(min(bar + 1, section.bars - 1))
+
+
+def _riff(line: RiffLine, bar: int, section: Section, velocity: int) -> list[Note]:
+    """A bar of guitar a note at a time (ADR-032): each rings until the next, or is muted."""
+    low, high = RANGES[Instrument.GUITAR]
+    chord, ahead = section.chart.at(bar), _chord_ahead(section, bar)
+    offset = bar * SIXTEENTHS_PER_BAR
+    bar_end = beats_of(offset + SIXTEENTHS_PER_BAR, section.feel)
+    starts = [beats_of(offset + slot, section.feel) for slot, _ in line.degrees]
+    notes = []
+    for index, (slot, degree) in enumerate(line.degrees):
+        at = starts[index]
+        until = starts[index + 1] if index + 1 < len(starts) else bar_end
+        push = slot in line.pushes
+        ring = until - at + (RING_BEATS if push and index + 1 == len(starts) else 0.0)
+        notes.append(
+            Note(
+                pitch=_inside(_at_degree(ahead if push else chord, degree, line.octave), low, high),
+                start_beats=at,
+                duration_beats=MUTED_BEATS if line.palm_muted else min(ring, RIFF_BEATS),
+                velocity=min(127, max(1, velocity + (ACCENT if slot in line.accents else 0))),
+            )
+        )
     return notes
 
 

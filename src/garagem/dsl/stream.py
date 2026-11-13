@@ -39,6 +39,7 @@ from garagem.dsl.lines import (
     BassLine,
     DrumLine,
     LeadLine,
+    RiffLine,
     check_chd,
     check_sec,
     parse_bar_line,
@@ -256,6 +257,8 @@ def _instrument_of(line: BarLine) -> Instrument:
         return Instrument.BASS
     if isinstance(line, LeadLine):
         return Instrument.LEAD
+    if isinstance(line, RiffLine):
+        return Instrument.GUITAR
     return line.instrument
 
 

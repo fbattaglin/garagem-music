@@ -38,6 +38,7 @@ from garagem.theory.validator import (
     ROOTLESS_TENSION,
     Violation,
     grid_slots,
+    holds_root,
     nearest_slot,
     validate,
 )
@@ -184,7 +185,7 @@ def _root_on_every_change(notes: list[Note], section: Section) -> list[Note]:
             for index, note in enumerate(repaired)
             if abs(note.start_beats - downbeat) <= ROOT_WINDOW_BEATS
         ]
-        if any(repaired[index].pitch % PITCH_CLASSES == root for index in window):
+        if any(holds_root(note, root, downbeat) for note in repaired):
             continue
         if window:
             index = min(window, key=lambda i: (abs(repaired[i].start_beats - downbeat), i))

@@ -12855,6 +12855,2377 @@
       ],
       "missed": [],
       "retired": []
+    },
+    {
+      "title": "Lost Bass",
+      "key": 1,
+      "scale": "minor",
+      "feel": "straight8",
+      "seconds": 200.0,
+      "seed": 55,
+      "form": [
+        {
+          "name": "riff",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.3,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "prechorus",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "prechorus",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 8,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "prechorus",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "prechorus",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 8,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "break",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 1,
+          "tension": 0.4,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 5,
+          "tension": 0.8,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        },
+        {
+          "name": "outro",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 148.0,
+          "dyn": 2,
+          "tension": 0.15,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 55
+        }
+      ],
+      "endings": [
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "stop",
+        "fill",
+        "final"
+      ],
+      "theme": "GTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=4 deg:1=10,3=11,4=12,6=14,9=12 hold=9",
+      "style": "arena",
+      "notes": "",
+      "takes": [
+        {
+          "section": 0,
+          "briefing": {
+            "name": "riff",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.3,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 55,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC riff bars=4 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.3\nCHD | C#m | C#m | C#m | C#m |\nDRM\nDRM\nDRM\nDRM K:9,15 S:7,8,10,11,12,13,14,15,16 ghost=7,10\nBAS oct=1 deg:\nBAS oct=1 deg:\nBAS oct=1 deg:\nBAS oct=1 deg:\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1,16\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=3,8,15\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1109,
+          "output_tokens": 1304,
+          "cost_usd": "0.046691",
+          "digest": "1a3fcdcf3d193bbc",
+          "status": "unmarked"
+        },
+        {
+          "section": 1,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 56,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.35\nCHD | C#m | E | B | F# | C#m | E | B | F# |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,8,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,8,11,14,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:3,8,11,15 S:5,13 H:1,3,5,7,9,10,11,13,15\nDRM K:1,4,8,11,14,16 S:5,13 H:1,2,3,5,7,9,11,13,14,15\nDRM K:1,3,8 S:5,9,10,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=3,8=1,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=3,8=1,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7,16=1 push=16\nBAS oct=1 deg:4=3,8=1,11=5,13=3,15=1\nBAS oct=1 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1\nBAS oct=1 deg:1=1,4=3,8=1,11=5\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1 push=16\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1,8\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on acc=3\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=7,9=8 hold=9\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1071,
+          "output_tokens": 4854,
+          "cost_usd": "0.102011",
+          "digest": "eefe33a95ccd8cfb",
+          "status": "unmarked"
+        },
+        {
+          "section": 2,
+          "briefing": {
+            "name": "prechorus",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 57,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC prechorus bars=4 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.55\nCHD | A | A | B | B |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,8,11,15 S:5,13,16 H:1,3,5,7,9,11,13\nDRM K:4,8,11,14,16 S:5,13 H:1,3,5,6,7,9,11,13,14,15\nDRM K:1,3,4,7,8 S:5,9,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=3,8=7,11=5,15=1 push=15\nBAS oct=1 deg:4=1,8=1,11=5,14=7,16=1\nBAS oct=1 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on push=15\nGTR oct=2 deg:4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=4,8\nGTR oct=2 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=3,7,11\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nLED oct=4 deg:1=1,3=3,4=3,6=3,9=5 hold=9\nLED oct=4 deg:1=3,3=5,4=5,7=6,9=5,11=8 hold=11\nLED oct=4 deg:1=3,3=5,4=5,6=7,9=8 hold=9\nLED oct=4 deg:1=10 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1102,
+          "output_tokens": 3306,
+          "cost_usd": "0.071175",
+          "digest": "05a6eda090c86701",
+          "status": "unmarked"
+        },
+        {
+          "section": 3,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 58,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=4 tension=0.7\nCHD | A | B | C#m | C#m | A | B | C#m | C#m |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,8,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,8,11,14,16 S:5,13 H:1,3,4,5,7,8,9,11,12,13,15,16 C:1\nDRM K:1,4,8,11,15 S:5,13,16 H:1,3,4,5,7,8,9,11,12,13 C:15\nDRM K:4,8,11,14 S:5,13 H:3,4,5,7,8,9,11,12,13,15,16\nDRM K:1,3,4,7,8,11 S:7,9,10,11,12,13,14,15,16 H:1,3,5\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=1,8=7,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=8,11=5,14=7\nBAS oct=1 deg:1=1,4=1,8=7,11=5\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7,16=1\nBAS oct=1 deg:1=1,4=1,8=7,11=5,15=1 push=15\nBAS oct=1 deg:4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,14\nGTR voi=pow rhy:3,4,7,8,11,13,15 palm=off acc=4,8\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,14\nGTR voi=pow rhy:3,4,7,8,11,13,15 palm=off acc=4,8\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,8,14\nGTR voi=pow rhy:3,4,7,8,11,13,15 palm=off acc=4,8,15 push=15\nGTR oct=2 deg:4=1,6=7,8=8,11=5,14=7,16=1 palm=off acc=4,14\nGTR oct=2 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=4,8\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=4 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=4 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=4 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1078,
+          "output_tokens": 6557,
+          "cost_usd": "0.136099",
+          "digest": "c2b7e9aa617e3713",
+          "status": "unmarked"
+        },
+        {
+          "section": 7,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 8,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 62,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.65\nCHD | C#m | F#m | G#m | C#m | C#m | F#m | G#m | C#m |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,8,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,11,14,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,11,14,16 S:5,13 H:1,3,5,7,9,10,11,13,15 C:1\nDRM K:7,8,11,15 S:5,13 H:1,2,3,5,6,7,9,10,11,13,14,15\nDRM K:1,4,11,14,16 S:5,13,16 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,4,7 S:5,7,9,10,11,12,13,14,15,16 H:1,3 C:1\nBAS oct=1 deg:1=1,4=1,11=5,14=7,16=1\nBAS oct=1 deg:1=1,7=5,8=7,11=5,15=1\nBAS oct=1 deg:1=1,4=1,11=5,14=7,16=1\nBAS oct=1 deg:1=1,7=5,11=7,15=1\nBAS oct=1 deg:1=1,4=1,11=5,14=7,16=1 push=16\nBAS oct=1 deg:7=5,8=7,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=8,11=5,14=7,16=1\nBAS oct=1 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1 push=16\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1,11\nGTR oct=2 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=1\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 rel=key deg:1=5,4=6,6=5,7=3,9=1,12=3,14=5,16=7\nLED oct=4 rel=key deg:1=8,3=7,4=6,7=4,9=6,11=8,13=9,15=8\nLED oct=4 rel=key deg:1=7,3=8,4=9,6=10,9=9,10=8,12=7,14=5\nLED oct=4 rel=key deg:1=8,3=10,5=12,9=10 hold=9\nLED oct=4 rel=key deg:1=10,2=11,3=12,5=10,7=8,9=12,11=13,13=12,15=10\nLED oct=4 rel=key deg:1=11,3=13,5=12,7=11,9=13,11=11,13=10,14=8\nLED oct=4 rel=key deg:1=12,3=11,4=12,6=9,9=12,11=13,12=12,14=9,16=9\nLED oct=4 rel=key deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1032,
+          "output_tokens": 6280,
+          "cost_usd": "0.130375",
+          "digest": "812e93d47d0edf7f",
+          "status": "unmarked"
+        },
+        {
+          "section": 8,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 63,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.35\nCHD | C#m | C#m | A | B | C#m | C#m | A | B |\nDRM K:1,4,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,8,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,11,14,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,11,15 S:5,13 H:1,3,5,7,9,10,11,13,15\nDRM K:4,7,11,14 S:5,13 H:1,3,5,7,9,11,12,13,15\nDRM K:1,3 S:5,9,10,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=1,8=1,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=1,8=7,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7,16=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,15=1 push=15\nBAS oct=1 deg:4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on acc=1,16\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on push=15\nGTR oct=2 deg:4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:1=1,3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on acc=1\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=6,9=5 hold=9\nLED oct=4 deg:2=3,4=3,7=4,9=3,11=1 hold=7\nLED oct=4 deg:3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1073,
+          "output_tokens": 4900,
+          "cost_usd": "0.102939",
+          "digest": "246e8010a69bd00c",
+          "status": "unmarked"
+        },
+        {
+          "section": 10,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 65,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=4 tension=0.7\nCHD | A | E | B | C#m | A | E | B | C#m |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,8,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,8,11,14,16 S:5,13 H:1,3,5,7,9,10,11,13,15 C:1\nDRM K:3,8,11,15 S:5,13 H:3,5,7,9,10,11,13,14,15\nDRM K:1,4,8,11,14,16 S:5,13,15 H:1,3,5,6,7,9,10,11,13,14\nDRM K:3,9,15 S:5,6,8,9,10,11,12,13,14,15,16 H:3\nBAS oct=1 deg:1=1,4=1,11=5,14=7\nBAS oct=1 deg:1=1,4=3,8=5,11=1\nBAS oct=1 deg:1=1,4=1,11=5,14=7\nBAS oct=1 deg:1=1,4=3,8=1,11=5,15=7\nBAS oct=1 deg:1=1,4=1,11=5,16=1 push=16\nBAS oct=1 deg:4=3,8=1,11=5,13=1\nBAS oct=1 deg:1=1,4=1,11=5,14=7,16=1 push=16\nBAS oct=1 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR voi=pow rhy:1,4,6,8,11,14 palm=off acc=4,14\nGTR voi=pow rhy:1,4,7,8,11,13,15 palm=off acc=4,8,15\nGTR voi=pow rhy:1,4,6,8,11,14 palm=off acc=4,14\nGTR voi=pow rhy:1,4,7,8,11,13,15 palm=off acc=4,8\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,14,16 push=16\nGTR voi=pow rhy:3,4,7,8,11,13,15 palm=off acc=3,8,15\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,14,16 push=16\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=4,8\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=sus2 rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=12 hold=9\nLED oct=3 deg:1=10 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1066,
+          "output_tokens": 6771,
+          "cost_usd": "0.140331",
+          "digest": "d073862bb4302430",
+          "status": "unmarked"
+        },
+        {
+          "section": 11,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 66,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.55\nCHD | E | F# | A | B | E | F# | A | B |\nDRM K:1,8,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,11,12 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,11 S:5,13,16 H:1,3,5,7,9,11,13,15\nDRM K:1,7,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,14,15\nDRM K:1,4,7,11,12 S:5,13,16 H:1,3,5,7,9,10,11,13,15,16\nDRM K:1,4,8,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14\nDRM K:3,7,11 S:5,9,10,11,12,13,14,15,16 H:3,7\nBAS oct=1 deg:1=1,4=1,7=5,8=7,11=1,14=5\nBAS oct=1 deg:1=1,6=3,8=5,11=7,16=1\nBAS oct=1 deg:1=1,4=1,7=5,8=7,11=1,14=3\nBAS oct=1 deg:1=1,6=3,8=5,11=5,14=7,16=8\nBAS oct=1 deg:1=1,4=1,8=5,11=1,14=7\nBAS oct=1 deg:1=1,4=3,7=5,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=5,11=1,15=1 push=15\nBAS oct=1 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=on\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=on acc=3\nGTR voi=pow rhy:1,4,6,8,11,14,15 palm=off acc=4,8,14 push=15\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=4,8\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:1=1,3=5,4=5,6=5,8=4,9=3 hold=9\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1015,
+          "output_tokens": 3668,
+          "cost_usd": "0.078067",
+          "digest": "419a2c6d93d8fded",
+          "status": "unmarked"
+        },
+        {
+          "section": 16,
+          "briefing": {
+            "name": "break",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 1,
+            "tension": 0.4,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 71,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC break bars=4 key=C#m feel=straight8 bpm=148 dyn=1 tension=0.4\nCHD | C#m | C#m | C#m | C#m |\nDRM K:1,8,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,11,14 S:5,13,16 H:1,3,5,7,9,11,13,14,15\nDRM K:1,4,7 S:5,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,4=1,7=7,11=5,15=1\nBAS oct=1 deg:1=1,4=3,8=7,11=5\nBAS oct=1 deg:1=1,4=1,6=7,8=8,11=5,14=7\nBAS oct=1 deg:1=1,4=3,7=5,8=7,11=5,13=3,14=5,15=7,16=8\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1093,
+          "output_tokens": 1410,
+          "cost_usd": "0.033219",
+          "digest": "6ebe6cf82517f2ff",
+          "status": "unmarked"
+        },
+        {
+          "section": 17,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 5,
+            "tension": 0.8,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 72,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=5 tension=0.8\nCHD | A | B | C#m | C#m | A | B | C#m | C#m |\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,4,8,11,14 S:5,13 H:1,3,5,7,9,10,11,13,15,16 C:1\nDRM K:1,4,7,11,15 S:5,13 H:1,3,5,7,8,9,11,13,14,15\nDRM K:1,3,7,11,15 S:5,13,16 H:1,2,3,5,7,9,10,11,13,15\nDRM K:1,4,8 S:5,7,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=1\nBAS oct=1 deg:1=1,4=1,7=7,11=5,15=1\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=7\nBAS oct=1 deg:1=1,4=1,7=3,11=5\nBAS oct=1 deg:1=1,4=1,8=1,11=5,14=1\nBAS oct=1 deg:1=1,4=1,7=7,11=5,15=1 push=15\nBAS oct=1 deg:3=1,7=1,11=5,15=1\nBAS oct=1 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,6,14\nGTR voi=pow rhy:1,4,7,8,11,13,15 palm=off acc=4,7,15\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,6,14\nGTR voi=pow rhy:1,4,7,8,11,13,15 palm=off acc=4,7,11\nGTR voi=pow rhy:1,4,6,8,11,14,16 palm=off acc=4,6,14,16\nGTR voi=pow rhy:1,4,7,8,11,13,15 palm=off acc=4,7,15 push=15\nGTR oct=2 deg:3=1,4=3,7=5,8=7,11=5,13=3,15=1 palm=off acc=4,7\nGTR oct=2 deg:1=1,4=1,6=7,8=8,11=5,14=7,16=1 palm=off acc=1,6\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=4 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=4 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=3 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=3 deg:1=10,3=11,4=12,6=14,9=12 hold=9\nLED oct=4 deg:1=8,3=8,4=7,6=8,9=10 hold=9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1066,
+          "output_tokens": 6574,
+          "cost_usd": "0.136391",
+          "digest": "7c5301c0e43c1770",
+          "status": "unmarked"
+        }
+      ],
+      "missed": [],
+      "retired": [
+        {
+          "section": 0,
+          "briefing": {
+            "name": "riff",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.3,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 55,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC riff bars=4 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.3\nCHD | C#m | C#m | C#m | C#m |\nDRM\nDRM\nDRM\nDRM K:9,13,16 S:9,11,12,13,14,15,16\nBAS oct=1 deg:\nBAS oct=1 deg:\nBAS oct=1 deg:\nBAS oct=1 deg:\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=off acc=1,6,16\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=off acc=3,8,11\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1100,
+          "output_tokens": 1106,
+          "cost_usd": "0.041995",
+          "digest": "e2151e0fe831a296",
+          "status": "unmarked"
+        },
+        {
+          "section": 1,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 56,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.35\nCHD | C#m | E | B | F# | C#m | E | B | F# |\nDRM K:1,3,6,8,14,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,8,11,12 S:5,13,15 H:1,3,5,7,9,11,13,15\nDRM K:1,3,6,8,14,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,6,8,11,14,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,8,11,12,15 S:5,13,16 H:1,3,5,7,9,11,13,15\nDRM K:3,6,8,14,16 S:5,13 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,3,8 S:5,9,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,15=1 push=15\nBAS oct=1 deg:3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=3\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=3\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1,6\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3,15=1 palm=on acc=3,15 push=15\nGTR oct=2 deg:3=1,6=7,8=1,13=5,16=7 palm=on acc=3\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=3,11\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=triad rhy:1 reg=low\nKEY voi=triad rhy:1 reg=low\nKEY voi=triad rhy:1 reg=low\nKEY voi=triad rhy:1 reg=low\nLED oct=4 deg:3=1,5=1,7=3,10=3,12=4,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1\nLED oct=4 deg:3=1,5=1,7=3,10=3,12=4,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1\nLED oct=4 deg:3=1,5=1,7=3,10=3,12=5,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1\nLED oct=4 deg:3=1,5=3,7=3,10=5,12=4,13=3 hold=13\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1062,
+          "output_tokens": 4352,
+          "cost_usd": "0.091907",
+          "digest": "798ea2c980755651",
+          "status": "unmarked"
+        },
+        {
+          "section": 2,
+          "briefing": {
+            "name": "prechorus",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 57,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC prechorus bars=4 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.55\nCHD | A | A | B | B |\nDRM K:1,3,6,8,11,13 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,8,11,12,15 S:5,13,16 H:1,3,5,7,9,10,11,13,14\nDRM K:3,6,8,11,13,14 S:5,13,15,16 H:1,2,3,5,6,7,9,10,11,13,14,15\nDRM K:1,3,6,8,9 S:5,7,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,15=1 push=15\nBAS oct=1 deg:3=1,6=7,8=1,11=3,13=5,16=7\nBAS oct=1 deg:1=1,3=1,6=7,8=1,11=3,12=5,14=7,16=8\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3,15=1 palm=on acc=15 push=15\nGTR oct=2 deg:3=1,6=7,8=1,11=3,13=5,16=7 palm=off acc=3,11\nGTR voi=pow rhy:1,3,6,8,11,12,14,16 palm=off acc=6,14\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus4 rhy:3 reg=mid\nKEY voi=triad rhy:1 reg=high\nLED oct=4 deg:3=1,5=1,7=3,9=3,10=3,12=5 hold=12\nLED oct=4 deg:3=3,5=3,7=5,9=5,12=8 hold=12\nLED oct=4 deg:3=3,5=5,9=5,11=8,13=8 hold=13\nLED oct=4 deg:1=10 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1093,
+          "output_tokens": 2776,
+          "cost_usd": "0.060511",
+          "digest": "505f5dd2afbaf909",
+          "status": "unmarked"
+        },
+        {
+          "section": 3,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 58,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=4 tension=0.7\nCHD | A | B | C#m | C#m | A | B | C#m | C#m |\nDRM K:1,3,6,8,11,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:3,8,11,12,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,6,8,11,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:3,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,6,8,11,16 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:3,8,11,12,16 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 C:16\nDRM K:3,6,8,11,16 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,8,11 S:5,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,16=1 push=16\nBAS oct=1 deg:3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:1=1,5=3,8=5,11=7,12=5,14=3\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=3,11\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=3,11\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=1,6,16\nGTR voi=pow rhy:3,5,8,11,12,14,16 palm=off acc=3,11,16 push=16\nGTR oct=2 deg:3=1,6=7,8=1,13=5,16=7 palm=off acc=3,16\nGTR oct=2 deg:1=1,5=3,8=5,11=7,12=5,14=3 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:3 reg=high\nKEY voi=triad rhy:1 reg=high\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=3 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=4 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=3 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=4 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=8 hold=1\n",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1069,
+          "output_tokens": 6151,
+          "cost_usd": "0.127915",
+          "digest": "0af66854a600adbc",
+          "status": "unmarked"
+        },
+        {
+          "section": 7,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 8,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 62,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.65\nCHD | C#m | F#m | G#m | C#m | C#m | F#m | G#m | C#m |\nDRM K:1,3,8,13 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,13,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,8,13 S:5,13 H:1,3,5,7,9,10,11,13,15 C:1\nDRM K:1,8,11,14,16 S:5,13 H:1,3,5,7,9,11,13,14,15\nDRM K:3,6,8,13 S:5,13 H:3,5,7,9,11,13,15,16\nDRM K:1,4,7 S:5,7,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,16=1 push=16\nBAS oct=1 deg:3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nGTR voi=pow rhy:1,8,13 palm=on\nGTR voi=pow rhy:3,8,14 palm=on\nGTR voi=pow rhy:1,8,13 palm=on\nGTR voi=pow rhy:3,8,14 palm=on\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=6,16\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3,16=1 palm=on acc=8,16 push=16\nGTR oct=2 deg:3=1,6=7,8=1,13=5,16=7 palm=on acc=6,16\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=3,11\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 rel=key deg:1=5,3=6,4=5,7=3,9=1,11=3,12=4,14=5\nLED oct=4 rel=key deg:1=6,3=5,5=4,7=6,9=8,11=7,13=6,15=7\nLED oct=4 rel=key deg:1=7,2=8,3=9,5=7,7=5,9=7,13=9,15=10\nLED oct=4 rel=key deg:1=8,3=7,5=6,7=5,9=3 hold=9\nLED oct=4 rel=key deg:1=10,2=10,3=11,4=12,7=11,9=10,11=12,13=10\nLED oct=4 rel=key deg:1=11,3=12,4=13,7=12,9=11,11=10,13=11,15=13\nLED oct=4 rel=key deg:1=12,3=13,5=12,7=11,9=9,11=10,12=9,14=7\nLED oct=4 rel=key deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1023,
+          "output_tokens": 4494,
+          "cost_usd": "0.094591",
+          "digest": "154e6c1a4985f7a6",
+          "status": "unmarked"
+        },
+        {
+          "section": 8,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 63,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=148 dyn=2 tension=0.35\nCHD | C#m | C#m | A | B | C#m | C#m | A | B |\nDRM K:1,3,8,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,8,11,12 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,8,11,14 S:5,13 H:1,2,3,5,7,9,10,11,13,15\nDRM K:1,8,11,12,15 S:5,13 H:1,3,4,5,7,9,11,12,13,15\nDRM K:1,3,8,11,15 S:5,13 H:1,2,3,5,6,7,9,10,11,13,14,15\nDRM K:1,8,11 S:5,9,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,15=1 push=15\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1,6\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=8\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,15=1 palm=on acc=6,15 push=15\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=on acc=3,8\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:3=1,5=1,7=3,9=3,12=4,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1 hold=9\nLED oct=4 deg:3=1,5=1,7=3,9=3,12=4,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1 hold=9\nLED oct=4 deg:3=1,5=1,7=3,9=3,12=5,13=3 hold=13\nLED oct=4 deg:2=3,4=3,6=2,9=1 hold=9\nLED oct=4 deg:3=1,5=3,7=5,9=5,12=4,13=3 hold=13\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1064,
+          "output_tokens": 4503,
+          "cost_usd": "0.094935",
+          "digest": "a5bf08fd3508f0fc",
+          "status": "unmarked"
+        },
+        {
+          "section": 10,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 65,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=4 tension=0.7\nCHD | A | E | B | C#m | A | E | B | C#m |\nDRM K:1,6,8,11,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:3,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,6,8,11,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:3,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,6,8,11,16 S:5,13 H:1,3,5,7,9,11,12,13,15,16 C:1\nDRM K:3,8,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:3,6,8,11,16 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,8 S:5,9,10,11,12,13,14,15,16\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,15=1 push=15\nBAS oct=1 deg:3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=8,14\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=8,14\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=1,6,8,16\nGTR voi=pow rhy:3,5,8,11,15 palm=off acc=8,15 push=15\nGTR oct=2 deg:3=1,6=7,8=1,13=5,16=7 palm=off acc=6,16\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=off acc=8,14\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=12,9=10 hold=9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1057,
+          "output_tokens": 7786,
+          "cost_usd": "0.160567",
+          "digest": "9f46d19d789bc18d",
+          "status": "unmarked"
+        },
+        {
+          "section": 11,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 66,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=C#m feel=straight8 bpm=148 dyn=3 tension=0.55\nCHD | E | F# | A | B | E | F# | A | B |\nDRM K:1,3,8,11 S:5,13 H:1,5,9,13 C:1\nDRM K:1,3,8,11,15 S:5,13 H:1,5,9,13\nDRM K:1,3,8,11 S:5,13 H:1,5,9,13\nDRM K:1,3,8 S:5,13,14,15,16 H:1,5,9\nDRM K:1,3,6,8,11,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,8,11,14,16 S:5,13 H:1,3,5,7,9,11,13,15 C:16\nDRM K:4,7,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3 S:5,7,9,10,11,12,13,14,15,16 H:1,3 C:1\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,16=1 push=16\nBAS oct=1 deg:4=1,7=7,11=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=on acc=1\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3,16=1 palm=on acc=3 push=16\nGTR voi=pow rhy:4,7,11,14 palm=off acc=4,11\nGTR oct=2 deg:1=1,3=1,6=7,8=1,13=5,16=7 palm=off acc=1,6\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:3=1,5=1,7=3,9=3,12=4,13=3 hold=13\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1006,
+          "output_tokens": 3045,
+          "cost_usd": "0.065543",
+          "digest": "ba93ede903c72351",
+          "status": "unmarked"
+        },
+        {
+          "section": 16,
+          "briefing": {
+            "name": "break",
+            "bars": 4,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 1,
+            "tension": 0.4,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 71,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC break bars=4 key=C#m feel=straight8 bpm=148 dyn=1 tension=0.4\nCHD | C#m | C#m | C#m | C#m |\nDRM K:1,11 S:13 H:1,5,9,13 C:1\nDRM K:1,8,11 S:13 H:1,5,9,13,15\nDRM K:1,6,8,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,16 S:5,9,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,6=7,13=5\nBAS oct=1 deg:3=1,8=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3,15=5,16=7\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nGTR voi=pow rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nKEY voi=sus2 rhy:................\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1084,
+          "output_tokens": 1583,
+          "cost_usd": "0.036615",
+          "digest": "dc6c923ea1d56cb1",
+          "status": "unmarked"
+        },
+        {
+          "section": 17,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 148.0,
+            "dyn": 5,
+            "tension": 0.8,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 55
+          },
+          "seed": 72,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=148 dyn=5 tension=0.8\nCHD | A | B | C#m | C#m | A | B | C#m | C#m |\nDRM K:1,3,6,8,13,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:3,8,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,3,6,8,13,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:3,8,11 S:5,13,14,15,16 H:1,3,5,7,9,11\nDRM K:1,3,6,8,11,13,16 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:3,8,11,14,15 S:5,13 H:1,3,5,7,8,9,11,12,13,15\nDRM K:3,6,8,13,16 S:5,13 H:1,3,4,5,7,8,9,11,12,13,15,16\nDRM K:1,3,8 S:5,7,9,10,11,12,13,14,15,16 H:1,3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nBAS oct=1 deg:1=1,3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,15=1 push=15\nBAS oct=1 deg:3=1,6=7,8=1,13=5,16=7\nBAS oct=1 deg:3=1,5=3,8=5,11=7,12=5,14=3\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=3,11\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,14 palm=off acc=3,11\nGTR voi=pow rhy:1,3,6,8,13,16 palm=off acc=6,16\nGTR voi=pow rhy:3,5,8,11,12,15 palm=off acc=3,15 push=15\nGTR oct=2 deg:3=1,6=7,8=1,13=5,16=7 palm=off acc=6,16\nGTR oct=2 deg:3=1,5=3,8=5,11=7,12=5,14=3 palm=off acc=3,11\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nKEY voi=sus2 rhy:1 reg=high\nKEY voi=sus2 rhy:1 reg=high\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=3 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=4 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=4 deg:1=10,2=11,3=12,5=11,9=12 hold=9\nLED oct=3 deg:1=8,2=8,3=9,4=10,7=9,9=8 hold=9\nLED oct=3 deg:1=10,2=11,3=12,5=13,9=12 hold=9\nLED oct=4 deg:1=10,2=10,3=11,4=12,7=11,9=10 hold=9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 1057,
+          "output_tokens": 7577,
+          "cost_usd": "0.156387",
+          "digest": "4f455605a35f249c",
+          "status": "unmarked"
+        }
+      ]
+    },
+    {
+      "title": "Hurricane",
+      "key": 8,
+      "scale": "major",
+      "feel": "straight16",
+      "seconds": 200.0,
+      "seed": 56,
+      "form": [
+        {
+          "name": "intro",
+          "bars": 4,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 1,
+          "tension": 0.2,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 5,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 5,
+          "tension": 0.8,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 3,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        },
+        {
+          "name": "outro",
+          "bars": 4,
+          "key": 8,
+          "scale": "major",
+          "feel": "straight16",
+          "bpm": 152.0,
+          "dyn": 2,
+          "tension": 0.15,
+          "chart": {
+            "chords": [
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              },
+              {
+                "root": 8,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 56
+        }
+      ],
+      "endings": [
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "stop",
+        "fill",
+        "fill",
+        "final"
+      ],
+      "theme": "GTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5\nLED oct=4 deg:5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9",
+      "style": "interlock",
+      "notes": "",
+      "takes": [
+        {
+          "section": 1,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 5,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 57,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=G# feel=straight16 bpm=152 dyn=2 tension=0.35\nCHD | G# | Fm | C# | D# | G# | Fm | C# | D# |\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9 S:5,11,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=8,7=5,9=1\nBAS oct=1 deg:1=1,3=8,7=5,13=1\nBAS oct=1 deg:1=1,3=8,7=5,9=1\nBAS oct=1 deg:1=1,3=8,7=5,13=1\nBAS oct=1 deg:1=1,3=8,7=5,9=1\nBAS oct=1 deg:1=1,3=8,7=5,13=1\nBAS oct=1 deg:1=1,3=8,7=5,9=1\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1,10\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 837,
+          "output_tokens": 3025,
+          "cost_usd": "0.080023",
+          "digest": "07a0db74b7d0a315",
+          "status": "unmarked"
+        },
+        {
+          "section": 2,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 58,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=G# feel=straight16 bpm=152 dyn=4 tension=0.7\nCHD | C# | D# | G# | G# | C# | D# | G# | G# |\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,14,15,16\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,8,9,11,13,14,15,16\nDRM K:1,9 S:5,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,5=3,7=5,9=1,11=5,13=3,15=2\nBAS oct=1 deg:1=1,5=3,7=5,9=1,11=5,13=7,15=5\nBAS oct=1 deg:1=1,5=5,7=8,9=1,11=3,13=5,15=1\nBAS oct=1 deg:1=1,5=3,7=5,9=1,11=5,13=3,15=1 push=15\nBAS oct=1 deg:3=1,5=3,7=5,9=1,11=5,13=3,15=2\nBAS oct=1 deg:1=1,5=3,7=5,9=1,11=5,13=7,15=5\nBAS oct=1 deg:1=1,5=5,7=8,9=1,11=3,13=5,15=1\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9 push=15\nGTR voi=pow rhy:3,7,9,11,15 palm=off acc=9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=off acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 846,
+          "output_tokens": 3103,
+          "cost_usd": "0.066091",
+          "digest": "9b24ef977db3113b",
+          "status": "unmarked"
+        },
+        {
+          "section": 3,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 5,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 59,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=G# feel=straight16 bpm=152 dyn=2 tension=0.35\nCHD | G# | D# | Fm | C# | G# | D# | Fm | C# |\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,8,9 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,8,9,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:3,9,11 S:5,13 H:1,3,5,7,9,11,13,15,16\nDRM K:1,8,9 S:5,13 H:1,3,5,7,9,11,13,15,16\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,10,11,12,13,14,15,16\nDRM K:1,9 S:5,9,11,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=1,7=5,9=1,11=7\nBAS oct=1 deg:1=1,3=1,7=5,9=1,13=5\nBAS oct=1 deg:1=1,3=1,7=5,9=1,15=5\nBAS oct=1 deg:1=1,3=1,7=5,9=1,15=1 push=15\nBAS oct=1 deg:3=1,7=5,9=1,11=7\nBAS oct=1 deg:1=1,3=1,7=5,9=1,13=5\nBAS oct=1 deg:1=1,3=1,7=5,9=1,11=7\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5,15=1 palm=on push=15\nGTR oct=2 deg:3=8,7=5,9=1,11=7,15=5 palm=on\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=3,2=2,5=3,6=2,9=1 hold=5\nLED oct=4 deg:1=1,5=3,6=4,9=5,12=4,13=3 hold=9\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 841,
+          "output_tokens": 4652,
+          "cost_usd": "0.097051",
+          "digest": "3614290519638d0a",
+          "status": "unmarked"
+        },
+        {
+          "section": 4,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 60,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=G# feel=straight16 bpm=152 dyn=4 tension=0.7\nCHD | G# | C# | D# | D# | G# | C# | D# | D# |\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9 S:5,9,11,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=8,5=5,7=1,9=1,11=3,13=5,15=1\nBAS oct=1 deg:1=1,3=1,5=3,7=5,9=1,11=8,13=5,15=3\nBAS oct=1 deg:1=1,3=8,5=5,7=1,9=1,11=7,13=5,15=1\nBAS oct=1 deg:1=1,3=1,5=3,7=5,9=1,11=5,13=7,15=5\nBAS oct=1 deg:1=1,3=8,5=5,7=1,9=1,11=3,13=5,15=1\nBAS oct=1 deg:1=1,3=1,5=3,7=5,9=1,11=8,13=5,15=3\nBAS oct=1 deg:1=1,3=8,5=5,7=1,9=1,11=7,13=5,15=1\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 831,
+          "output_tokens": 2876,
+          "cost_usd": "0.061491",
+          "digest": "243c03af378e2bc5",
+          "status": "unmarked"
+        },
+        {
+          "section": 5,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 5,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 61,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=G# feel=straight16 bpm=152 dyn=3 tension=0.55\nCHD | Fm | C# | G# | D# | Fm | C# | G# | D# |\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:3,7,9,11 S:5,13 H:1,3,5,7,9,11,13,14,15,16\nDRM K:1,9,11 S:5,13 H:1,3,4,5,7,8,9,11,12,13,15,16\nDRM K:1,7,9,11 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,7 S:5,9,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=5,5=8,7=5,9=1,11=3,13=5,15=3\nBAS oct=1 deg:1=1,3=3,5=5,7=8,9=5,11=3,13=1,15=5\nBAS oct=1 deg:1=1,3=5,5=3,7=5,9=8,11=5,13=3,15=2\nBAS oct=1 deg:1=1,3=3,5=5,7=3,9=1,11=5,13=7,15=1 push=15\nBAS oct=1 deg:3=5,5=8,7=5,9=1,11=3,13=5,15=3\nBAS oct=1 deg:1=1,3=5,5=8,7=5,9=3,11=1,13=3,15=5\nBAS oct=1 deg:1=1,3=3,5=5,7=3,9=1,11=5,13=8,15=7\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off\nGTR voi=pow rhy:1,3,5,9,11,13 palm=off\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off push=15\nGTR voi=pow rhy:3,7,9,11,15 palm=off\nGTR voi=pow rhy:1,3,5,9,11,13 palm=off\nGTR voi=pow rhy:1,3,7,9,11,13,15 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=off acc=1\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:1=5,9=3 hold=1,9\nLED oct=4 deg:1=3,5=2,9=1 hold=9\nLED oct=4 deg:1=3,5=4,9=5 hold=9\nLED oct=4 deg:1=5,6=4,9=3 hold=9\nLED oct=4 deg:1=1,5=2,9=3,13=5 hold=9\nLED oct=4 deg:1=1 hold=1\n",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 793,
+          "output_tokens": 4077,
+          "cost_usd": "0.085359",
+          "digest": "ff9bd5dfacc10e5c",
+          "status": "unmarked"
+        },
+        {
+          "section": 12,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 5,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 68,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=G# feel=straight16 bpm=152 dyn=3 tension=0.65\nCHD | Fm | C# | D# | G# | Fm | C# | D# | G# |\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,14,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,7,9 S:5,13 H:1,3,5,6,7,9,11,13,14,15,16\nDRM K:1,9 S:5,11,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,9=3,11=5,13=8,15=7\nBAS oct=1 deg:1=1,7=1,9=3,11=5,13=8,15=5\nBAS oct=1 deg:1=1,9=5,11=8,13=7,15=5\nBAS oct=1 deg:1=1,3=3,5=5,7=8,9=1\nBAS oct=1 deg:1=1,9=5,11=8,13=7,15=5\nBAS oct=1 deg:1=1,9=3,11=5,15=8\nBAS oct=1 deg:1=1,5=1,9=5,13=1\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,11,15 palm=on\nGTR voi=pow rhy:1,5,7,11,13 palm=on\nGTR voi=pow rhy:1,3,7,11,15 palm=on\nGTR voi=pow rhy:1,5,7,11,13 palm=on\nGTR voi=pow rhy:1,3,7,11,15 palm=on\nGTR voi=pow rhy:1,5,7,11,13 palm=on\nGTR voi=pow rhy:1,3,7,11,15 palm=on acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=triad rhy:1 reg=low\nLED oct=4 rel=key deg:1=3,3=4,5=5,7=6,9=8 hold=9\nLED oct=4 rel=key deg:1=8,2=9,3=8,5=6,7=5,9=6 hold=9\nLED oct=4 rel=key deg:1=7,3=6,5=5,7=7,9=9 hold=9\nLED oct=4 rel=key deg:1=8,9=8,11=5,13=3 hold=1,13\nLED oct=4 rel=key deg:1=6,3=8,5=10,7=9,9=8 hold=9\nLED oct=4 rel=key deg:1=8,3=9,5=10,6=9,7=8,9=6,13=4 hold=9,13\nLED oct=4 rel=key deg:1=9,3=10,5=9,7=7,9=5,11=7,13=9,15=10\nLED oct=4 rel=key deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 785,
+          "output_tokens": 5319,
+          "cost_usd": "0.110167",
+          "digest": "88eeab8350fdd3ea",
+          "status": "unmarked"
+        },
+        {
+          "section": 15,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 5,
+            "tension": 0.8,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 8,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 71,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=G# feel=straight16 bpm=152 dyn=5 tension=0.8\nCHD | C# | D# | G# | G# | C# | D# | G# | G# |\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,14,15,16\nDRM K:1,9 S:5,9,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=8,7=5,9=1,11=3,13=5,15=7\nBAS oct=1 deg:1=1,3=3,5=5,9=1,11=5,13=3\nBAS oct=1 deg:1=1,3=5,7=8,9=1,11=3,13=5,15=3\nBAS oct=1 deg:1=1,3=3,5=5,9=1,11=5,13=7\nBAS oct=1 deg:1=1,3=8,7=5,9=1,11=3,13=5,15=7\nBAS oct=1 deg:1=1,3=3,5=5,9=1,11=5,13=8\nBAS oct=1 deg:1=1,5=1,7=5,9=1,11=7,13=1\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,13,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,13,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,13 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=8,7=5,9=1,11=7,15=5 palm=off acc=1\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=10,7=9,9=8,15=7 hold=1,9\nLED oct=4 deg:1=8,5=9,7=10,9=12 hold=1,9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 831,
+          "output_tokens": 3900,
+          "cost_usd": "0.081971",
+          "digest": "aa66578056e6e227",
+          "status": "unmarked"
+        },
+        {
+          "section": 16,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 8,
+            "scale": "major",
+            "feel": "straight16",
+            "bpm": 152.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 8,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                },
+                {
+                  "root": 3,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 56
+          },
+          "seed": 72,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=G# feel=straight16 bpm=152 dyn=3 tension=0.65\nCHD | G# | C# | D# | C# | G# | C# | D# | C# |\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11,16 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15,16\nDRM K:1,7,9,11 S:5,13 H:1,3,5,7,8,9,11,13,15,16\nDRM K:1,9 S:5,9,11,12,13,14,15,16 H:1,3,5\nBAS oct=1 deg:1=1,3=1,5=3,7=5,9=1,11=3,13=5,15=3\nBAS oct=1 deg:1=1,4=1,7=5,9=1,11=1,13=3\nBAS oct=1 deg:1=1,3=1,5=5,7=8,9=1,11=5,13=3,15=1\nBAS oct=1 deg:1=1,3=3,5=5,7=8,9=1,11=5,13=3,15=2\nBAS oct=1 deg:1=1,3=5,5=8,7=5,9=1,11=3,13=5,15=7\nBAS oct=1 deg:1=1,4=1,7=5,9=1,11=3,13=5\nBAS oct=1 deg:1=1,3=1,7=5,9=1,11=1,15=5\nBAS oct=1 deg:1=1,3=8,7=5,10=3,11=4,13=5\nGTR voi=pow rhy:1,3,7,9,11,15 palm=on\nGTR voi=pow rhy:1,3,7,9,11,15 palm=on\nGTR voi=pow rhy:1,3,7,9,11,15 palm=on\nGTR voi=pow rhy:1,3,7,9,13 palm=on\nGTR voi=pow rhy:1,3,7,9,11,15 palm=on acc=1\nGTR voi=pow rhy:1,3,7,9,11,15 palm=on\nGTR voi=pow rhy:1,3,7,9,11,13,15 palm=on acc=9\nGTR oct=2 deg:1=1,3=8,7=5,10=3,11=4,13=5 palm=on acc=1\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nLED oct=4 rel=key deg:1=3,5=4,6=5,9=5,12=4,13=3 hold=9\nLED oct=4 rel=key deg:1=4,3=6,5=8,7=6,9=8,11=9,13=8,15=6\nLED oct=4 rel=key deg:1=9,5=10,7=9,9=7,12=5,13=7,15=9 hold=1\nLED oct=4 rel=key deg:1=8,3=7,5=6,7=4,9=6,13=5 hold=9\nLED oct=4 rel=key deg:1=5,2=6,3=7,5=8,9=10,13=9,15=8 hold=9\nLED oct=4 rel=key deg:1=8,4=9,5=8,7=6,9=4,11=6,13=8\nLED oct=4 rel=key deg:1=9,3=8,5=7,7=5,9=5,11=7,13=9,14=10,15=9,16=8\nLED oct=4 rel=key deg:1=6 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 782,
+          "output_tokens": 5227,
+          "cost_usd": "0.108315",
+          "digest": "5e37ee598dca52a4",
+          "status": "unmarked"
+        }
+      ],
+      "missed": [],
+      "retired": []
     }
   ]
 }

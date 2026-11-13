@@ -12,7 +12,11 @@ own chords, then its own form, a guitar that can be given a line, and the player
       form reaches: `riff`, `prechorus`, `break`; arena's form (`phase-11-findings.md` §3).
       Heard in "Surfing Odissey" on 2026-11-12: *"Até achei a música de teste a mais
       elaborada composta até agora."*
-- [ ] **C. The guitar can be given a line.**
+- [x] **C. The guitar can be given a line.** A riff a note at a time (`GTR oct=2 deg:`),
+      `push=` and `stop=`, and the song's material as a guitar riff
+      (`phase-11-findings.md` §4). Heard: *"a guitarra soa como riff próprio"*, and the bass
+      *"como se estivesse solando o tempo todo"*. The bass's instruction was rewritten and
+      heard in "Lost Bass" and "Hurricane": *"achei excelente"*. No stop has been written yet.
 - [ ] **D. A style reaches the players.**
 
 **Phase 10 — the sound — closed on 2026-11-12** ([ADR-031](ADR-031-the-sound.md)), on

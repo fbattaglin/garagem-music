@@ -122,6 +122,10 @@ class DrumLine(BaseModel):
     snare: Grid = ()
     hat: Grid = ()
     crash: Grid = ()
+    # `stop=9` (ADR-032): from this slot to the end of the bar nobody plays, whatever the
+    # other lines say. 0-indexed here; the wire says 1. On the drum line because it is the
+    # first one written, and a stop is the band's, not an instrument's.
+    stop: int | None = Field(default=None, ge=0, le=SIXTEENTHS_PER_BAR - 1)
 
 
 class BassLine(BaseModel):
@@ -144,6 +148,8 @@ class BassLine(BaseModel):
     ghosts: tuple[int, ...] = ()
     # (slot, degree), 0-indexed slots, ascending. Empty in GARAGEM/0.1.
     degrees: tuple[tuple[int, int], ...] = ()
+    # `push=15` (ADR-032): slots whose note belongs to the next bar's chord. 0-indexed.
+    pushes: tuple[int, ...] = ()
 
     @model_validator(mode="after")
     def _the_map_is_the_rhythm(self) -> BassLine:
@@ -166,6 +172,33 @@ class ChordLine(BaseModel):
     # `reg` rather than `register`: pydantic warns that the longer name shadows a
     # `BaseModel` attribute, and the short one is what the DSL calls it anyway.
     reg: str = "mid"
+    # `push=15` (ADR-032): slots struck with the next bar's chord. 0-indexed.
+    pushes: tuple[int, ...] = ()
+
+
+class RiffLine(BaseModel):
+    """One bar of guitar played a note at a time (ADR-032): `GTR oct=2 deg:1=1,4=1,7=5`.
+
+    **Bake only**, like `LeadLine`. The guitar was given chords and never a line, so a song's
+    riff could only be the bass's. This is the bass's own line form on the guitar's tag: a
+    degree of the bar's chord per struck slot, told from a chord line by `deg:` where that
+    one has `voi=`. A bar is one or the other, and writing both is refused.
+    """
+
+    model_config = FROZEN
+
+    octave: int = Field(ge=0, le=8)
+    degrees: tuple[tuple[int, int], ...] = ()
+    rhythm: Grid
+    palm_muted: bool = False
+    accents: tuple[int, ...] = ()
+    pushes: tuple[int, ...] = ()
+
+    @model_validator(mode="after")
+    def _the_map_is_the_rhythm(self) -> RiffLine:
+        if rhythm_of(self.degrees) != self.rhythm:
+            raise ValueError("a riff line's degree map and its rhythm disagree")
+        return self
 
 
 class LeadLine(BaseModel):
@@ -214,7 +247,7 @@ class LeadLine(BaseModel):
 # What `LED rel=` may say. `chord` first because it is the default and the older meaning.
 RELATIVE_TO: Final[tuple[str, ...]] = ("chord", "key")
 
-BarLine = DrumLine | BassLine | ChordLine | LeadLine
+BarLine = DrumLine | BassLine | ChordLine | RiffLine | LeadLine
 
 
 # -------------------------------------------------------------------------- SEC and CHD
@@ -361,7 +394,13 @@ _VOICE = re.compile(rf"([{''.join(DRUM_TAGS)}]):([^{''.join(DRUM_TAGS)}\s]*)")
 
 def _drums(parts: list[str], line: str) -> DrumLine:
     voices: dict[str, Grid] = {}
+    stop: int | None = None
     for part in parts:
+        if part.startswith("stop="):
+            if stop is not None:
+                raise LineError(f"stop is written twice, in {line!r}")
+            (stop,) = _positions(part.removeprefix("stop="), line) or (None,)
+            continue
         found = _VOICE.findall(part)
         if not found:
             tag = part.split(":", 1)[0]
@@ -378,6 +417,7 @@ def _drums(parts: list[str], line: str) -> DrumLine:
         snare=voices.get("S", ()),
         hat=voices.get("H", ()),
         crash=voices.get("C", ()),
+        stop=stop,
     )
 
 
@@ -392,6 +432,7 @@ def _bass(parts: list[str], line: str) -> BassLine:
     fields = _fields(parts, line, tag="BAS")
     octave = _integer(fields, "oct", line)
     ghosts = _positions(fields.get("ghost", ""), line)
+    pushes = _positions(fields.get("push", ""), line)
 
     if "deg" in fields and fields.spellings["deg"] == ":":
         if "rhy" in fields:
@@ -405,6 +446,7 @@ def _bass(parts: list[str], line: str) -> BassLine:
             rhythm=rhythm_of(degrees),
             ghosts=ghosts,
             degrees=degrees,
+            pushes=pushes,
         )
 
     return BassLine(
@@ -412,6 +454,7 @@ def _bass(parts: list[str], line: str) -> BassLine:
         octave=octave,
         rhythm=_grid(_required(fields, "rhy", line), line),
         ghosts=ghosts,
+        pushes=pushes,
     )
 
 
@@ -439,8 +482,30 @@ def _lead(parts: list[str], line: str) -> LeadLine:
     )
 
 
-def _chordal(instrument: Instrument, parts: list[str], line: str) -> ChordLine:
+def _riff(fields: Fields, line: str) -> RiffLine:
+    for key in ("voi", "rhy"):
+        if key in fields:
+            raise LineError(
+                f"GTR: a bar is a riff (deg:) or chords (voi= and rhy:), drop {key}, in {line!r}"
+            )
+    palm = fields.get("palm", "off")
+    if palm not in ("on", "off"):
+        raise LineError(f"GTR: palm is on or off, got {palm!r}")
+    degrees = _degrees(fields["deg"], line, tag="GTR")
+    return RiffLine(
+        octave=_integer(fields, "oct", line),
+        degrees=degrees,
+        rhythm=rhythm_of(degrees),
+        palm_muted=palm == "on",
+        accents=_positions(fields.get("acc", ""), line),
+        pushes=_positions(fields.get("push", ""), line),
+    )
+
+
+def _chordal(instrument: Instrument, parts: list[str], line: str) -> ChordLine | RiffLine:
     fields = _fields(parts, line, tag=str(instrument))
+    if instrument is Instrument.GUITAR and fields.spellings.get("deg") == ":":
+        return _riff(fields, line)
     voicing = _required(fields, "voi", line)
     voicing = ALIASES.get(voicing, voicing)
     if voicing not in VOICINGS:
@@ -460,6 +525,7 @@ def _chordal(instrument: Instrument, parts: list[str], line: str) -> ChordLine:
         palm_muted=palm == "on",
         accents=_positions(fields.get("acc", ""), line),
         reg=register,
+        pushes=_positions(fields.get("push", ""), line),
     )
 
 

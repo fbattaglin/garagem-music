@@ -42,6 +42,7 @@ from garagem.dsl import (
 )
 from garagem.dsl.errors import DslError
 from garagem.dsl.fragments import StringField
+from garagem.dsl.lines import BassLine
 from garagem.dsl.schema import KIND_NOTES
 from garagem.engines import Ending, completed, play_section
 from garagem.llm import (
@@ -287,11 +288,21 @@ def floor_theme(song: Planned) -> str:
     bass, lead = str(Instrument.BASS), str(Instrument.LEAD)
     return "\n".join(
         [
-            *lines_of(loudest, bass),
+            *(_as_guitar(line) for line in lines_of(loudest, bass)),
             *lines_of(first("verse"), lead),
             *lines_of(first("chorus"), lead),
         ]
     )
+
+
+def _as_guitar(line: str) -> str:
+    """A bar of the floor's bass as the guitar riff a theme is made of since ADR-032."""
+    parsed = parse_bar_line(line)
+    assert isinstance(parsed, BassLine)
+    degrees = parsed.degrees or tuple(
+        (slot, parsed.degree) for slot, attack in enumerate(parsed.rhythm) if attack
+    )
+    return f"GTR oct=2 deg:{','.join(f'{slot + 1}={degree}' for slot, degree in degrees)}"
 
 
 def estimate(
