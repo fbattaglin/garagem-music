@@ -14,3 +14,11 @@ doubling it: where one moves, the other holds. The drums are tight and plain, cl
 steady eighths, kick and snare with no flourishes, the same in verse and chorus. The chorus
 lifts by the melody climbing, not by the band getting louder.
 """
+
+# How the band plays what nobody wrote for it (ADR-032). The hat stays closed in the chorus
+# as in the verse, the snare plays no ghost notes, and the guitar the players fall back on is
+# short strokes with holes in them.
+[players]
+hat = "closed"
+ghosts = false
+guitar = "clipped"

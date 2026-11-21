@@ -14,3 +14,9 @@ snare, a crash where a hi-hat would be in the chorus, no ghost notes, no clever 
 Verses can drop to the riff and a kick alone. The melody is blunt, on the blues notes, and
 repeats.
 """
+
+# How the band plays what nobody wrote for it (ADR-032). Two people in the room: no organ and
+# no second guitar, whoever wrote them a part, and a left hand that plays no ghost notes.
+[players]
+ghosts = false
+sits_out = ["KEY", "GT2"]

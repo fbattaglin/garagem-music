@@ -24,6 +24,7 @@ from garagem.domain.score import (
     Instrument,
     Note,
     Part,
+    Players,
     Section,
     SectionScore,
 )
@@ -70,6 +71,7 @@ __all__ = [
     "MacroKind",
     "Note",
     "Part",
+    "Players",
     "Quality",
     "Section",
     "SectionScore",

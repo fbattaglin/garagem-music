@@ -164,3 +164,67 @@ seed = 56
 bpm = 152
 style = "interlock"
 verdict = "approved"
+
+[[song]]
+title = "Hypnotik Dreams"
+key = 0
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 57
+bpm = 124
+style = "duo"
+verdict = "approved"
+
+[[song]]
+title = "Midnight Drive"
+key = 9
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 58
+bpm = 162
+style = "riff-stops"
+verdict = "approved"
+
+[[song]]
+title = "Guitar Lullaby"
+key = 3
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 59
+bpm = 128
+style = "interlock"
+
+[[song]]
+title = "Untitled 2"
+key = 4
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 60
+bpm = 130
+style = "arena"
+notes = "SOmething dark, dense, and sexual"
+
+[[song]]
+title = "Untitled 1"
+key = 7
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 61
+bpm = 108
+style = "duo"
+
+[[song]]
+title = "Untitled 3"
+key = 9
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 62
+bpm = 138
+style = "duo"
+notes = "Sound like Jack White and The Black Keys"

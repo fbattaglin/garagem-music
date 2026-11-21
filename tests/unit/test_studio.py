@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 from collections.abc import AsyncIterator
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -276,6 +277,37 @@ def test_what_was_spent_is_counted_against_the_sessions_cap(tmp_path: Path) -> N
     # The sections' cost is stored with their takes; the material's call is the difference.
     sections = Decimal(said.rsplit("$", 1)[1].split(" ")[0])
     assert 0 < sections < spent
+
+
+def capped_studio(tmp_path: Path, cap: str, provider: LLMProvider) -> Studio:
+    budget = tmp_path / "budget.toml"
+    text = (ROOT / "config" / "budget.toml").read_text(encoding="utf-8")
+    budget.write_text(text.replace("session_usd = 2.00", f"session_usd = {cap}"), "utf-8")
+    wiring = StudioWiring(connect=lambda: provider, today=lambda: date(2026, 11, 11))
+    return Studio(replace(files(tmp_path), budget=budget), wiring, fake=False)
+
+
+def test_a_song_that_costs_more_than_is_left_is_refused_before_yes(tmp_path: Path) -> None:
+    _, provider = paid_studio(tmp_path)
+    studio = capped_studio(tmp_path, "0.05", provider)
+    said = studio.execute("compose 1")
+    assert "nothing sent" in said and "Type yes" not in said
+    assert studio.execute("yes") == "nothing is waiting for a yes"
+    assert provider.calls == 0 and not studio.bake.exists()
+
+
+def test_a_song_the_songwriter_wrote_nothing_for_stays_an_idea(tmp_path: Path) -> None:
+    class Refusing:
+        name = "refusing"
+
+        async def stream(self, request: Request) -> AsyncIterator[StreamEvent]:
+            raise ProviderError("down")
+            yield  # pragma: no cover
+
+    studio = capped_studio(tmp_path, "2.00", Refusing())
+    studio.execute("compose 1")
+    assert "nothing written" in studio.execute("yes")
+    assert studio.state_of(load_spec(tmp_path / "setlists" / "t.toml").songs[0]) == "idea"
 
 
 def test_with_no_key_the_studio_says_so_and_writes_nothing(tmp_path: Path) -> None:

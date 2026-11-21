@@ -10,8 +10,8 @@ One file per style in `styles/`. Today a style has two readers:
 And (ADR-032) **the arranger**, which takes the style's own chords and its own form where
 the style wrote them.
 
-The players do not read it yet. They play every style with the same hands, which is why a
-style's direction describes the writing and promises nothing about the sound.
+And **the players**, through `[players]`: the hat, the ghost notes, the floor guitarist's
+figure and who is not in the band, for a songwriter's take as for the floor.
 
 **A style is described by its traits, never by a song.** `reference` names the bands a
 person would think of, so the studio can say what a word means. The direction itself is
@@ -30,8 +30,9 @@ from typing import Any, Self
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from garagem.domain import Feel
+from garagem.domain import Feel, Players
 from garagem.engines.arranger import SHAPES, Form, chord_named, is_minor
+from garagem.engines.guitar import FIGURES
 from garagem.setlist.setlist import SetlistError, SongSpec
 from garagem.theory import TheoryError
 
@@ -65,6 +66,19 @@ class Style(BaseModel):
     # ends. A new song takes one, chosen by its seed; a style with none is walked by the
     # arranger.
     forms: tuple[Form, ...] = ()
+    # How the style's band plays what nobody wrote for it (ADR-032): the hat, the ghost
+    # notes, the floor guitarist's figure, and who is not in the band. None, and the band
+    # plays as it always did.
+    players: Players | None = None
+
+    @model_validator(mode="after")
+    def _the_guitar_figure_exists(self) -> Self:
+        if self.players is not None and self.players.guitar not in ("", *FIGURES):
+            raise ValueError(
+                f"{self.name}: no guitar figure is called {self.players.guitar!r}; "
+                f"there are {', '.join(FIGURES)}"
+            )
+        return self
 
     @model_validator(mode="after")
     def _charts_can_be_played(self) -> Self:

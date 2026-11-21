@@ -87,7 +87,8 @@ def test_a_song_with_no_written_form_is_walked_as_it_always_was() -> None:
     """Desert has no form of its own: what its style adds to the plan is nothing."""
     spec = ARENA.model_copy(update={"style": "desert"})
     assert not STYLES["desert"].forms
-    assert plan_song(spec, BPM, STYLES).form == arranged(spec, BPM)[0]
+    walked = plan_song(spec, BPM, STYLES).form
+    assert tuple(s.model_copy(update={"players": None}) for s in walked) == arranged(spec, BPM)[0]
 
 
 @pytest.mark.parametrize(
@@ -243,3 +244,17 @@ def test_priming_waits_for_a_short_first_section_only_when_its_take_is_on_disk()
     first = plan_song(ARENA, BPM, STYLES).form[0]
     assert prime(ScoreBuffer(), first) == 0.0
     assert prime(ScoreBuffer(), first, margin_s=-100.0, on_disk=True) > 0.0
+
+
+@pytest.mark.parametrize("bpm", [96, 132, 153, 154, 162, 172])
+def test_a_fast_song_is_asked_for_as_many_sections_as_a_slow_one(bpm: int) -> None:
+    """Above 153 BPM the live rule asked for none: "Midnight Drive", at 162, was composed
+    with no takes at all and was heard as the floor (`phase-11-findings.md` §6)."""
+    spec = SongSpec(
+        title="t", key=9, scale="minor", seconds=200, seed=58, bpm=bpm, style="riff-stops"
+    )
+    planned = plan_song(spec, BPM, STYLES)
+    asked = {planned.form[index].name for index in planned.asked}
+    assert {"verse", CHORUS} <= asked
+    assert not asked & {"intro", OUTRO}
+    assert all(planned.form[index].bars >= 8 for index in planned.asked)

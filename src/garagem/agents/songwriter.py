@@ -27,7 +27,6 @@ from garagem.agents.section import (
     request_for,
     songwriter_request_for,
     theme_request_for,
-    worth_asking,
 )
 from garagem.domain import Instrument, Section
 from garagem.dsl import (
@@ -119,6 +118,9 @@ NOT_RETRYABLE: Final = _every_name(BudgetError, CircuitOpenError)
 
 # ------------------------------------------------------------------------------- the plan
 
+# The shortest section the songwriter is asked for, the kinds of a written form aside.
+WRITTEN_BARS: Final = 8
+
 
 @dataclass(frozen=True, slots=True)
 class Planned:
@@ -134,13 +136,19 @@ class Planned:
 
 
 def worth_writing(section: Section) -> bool:
-    """Whether the songwriter is asked for this section.
+    """Whether the songwriter is asked for this section: by its length, never by its tempo.
 
-    What has the musical time for a live call (`worth_asking`, which a bake inherited), and
-    the kinds a style's written form adds (ADR-032): each is four bars, too short for that
-    rule at any tempo, and the riff alone is the one section that has to be the song's own.
+    A bake inherited the live rule (`worth_asking`), which asks whether a call could be
+    answered while the section before it plays. Nothing is playing when a song is composed,
+    and the rule was wrong here twice. It left out the four-bar kinds a style's written form
+    adds (ADR-032), the riff alone among them. And above 153 BPM it left out every section:
+    "Midnight Drive", at 162, was composed with material and no takes, and what Fabiano
+    heard and approved was the floor (`phase-11-findings.md` §6).
+
+    Eight bars or more, and those kinds. An intro and an outro stay the floor's, as they
+    were at every tempo a style has.
     """
-    return worth_asking(section) or section.name in KIND_NOTES
+    return section.bars >= WRITTEN_BARS or section.name in KIND_NOTES
 
 
 def plan_song(song: SongSpec, bpm: float, styles: Mapping[str, Style] | None = None) -> Planned:
@@ -148,7 +156,7 @@ def plan_song(song: SongSpec, bpm: float, styles: Mapping[str, Style] | None = N
     form, endings = (
         arranged(song, bpm)
         if style is None
-        else arranged(song, bpm, style.charts_for(song.scale), style.forms)
+        else arranged(song, bpm, style.charts_for(song.scale), style.forms, style.players)
     )
     return Planned(
         song,

@@ -56,6 +56,11 @@ SITS_OUT: Final[dict[str, frozenset[Instrument]]] = {
 }
 
 
+def _not_in_the_band(section: Section) -> frozenset[Instrument]:
+    """Who the section's style leaves out of the band altogether (ADR-032)."""
+    return frozenset(() if section.players is None else section.players.sits_out)
+
+
 def play_section(section: Section, seed: int) -> SectionScore:
     """Six parts and the seed that produced them. Pure, total, and offline.
 
@@ -65,7 +70,7 @@ def play_section(section: Section, seed: int) -> SectionScore:
     between a line of rests and no line at all.
     """
     rng = Random(seed)
-    out = SITS_OUT.get(section.name, frozenset())
+    out = SITS_OUT.get(section.name, frozenset()) | _not_in_the_band(section)
     parts = tuple(
         Part(instrument=instrument) if instrument in out else part
         for instrument, part in ((instrument, play(section, rng)) for instrument, play in ENGINES)
@@ -104,5 +109,9 @@ def with_double(score: SectionScore) -> SectionScore:
     instruments = score.instruments()
     if Instrument.GUITAR_DOUBLE in instruments or Instrument.GUITAR not in instruments:
         return score
+    if Instrument.GUITAR_DOUBLE in _not_in_the_band(score.section):
+        return score.model_copy(
+            update={"parts": (*score.parts, Part(instrument=Instrument.GUITAR_DOUBLE))}
+        )
     second = double(score.part(Instrument.GUITAR), score.section)
     return score.model_copy(update={"parts": (*score.parts, second)})

@@ -129,7 +129,9 @@ def test_arena_leaves_the_chorus_of_a_major_song_off_one_four_five() -> None:
 def test_a_style_without_charts_plans_what_no_style_plans() -> None:
     assert "desert" in STYLES and not STYLES["desert"].charts
     styled = plan_song(spec("minor", 3, "desert"), 136.0, STYLES).form
-    assert styled == plan_song(spec("minor", 3, ""), 136.0, STYLES).form
+    plain = plan_song(spec("minor", 3, ""), 136.0, STYLES).form
+    # The same form and chords; what desert adds is how its players play them (stage D).
+    assert tuple(s.model_copy(update={"players": None}) for s in styled) == plain
 
 
 @pytest.mark.parametrize("scale", ["minor", "major"])

@@ -23,7 +23,7 @@ Phase 3, and compared.
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Final
+from typing import Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -102,6 +102,28 @@ class Part(BaseModel):
         return max((note.start_beats + note.duration_beats for note in self.notes), default=0.0)
 
 
+class Players(BaseModel):
+    """How a style's band plays what nobody wrote for it (ADR-032).
+
+    The songwriter writes the notes. The players decide the rest, for a take as for the
+    floor: which cymbal the right hand is on, whether the left hand ghosts, which figure the
+    guitar falls back on, and who is not in the band at all. Every default is what the band
+    did before a style could say otherwise.
+    """
+
+    model_config = FROZEN
+
+    # The right hand: "" opens the hat in a chorus and rides at the climax, "closed" keeps it
+    # shut all song, "ride" is on the ride from the chorus up.
+    hat: Literal["", "closed", "ride"] = ""
+    # The snare's ghost notes between the backbeats.
+    ghosts: bool = True
+    # The floor guitarist's figure, a name from `engines.guitar.FIGURES`. "" is its chords.
+    guitar: str = ""
+    # Who is not in this band: they play nothing, whoever wrote them a part.
+    sits_out: tuple[Instrument, ...] = ()
+
+
 class Section(BaseModel):
     """A briefing — what to play, not yet the notes. The DSL's `SEC` line, typed."""
 
@@ -124,6 +146,9 @@ class Section(BaseModel):
     # Not a `SEC` field — nothing asks a model for it. `None` for a section that belongs to no
     # arranged song, and the lead then takes a tune from what the section says about its song.
     tune: int | None = None
+    # The style's players (ADR-032). Not a `SEC` field either. `None` for a section of a song
+    # composed before a style reached them, which is played as it always was.
+    players: Players | None = None
 
     def total_beats(self) -> float:
         return self.bars * BEATS_PER_BAR

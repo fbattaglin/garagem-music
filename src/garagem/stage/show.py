@@ -20,6 +20,7 @@ from __future__ import annotations
 import threading
 from collections import Counter, deque
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, TextIO
@@ -34,7 +35,7 @@ from garagem.control import (
     load_commands,
     load_controller,
 )
-from garagem.daw import DawError, load_session
+from garagem.daw import DawError, DawPort, load_session
 from garagem.llm import load_budget, load_catalog
 from garagem.obs import Event, EventLog, model_share, render_checks, setlist_checks
 from garagem.setlist import (
@@ -213,7 +214,9 @@ def run_show(
         )
         clock.start()
         daw.start_playing()
-        band = threading.Thread(target=_perform, args=(scheduler, song), name="band", daemon=True)
+        band = threading.Thread(
+            target=_perform, args=(scheduler, song, daw), name="band", daemon=True
+        )
         band.start()
         playing = band
         on_line = _typing(keyboard, view, scheduler.stop)
@@ -282,8 +285,15 @@ def end_card(song: Song, scheduler: Scheduler, log: EventLog, files: ShowFiles) 
     return "\n".join(lines) + "\n" + checks + f"{len(log)} events -> {files.log}\n"
 
 
-def _perform(scheduler: Scheduler, song: Song) -> None:
-    scheduler.run(song.form, seed=song.seed, endings=song.endings)
+def _perform(scheduler: Scheduler, song: Song, daw: DawPort) -> None:
+    try:
+        scheduler.run(song.form, seed=song.seed, endings=song.endings)
+    finally:
+        # The last clip loops back into the outro once its tail has rung. Stop Live as the
+        # music ends, not when the end card is closed: Fabiano's outros played on for minutes
+        # behind a screen waiting for Enter (2026-11-19). Teardown stops it again and reports.
+        with suppress(DawError):
+            daw.stop_playing()
 
 
 def _typing(

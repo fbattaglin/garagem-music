@@ -45,7 +45,7 @@ from typing import Any, Final, Self
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from garagem.domain import Feel, Section, SectionScore
+from garagem.domain import Feel, Players, Section, SectionScore
 from garagem.dsl import brief, parse_text, realise, sec_line
 from garagem.dsl.lines import SEC
 from garagem.engines import (
@@ -199,11 +199,12 @@ def arranged(
     bpm: float,
     charts: Mapping[str, tuple[tuple[str, ...], ...]] | None = None,
     forms: Sequence[Form] = (),
+    players: Players | None = None,
 ) -> tuple[tuple[Section, ...], tuple[Ending, ...]]:
     """The song's form and endings, as `jam.py` arranges one: at its own tempo, or at `bpm`.
 
-    `charts` are its style's own chords and `forms` its own forms (ADR-032); without them
-    the arranger's.
+    `charts` are its style's own chords, `forms` its own forms and `players` how its band
+    plays (ADR-032); without them the arranger's and the band's.
     """
     brief_ = SongBrief(
         key=song.key,
@@ -213,6 +214,7 @@ def arranged(
         minimum_seconds=song.seconds,
         charts=dict(charts or {}),
         forms=tuple(forms),
+        players=players,
     )
     form = with_climax(arrange(brief_, song.seed))
     return form, endings_for(form)

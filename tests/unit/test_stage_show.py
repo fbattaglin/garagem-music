@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import io
+from collections import deque
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -11,7 +13,7 @@ from garagem.control import ControllerSpec, FakeController
 from garagem.daw import FakeDawAdapter, load_session
 from garagem.daw.fake import DEFAULT_VOLUME
 from garagem.llm import AnthropicAdapter
-from garagem.obs import load_events
+from garagem.obs import Event, load_events
 from garagem.setlist import (
     SetlistSpec,
     SongSpec,
@@ -21,6 +23,7 @@ from garagem.setlist import (
     save_spec,
 )
 from garagem.stage.check import Probes
+from garagem.stage.screen import ShowView
 from garagem.stage.show import ShowFiles, Wiring, pick, run_show
 from garagem.stage.terminal import HeadlessScreen
 from garagem.transport import Scheduler
@@ -115,6 +118,32 @@ def test_a_ready_show_plays_the_song_from_disk_and_ends_on_its_card(
     kinds = [event.kind for event in load_events(tmp_path / "show.jsonl")]
     assert kinds[0] == "setlist_loaded" and kinds[-1] == "session_ended"
     assert rig.daw.calls.index("start_playing") < rig.daw.calls.index("stop_playing")
+
+
+def test_live_stops_when_the_song_ends_not_when_the_end_card_is_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The last clip loops: a transport left running behind the card replays the outro.
+    monkeypatch.setattr(Scheduler, "run", finished)
+    rig = Rig()
+
+    class Reading(HeadlessScreen):
+        playing_while_read: bool | None = None
+
+        def run(
+            self,
+            view: ShowView,
+            events: deque[Event],
+            beat: Callable[[], int],
+            on_line: Callable[[str], None],
+            done: Callable[[], bool],
+        ) -> None:
+            super().run(view, events, beat, on_line, done)
+            self.playing_while_read = rig.daw.is_playing()
+
+    screen = Reading()
+    assert rig.show(tmp_path, screen) == 0
+    assert screen.playing_while_read is False
 
 
 def test_a_song_plays_at_its_own_tempo_and_the_set_gets_its_own_back(

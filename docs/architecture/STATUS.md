@@ -1,8 +1,14 @@
 # Roadmap status
 
-**Current phase: 11 — songs with an identity**
-([ADR-032](ADR-032-songs-with-an-identity.md)). A style reaches more than the songwriter: its
-own chords, then its own form, a guitar that can be given a line, and the players.
+**Current phase: none open.** Phase 12 is not written yet. Its first stage, agreed on
+2026-11-13: how much of what is heard is the songwriter's and how much is a rule. The studio says
+when a song is all floor; the rules imposed on a written section (the last bar's fill, the
+opening crash) get a switch, each heard off in a song already composed; only then a critique
+cycle for the songwriter. The floor stays as it is.
+
+**Phase 11 — songs with an identity — closed on 2026-11-21**
+([ADR-032](ADR-032-songs-with-an-identity.md)), its four stages each heard and quoted below,
+the last on *"Tudo funcionou perfeitamente. O estilo duo também me parece como deve ser."*
 
 ## Phase 11 exit criteria
 
@@ -17,7 +23,12 @@ own chords, then its own form, a guitar that can be given a line, and the player
       (`phase-11-findings.md` §4). Heard: *"a guitarra soa como riff próprio"*, and the bass
       *"como se estivesse solando o tempo todo"*. The bass's instruction was rewritten and
       heard in "Lost Bass" and "Hurricane": *"achei excelente"*. No stop has been written yet.
-- [ ] **D. A style reaches the players.**
+- [x] **D. A style reaches the players.** `[players]` in a style file: the hat, the ghost
+      notes, the floor guitarist's figure and who sits out, for the floor and for a take;
+      five styles say theirs, arena keeps the band as it is (`phase-11-findings.md` §5).
+      Heard in a duo song on 2026-11-21: *"O estilo duo também me parece como deve ser."*
+      On the way: the studio stored a song with nothing written as composed, and Live played
+      the outro on behind the end card; both fixed (`phase-11-findings.md` §7).
 
 **Phase 10 — the sound — closed on 2026-11-12** ([ADR-031](ADR-031-the-sound.md)), on
 Fabiano's *"Escutei mais de uma música achei muito bom. O lead finalmente ganhou uma voz e

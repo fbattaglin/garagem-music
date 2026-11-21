@@ -111,7 +111,8 @@ Run `ruff` and `mypy` before any commit.
   (`.json`). The show plays the spec's order and its approved songs (ADR-030)
 - `styles/` — one file per style: the direction the songwriter is given, and a palette, and
   (ADR-032) the style's own chords, in chart words: `b6`, `b7`, `1m`, and its own form:
-  `[[forms]]`, which may use `riff`, `prechorus` and `break`
+  `[[forms]]`, which may use `riff`, `prechorus` and `break`, and its players: `[players]`,
+  the hat, the ghost notes, the floor guitar's figure and who sits out
 - `src/garagem/obs/` — JSONL event log, metrics, latency rig, TUI
 - `src/garagem/stage/` — the application layer a person runs: roles to tracks, (ADR-028) the
   ready check, the show screen and the show, and (ADR-030) the studio. The only package that wires the others

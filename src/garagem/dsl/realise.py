@@ -81,7 +81,7 @@ from garagem.dsl.lines import (
 )
 from garagem.dsl.stream import ORDER, ParsedSection
 from garagem.engines.arranger import RIFF
-from garagem.engines.drums import ghosted
+from garagem.engines.drums import ghosted, hand_of
 from garagem.engines.groove import (
     crash_on,
     fill_drum,
@@ -246,6 +246,10 @@ def _part(
         played = ghosted(played, section)
     if stops:
         played = _stopped(played, stops)
+    if section.players is not None and instrument in section.players.sits_out:
+        # Not in this style's band (ADR-032), whoever wrote it a part. Realised first all the
+        # same, so the humaniser's draws for everybody else are where they would have been.
+        return Part(instrument=instrument)
     return Part(instrument=instrument, notes=separate(played))
 
 
@@ -289,7 +293,7 @@ def _drums(lines: tuple[BarLine, ...], section: Section, straighten: bool = Fals
 def _struck(field: str, pitch: int, bar: int, slot: int, section: Section) -> int:
     """The drum an attack lands on: the arrangement picks the hat, and the fill's toms."""
     if field == "hat":
-        return hat_for(section.feel, section.dyn, slot)
+        return hat_for(section.feel, section.dyn, slot, hand_of(section))
     if field == "snare" and bar == section.bars - 1 and section.bars > 1:
         return fill_drum(section.tension, slot)
     return pitch

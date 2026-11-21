@@ -46,6 +46,26 @@ RHYTHMS: dict[Feel, str] = {
     Feel.HALFTIME: "x.......x.......",
 }
 
+# A style's own figure (ADR-032), by the name its file gives: where the strokes fall, and how
+# long each lasts. "" in a style file is the chords above, muted or ringing by dynamic.
+CLIPPED_BEATS: Final = 0.25
+FIGURES: Final[dict[str, dict[Feel, str]]] = {
+    # Short strokes with holes in them, for the bass and the lead to speak in.
+    "clipped": {
+        Feel.STRAIGHT8: "x.x...x.x.x...x.",
+        Feel.STRAIGHT16: "x.xx..x.x.xx..x.",
+        Feel.SHUFFLE: "..x...x...x...x.",
+        Feel.HALFTIME: "x.....x.x.......",
+    },
+    # A few strokes a bar, each left to ring into the next: room rather than a wall.
+    "ringing": {
+        Feel.STRAIGHT8: "x.....x.....x...",
+        Feel.STRAIGHT16: "x.....x.....x...",
+        Feel.SHUFFLE: "x.....x.......x.",
+        Feel.HALFTIME: "x.......x.......",
+    },
+}
+
 # Below this the section is holding back and the right hand stays on the strings.
 MUTED_DYN = 3
 MUTED_BEATS = 0.12
@@ -69,9 +89,10 @@ DOWNBEAT_ACCENT = 10
 
 def play(section: Section, rng: Random) -> Part:
     """One guitar part for the whole section."""
-    muted = section.dyn < MUTED_DYN
+    figure = "" if section.players is None else section.players.guitar
+    muted = section.dyn < MUTED_DYN and not figure
     velocity = BASE_VELOCITY + DYN_VELOCITY * section.dyn - (MUTED_DROP if muted else 0)
-    rhythm = RHYTHMS[section.feel]
+    rhythm = FIGURES[figure][section.feel] if figure else RHYTHMS[section.feel]
     attacks = [slot for slot, mark in enumerate(rhythm) if mark == "x"]
 
     notes: list[Note] = []
@@ -82,7 +103,7 @@ def play(section: Section, rng: Random) -> Part:
         for slot in attacks:
             at = beats_of(offset + slot, section.feel)
             accent = DOWNBEAT_ACCENT if slot % 4 == 0 else 0
-            length = _length(section, attacks, slot, muted=muted)
+            length = _length(section, attacks, slot, muted=muted, figure=figure)
             for pitch in shape:
                 notes.append(
                     Note(
@@ -98,11 +119,15 @@ def play(section: Section, rng: Random) -> Part:
     )
 
 
-def _length(section: Section, attacks: list[int], slot: int, *, muted: bool) -> float:
+def _length(
+    section: Section, attacks: list[int], slot: int, *, muted: bool, figure: str = ""
+) -> float:
     """Muted, ringing for an eighth, or sustained until the next strum."""
     if muted:
         return MUTED_BEATS
-    if section.dyn < SUSTAIN_DYN:
+    if figure == "clipped":
+        return CLIPPED_BEATS
+    if section.dyn < SUSTAIN_DYN and figure != "ringing":
         return RING_BEATS
     later = [other for other in attacks if other > slot]
     following = later[0] if later else attacks[0] + SIXTEENTHS_PER_BAR

@@ -14,3 +14,9 @@ the song's signature. The drums start spare, kick and closed hats, and add a lay
 section, so the last chorus is the fullest thing in the song. The chorus melody is high,
 held and yearning, sung on long notes over the same driving bass.
 """
+
+# How the band plays what nobody wrote for it (ADR-032): a few ringing strokes a bar from the
+# guitar where the players fill in, and the ride from the chorus up.
+[players]
+hat = "ride"
+guitar = "ringing"

@@ -14,3 +14,9 @@ two, every voice silent at once, and comes back in on the next downbeat. Write t
 into every instrument in the same slots. Verses are wordy and rhythmic, the melody on few
 notes and many of them; the chorus opens up with longer notes.
 """
+
+# How the band plays what nobody wrote for it (ADR-032): a closed hat all song, and a guitar
+# that stabs where the players have to fill in.
+[players]
+hat = "closed"
+guitar = "clipped"

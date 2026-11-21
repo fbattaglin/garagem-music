@@ -142,3 +142,78 @@ another style ("Hurricane", interlock, approved), 18 takes, none missed:
 
 **Still open:** the songwriter has written no stop in 28 takes with the instruction in hand.
 It is in the notation and tested; nobody has heard one.
+
+## 5. Stage D: a style reaches the players
+
+**Where the players are heard.** In a composed song the floor plays little: the intro and the
+outro, a section the songwriter missed, whatever follows a jump cue. What is in every bar
+is what the system does to a take without being asked: which cymbal a written hat lands on,
+the snare's ghost notes, the second guitar, and filling in a part. So a style's players
+are read in both places.
+
+**Built.** `[players]` in a style file, carried by every section of a song composed from
+now on:
+
+| Field | What it decides | Who reads it |
+|---|---|---|
+| `hat` | `closed` all song, or the `ride` from the chorus up | the floor and every take |
+| `ghosts` | whether the snare ghosts between the backbeats | the floor and every take |
+| `sits_out` | who is not in the band, whoever wrote them a part | the floor and every take |
+| `guitar` | the figure the guitarist falls back on: `clipped`, `ringing` | the floor only |
+
+**What five styles now say.** Arena says nothing: it is the band Fabiano approved.
+
+| Style | Hat | Ghosts | Guitar | Sits out |
+|---|---|---|---|---|
+| duo | | none | | organ, second guitar |
+| interlock | closed | none | clipped | |
+| riff-stops | closed | | clipped | |
+| southern | ride | | ringing | |
+| desert | closed | none | | |
+
+**Nothing composed moved:** all 16 songs in `setlists/show.json` load with no players, and a
+section with none is played note for note as one with every default (tested for the floor
+and for a take). The file will gain `"players": null` in each section the next time the
+studio saves it.
+
+**Heard, 2026-11-21.** Fabiano composed a duo song (G minor, halftime, 108 BPM, 7 of 7
+sections written) and listened to it with the two fixes of §7 in: *"Tudo funcionou
+perfeitamente. O estilo duo também me parece como deve ser."* Stage D is closed on that.
+"Midnight Drive" was composed again in the same sitting, 7 of 7.
+
+## 6. A fast song was composed with nothing in it
+
+Fabiano asked why "Midnight Drive" (riff-stops, 162 BPM) showed `0/0` written. The
+songwriter was asked for its material and for no section: which sections to ask about was
+still the live rule, whether a call fits in 40% of the section, at least 5 seconds. An
+eight-bar section stops qualifying at 154 BPM. He listened to it and approved it; every
+note was the floor's, with riff-stops' players.
+
+It is the first song composed above 153: riff-stops reaches 172 and interlock 164.
+
+**Fixed:** the songwriter is asked by length, eight bars or more and the kinds of a written
+form, at any tempo. From 77 to 153 BPM that is exactly what was asked before, so no other
+stored song changes what it would be asked. "Midnight Drive" now reads `0/8` and has to be
+composed again; the first time cost one call for its material.
+
+## 7. Two things found on the way to the duo listen
+
+**A song with nothing written showed as composed.** The first duo song was asked for with
+$0.12 left of the sitting's $2.00, against about $0.52. The studio still waited for `yes`; the
+cap refused every call, and the song was stored as `composed 0/7`: every note the floor's.
+Fabiano heard it at once: *"Aparentemente nao teve participacao do modelo."*
+
+- **The studio refuses before `yes`** when the estimate is more than the sitting has left, and
+  says to start a new sitting.
+- **A song with no section written is not stored**: it stays an idea, and the studio says
+  "nothing written". The `song_composed` event still records it, with `takes=0`.
+
+**The outro played on behind the end card.** `garagem show` stopped Live only when Enter
+closed the end card. The last clip loops back into the outro once its one-bar tail has rung
+(`phase-5-findings.md` §10), so the outro repeated for as long as the card was open: about
+seven minutes in the duo song's log, a minute in "Midnight Drive". Live now stops as the
+band's thread ends, before the card waits; teardown stops it again and reports a failure.
+The same path is the show's, not only the studio's.
+
+A test each; the suite at **3632 passed, 27 skipped**. Heard with both in: *"Tudo funcionou
+perfeitamente."*

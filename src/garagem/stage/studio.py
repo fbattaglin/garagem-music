@@ -478,7 +478,11 @@ class Studio:
 
             songs = self._paid(answers, work)
             for song in songs:
-                self._store(song)
+                if song.missed and not song.takes:
+                    # Nothing the songwriter wrote: storing it would show the floor as composed.
+                    said.append(f"{song.title}: nothing written, left as it was\n")
+                else:
+                    self._store(song)
                 self._record(
                     "song_composed",
                     title=song.title,
@@ -550,6 +554,12 @@ class Studio:
         if left <= 0:
             return f"this session has spent its ${self._cap:.2f}; nothing sent"
         expected, bound = estimate(self._model, sections, songwriter=True, songs=themes)
+        if expected > left:
+            # Asking anyway would have the cap refuse every call and leave the floor's song.
+            return (
+                f"to {what}: about ${expected:.2f}, but this session has ${left:.2f} left; "
+                "nothing sent. Quit and start the studio again for a new session."
+            )
         self._pending = write
         return (
             f"to {what}: {calls} call(s) to {self._model.id}, about ${expected:.2f}, at most "

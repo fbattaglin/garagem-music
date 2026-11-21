@@ -81,7 +81,7 @@ def play(section: Section, rng: Random) -> Part:
             if groove.snare[slot]:
                 notes.append(_hit(SNARE, at, velocity, slot))
             if groove.hat[slot]:
-                hat = hat_for(section.feel, section.dyn, slot)
+                hat = hat_for(section.feel, section.dyn, slot, hand_of(section))
                 notes.append(_hit(hat, at, velocity - HAT_DROP, slot))
 
         if crash_on(section.dyn, bar):
@@ -89,6 +89,11 @@ def play(section: Section, rng: Random) -> Part:
 
     played = humanise(sorted(notes, key=_when), rng, feel=section.feel)
     return Part(instrument=Instrument.DRUMS, notes=separate(ghosted(played, section)))
+
+
+def hand_of(section: Section) -> str:
+    """Which cymbal the style's drummer keeps time on (`groove.hat_for`); "" for the band's."""
+    return "" if section.players is None else section.players.hat
 
 
 def ghosted(notes: Sequence[Note], section: Section) -> tuple[Note, ...]:
@@ -102,6 +107,8 @@ def ghosted(notes: Sequence[Note], section: Section) -> tuple[Note, ...]:
     and so does the bar of the fill. A slot the hands or the kick are already on is left
     alone; a ghost under a kick is a flam nobody asked for.
     """
+    if section.players is not None and not section.players.ghosts:
+        return tuple(sorted(notes, key=_when))
     pattern = ghosts_for(section.feel, section.dyn)
     slots = grid_slots(section)
     busy = {nearest_slot(slots, note.start_beats) for note in notes if note.pitch in STRUCK}

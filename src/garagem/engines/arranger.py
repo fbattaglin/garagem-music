@@ -30,7 +30,17 @@ from typing import Final, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from garagem.domain import MAX_DYN, MIN_DYN, PITCH_CLASSES, Chart, Chord, Feel, Quality, Section
+from garagem.domain import (
+    MAX_DYN,
+    MIN_DYN,
+    PITCH_CLASSES,
+    Chart,
+    Chord,
+    Feel,
+    Players,
+    Quality,
+    Section,
+)
 from garagem.theory.errors import TheoryError
 from garagem.theory.scales import DEGREES, steps_of
 
@@ -96,6 +106,8 @@ class SongBrief(BaseModel):
     # A style's own forms (ADR-032): the seed chooses one, and it is laid out in place of the
     # walk. None, and the song is walked.
     forms: tuple[Form, ...] = ()
+    # A style's players (ADR-032), carried by every section of the song.
+    players: Players | None = None
 
 
 class Shape(BaseModel):
@@ -447,6 +459,7 @@ def _brief_like(section: Section) -> SongBrief:
         feel=section.feel,
         minimum_seconds=section.total_seconds(),
         tune=section.tune,
+        players=section.players,
     )
 
 
@@ -475,6 +488,7 @@ def _section(
         tension=shape.tension,
         chart=Chart(chords=chords),
         tune=brief.tune,
+        players=brief.players,
     )
 
 

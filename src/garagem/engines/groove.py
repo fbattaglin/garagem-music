@@ -162,7 +162,7 @@ NO_GHOSTS: Final[Grid] = parse_grid("................")
 RIDE_DYN: Final = 5
 
 
-def hat_for(feel: Feel, dyn: int, slot: int) -> int:
+def hat_for(feel: Feel, dyn: int, slot: int, hand: str = "") -> int:
     """Which cymbal a hat attack is: open on a chorus's eighths, the ride at the climax, closed
     everywhere else.
 
@@ -170,6 +170,11 @@ def hat_for(feel: Feel, dyn: int, slot: int) -> int:
     the arrangement decides which one. A model's sixteenth hat in a chorus opens on the
     eighths and stays closed between them, which is what a drummer's foot does.
     """
+    if hand == "closed":
+        # A style whose drummer never opens the hat (ADR-032): verse and chorus alike.
+        return CLOSED_HAT
+    if hand == "ride" and dyn >= OPEN_HAT_DYN:
+        return RIDE
     if feel in CLOSED_FEELS:
         return CLOSED_HAT
     if dyn >= RIDE_DYN:
