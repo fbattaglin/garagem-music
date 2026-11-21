@@ -7,10 +7,13 @@ organist and a lead who sings the tune. The last one is a person, who chooses wh
 setlist and conducts the band from a MIDI controller or a keyboard. They play section by
 section, live in Ableton Live, and on stage no network is needed.
 
-**This is V2: the band got a studio.** V1 could play. V2 can be asked for a song: say what
-kind, and the songwriter writes it; listen, and send the chorus back with a note; approve it,
-and it is in the show. Two rooms, one for preparing the concert and one for playing it, and a
-person at the door of each.
+**This is V3: the band got a sound, and every style a band of its own.** V1 could play. V2
+could be asked for a song: say what kind, and the songwriter writes it; listen, and send the
+chorus back with a note; approve it, and it is in the show. In V3 the song sounds like a band,
+and like the kind of band it was asked for. The guitar digs in on a chorus, the kit is played,
+the lead has a voice, and a style decides its own chords, its own form, the riff the guitar
+plays and who is on stage. A duo song has no organ and no second guitar; a southern one rides
+the cymbal from the chorus up.
 
 ```
 > new desert "slow, and mean"
@@ -51,13 +54,13 @@ Nobody in it does another's job, and that is the design.
 
 | Who | What they are | What they do |
 |---|---|---|
-| The songwriter | a frontier model (Claude Opus 5.5), offline | writes each song's riff and its two melodies, then every section with them in hand, in the style it is told |
-| The arranger | a deterministic engine | decides the form: where the verse, the chorus, the bridge and the solo go, and how the song ends |
-| The drummer | a deterministic engine | grooves by feel, opens the hats in a chorus, fills into what comes next |
+| The songwriter | a frontier model (Claude Opus 5.5), offline | writes each song's guitar riff and its two melodies, then every section with them in hand, in the style it is told: chords, pushes ahead of the bar, a riff a note at a time |
+| The arranger | a deterministic engine | decides the form from the style's own: where the riff, the verse, the pre-chorus, the chorus, the break and the solo go, on the style's own chords, and how the song ends |
+| The drummer | a deterministic engine | grooves by feel, ghosts the snare between the backbeats, rides the cymbal at the climax, and fills down the toms into what comes next |
 | The bassist | a deterministic engine | holds the root on the low strings and walks when the tension rises |
-| The guitarists | two deterministic engines | power chords, palm-muted in a verse and ringing in a chorus, where the second guitar doubles the first, panned apart |
+| The guitarists | two deterministic engines | power chords, palm-muted in a verse and hard-picked in a chorus, where a second, dirtier guitar doubles the first, panned apart |
 | The organist | a deterministic engine | rests in a verse and holds the chord under a chorus |
-| The lead | a deterministic engine | sings a verse tune and a higher chorus tune, and takes the solo |
+| The lead | a deterministic engine | sings a verse tune and a higher chorus tune on a lead guitar's voice, and takes the solo |
 | The producer | a thread | asks the songwriter ahead of time, and never makes the band wait for an answer |
 | The conductor | a person | cues the band on the next bar, shapes its energy, and keeps or vetoes what it hears |
 
@@ -83,14 +86,18 @@ never whether there is one.
   and knobs shape the energy and tension of the sections still to come. Every cue has a word
   that can be typed instead, and a screen says where it will land.
 - **Sounds like a band it borrowed.** The guitars, the bass and the kit are GarageBand's own
-  samples, rebuilt as Live presets by code. Nothing is downloaded and nothing is installed.
+  samples, rebuilt as Live presets by code, and the mix is written down in `session.toml`.
+  Nothing is downloaded and nothing is installed.
+- **Plays in a style.** A style is a file the songwriter reads for what to write, and the
+  arranger and the players read for the chords, the form, the hat, the ghost notes and who
+  sits out.
 - **Says whether it is ready.** One command checks Live, the Set, the controller and the
   setlist, and lists every problem at once, each with the step that fixes it.
 - **Measures itself.** Every decision, fallback, cue and write goes into a JSONL event log
   with its beat and its seed. Any performance can be audited and replayed.
 
 **Measured, not assumed** (`docs/architecture/phase-4-findings.md`,
-`phase-5-findings.md`, `phase-8-findings.md`, `phase-9-findings.md`):
+`phase-5-findings.md`, `phase-8-findings.md` to `phase-11-findings.md`):
 
 | | |
 |---|---|
@@ -100,15 +107,19 @@ never whether there is one.
 | The show's setlist | 4 songs at 4 tempos and 4 feels, 24 of 24 sections delivered, written for $0.40 |
 | The first songs asked for in the studio | 3 songs in 3 styles, 19 of 19 sections and 3 of 3 themes delivered, $1.55 |
 | The songwriter copying its prompt's example | the example's kick in 3 of 152 drum bars, down from 99 of 192 |
+| The guitar hard-picked in a chorus | 83.2% of a chorus's ringing notes, from 6.7% |
+| The bass told the riff is not its own | on beat 1 in 81% and 95% of bars, from 41% |
 | Model output, recorded regression set | 29 of 29 sections conformant, none needing repair |
-| Test suite | 3,500 tests, network-free by construction, `mypy --strict` clean |
+| Test suite | 3,632 tests, network-free by construction, `mypy --strict` clean |
 
 **Heard, not assumed.** A musical change passes on a short listen, and the verdict is quoted
 as it was said ([ADR-019](docs/architecture/ADR-019-the-ear-is-the-instrument.md)). On the
 band's sound: *"foi agradável e tinha um swag"*, and, once the guitars were panned, *"Sim. Está
 mais arena"*. On the stage: *"Gostei muito das informacoes da tela. Foi pratico digitar sim"*.
 On the first songs written in the studio: *"Tudo que compus e escutei até agora achei muito
-bom. Um salto comparado com V1."*
+bom. Um salto comparado com V1."* On the sound: *"A banda soa estar tocando em um studio"*,
+and *"O lead finalmente ganhou uma voz e destaque."* On a song in a style with its own form:
+*"Até achei a música de teste a mais elaborada composta até agora."*
 
 ## How it works
 
@@ -212,8 +223,10 @@ uv run python scripts/install_abletonosc.py    # installs the Remote Script
    are GarageBand's own, rebuilt for Lite by `scripts/import_garageband.py` (ADR-029). Nothing
    is downloaded, but GarageBand must be installed and opened once. The import writes its
    presets to User Library › Presets › Instruments › Instrument Rack › GARAGEM and prints which
-   goes on which track: *GB Vintage Strat* on GTR, *GB Vintage Strat Heavy* on GTR 2, *GB Picked
-   Rock Bass* on BASS and *GB SoCal Kit* on DRUMS.
+   goes on which track: *GB Vintage Strat* on GTR, *GB Warm Electric Heavy* on GTR 2, *GB
+   Vintage Strat Lead* on LEAD, *GB Picked Rock Bass* on BASS and *GB SoCal Kit* on DRUMS. A
+   preset goes onto its track by clicking the track's name and double-clicking the preset,
+   never by dragging.
 3. Validate the Set, and let the bootstrap repair what can be repaired safely: tempo, launch
    quantisation, track names and arm state. It never creates a track.
 
@@ -284,7 +297,8 @@ GARAGEM · STUDIO   concert "show"   5 songs, 2 in the show (6:59)   spent $0.00
 
 - **The songwriter never writes by itself.** `compose` and `redo` say what they will cost and
   wait for `yes`. Anything else typed leaves them undone, and a sitting has its own cap in
-  [`config/budget.toml`](config/budget.toml).
+  [`config/budget.toml`](config/budget.toml). What costs more than the sitting has left is
+  refused before it asks, and a song the songwriter wrote nothing for stays an idea.
 - **A song is what is paid for.** Writing one song, or its chorus again with a note, touches
   nothing else. What is replaced is kept with the song.
 - **The show obeys the studio.** It plays the concert's order and only the approved songs.
@@ -294,8 +308,11 @@ GARAGEM · STUDIO   concert "show"   5 songs, 2 in the show (6:59)   spent $0.00
 
 A style is a file in [`styles/`](styles/): what the band does in that kind of song, in words
 the songwriter is given, and the feels, scales and tempos a new song starts from. Six come
-with the band: `arena`, `desert`, `interlock`, `riff-stops`, `duo` and `southern`. Today a
-style changes what is written. The players do not read it yet.
+with the band: `arena`, `desert`, `interlock`, `riff-stops`, `duo` and `southern`. Since
+Phase 11 ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) the rest of the band
+reads it too: its own chords in chart words (`b6`, `b7`, `1m`), its own forms, and
+`[players]`: the hat, the snare's ghost notes, the figure the guitarist falls back on, and who
+sits out. [`styles/README.md`](styles/README.md) has every field.
 
 ## Conducting from the MiniLab 3
 
@@ -397,7 +414,8 @@ evidence, or when a criterion is explicitly waived in an ADR with its threshold 
 | 6 | The songwriter: whole songs composed offline, with riffs, bass lines and a lead voice | Closed · 2026-09-20 · one deviation, no waiver |
 | 7 | The arrangement: a solo section, relief in the form, an announced fill | Closed · 2026-10-10 · no deviation, no waiver |
 | 10 | The sound: a mix, guitars that hit harder, a kit that is played, a lead with a voice | Closed · 2026-11-12 · nothing installed · *"O lead finalmente ganhou uma voz e destaque"* ([ADR-031](docs/architecture/ADR-031-the-sound.md)) |
-| 11 | Songs with an identity: a style's own chords, its own form, a guitar line | **Current** · arena has its own chords, not heard yet ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) |
+| 11 | Songs with an identity: a style's own chords, its own form, a guitar line, its own players | **V3 · 2026-11-21** · closed, each stage heard: *"O estilo duo também me parece como deve ser"* ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) |
+| 12 | How much of what is heard is the songwriter's, and how much is a rule | Next · no ADR yet |
 | 9 | The studio: a second screen, where the show is prepared | **V2 · 2026-11-11** · used and heard: *"Um salto comparado com V1"* · two criteria open ([ADR-030](docs/architecture/ADR-030-the-studio.md)) |
 | 8 | The MVP: modern rock parts and sound, a melody, and a stage you can run | **V1 · 2026-11-11** · not gated: the whole setlist in one run is carried forward ([ADR-028](docs/architecture/ADR-028-the-mvp-stage.md), [ADR-029](docs/architecture/ADR-029-the-band-borrows-garagebands-library.md)) |
 
@@ -432,11 +450,23 @@ sits in the song, and a person decides from one screen what is written, what is 
 and what plays. Like V1 it is a name and not a gate: one song has yet to cost what the studio
 said it would, and no style has been told from another blind.
 
-**What V2 taught, and what comes next.** The songs got better faster than the band did. The
-songwriter now writes for six kinds of band, and the players still play every one of them
-with the same hands through the same sound: a guitar with no amplifier, a dry kit, every
-fader where Live left it. So the next phase is the sound, made with what is already on the
-machine.
+**What V2 taught.** The songs got better faster than the band did. The songwriter wrote for
+six kinds of band, and the players played every one of them with the same hands through the
+same sound. So Phase 10 was the sound, made with what was already on the machine, and Phase 11
+gave each style its own chords, form and players.
+
+**V3 is the band with a sound and styles that reach it, at the end of Phase 11.** Every stage
+of both phases was heard and its verdict quoted. Like V1 and V2 it is a name and not a gate:
+the whole setlist in one run is still unbuilt, and the songwriter has yet to write a band stop.
+
+**What V3 taught, and what comes next.** The songwriter now writes more than the band lets
+through. Rules written for the floor and for the old live model still sit on every composed
+section: a fill forced into its last bar, a crash forced onto its first downbeat. In Phase 11
+three bugs were a rule overwriting the songwriter: a fill over a stop it wrote, a repair that
+undid a chord it pushed early, and a live-era rule that left a fast song with nothing
+composed. Phase 12 measures how much of what is heard is the songwriter's, turns those rules
+off one at a time in songs already composed, and keeps each only if the song is worse
+without it. The floor itself stays as it is.
 
 The current phase and its evidence are tracked in
 [`docs/architecture/STATUS.md`](docs/architecture/STATUS.md).
@@ -447,7 +477,7 @@ The current phase and its evidence are tracked in
   principles and roadmap
 - [`docs/architecture/README.md`](docs/architecture/README.md): an index of every
   Architecture Decision Record
-- `phase-0-findings.md` … `phase-10-findings.md`: what the measurements and integrations
+- `phase-0-findings.md` … `phase-11-findings.md`: what the measurements and integrations
   actually showed, as opposed to what the baseline assumed
 - [`CLAUDE.md`](CLAUDE.md): working conventions for AI-assisted development in this
   repository

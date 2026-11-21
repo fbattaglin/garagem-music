@@ -10,6 +10,18 @@ cycle for the songwriter. The floor stays as it is.
 ([ADR-032](ADR-032-songs-with-an-identity.md)), its four stages each heard and quoted below,
 the last on *"Tudo funcionou perfeitamente. O estilo duo também me parece como deve ser."*
 
+## V3 — 2026-11-21
+
+The band at the end of Phase 11 is **V3**, merged to `main` with Phases 10 and 11. V2 could be
+asked for a song; V3 sounds like a band, and like the kind of band the song was asked for.
+
+**V3 is a name, not a gate**, as V1 and V2 were. In it: GarageBand's guitars, bass and kit
+with a chain and a mix written in `session.toml`, a hard pick in a chorus, a second guitar of
+its own, a kit with tom fills, a ride and ghost notes, a lead guitar's voice; and styles with
+their own chords, forms and players, and a guitar riff the songwriter writes a note at a time.
+Open: from Phase 8 the whole setlist in one run, from Phase 9 its two criteria, and a band
+stop the notation can say and the songwriter has not yet written.
+
 ## Phase 11 exit criteria
 
 - [x] **A. A style has its own chords.** Chart words (`b6`, `b7`, `1m`) and arena's charts
@@ -57,7 +69,7 @@ direction, heard only in songs he composed himself and never judged by name.
       um baterista de verdade."* Then made heavier and broken as he asked, a ride at the
       climax, and ghost notes. He heard several songs with all three and found them "muito
       bom"; he named none of the three, so each alone is unjudged.
-- [ ] **F. A lead with a voice.** The import builds "GB Vintage Strat Lead" (§7): no palm
+- [x] **F. A lead with a voice.** The import builds "GB Vintage Strat Lead" (§7): no palm
       mute, a drive that holds a note up, a brighter speaker. Read in the saved Set, then
       heard: *"O lead finalmente ganhou uma voz e destaque."*
 - [x] **Nothing is installed**, and nothing regresses: suite, `ruff`, `mypy` clean.

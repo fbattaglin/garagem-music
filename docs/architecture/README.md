@@ -42,7 +42,10 @@
     the songwriter's model as configuration.
   - `ADR-031-the-sound.md` — Phase 10: the sound, with nothing installed. One change at a
     time, each heard before the next: the hard pick, a chain for the bass and the kit, a mix.
-- `phase-0-findings.md` … `phase-10-findings.md` — what the measurements and the
+  - `ADR-032-songs-with-an-identity.md` — Phase 11: a style reaches more than the songwriter.
+    Its own chords in chart words, its own forms, a guitar that can be given a line, and the
+    players: the hat, the ghost notes, the floor guitarist's figure and who sits out.
+- `phase-0-findings.md` … `phase-11-findings.md` — what the measurements and the
   integrations actually met, as opposed to what ADR-000 assumed.
 
 ADR format: context, decision, rejected alternatives, consequences.
