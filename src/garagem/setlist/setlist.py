@@ -41,12 +41,12 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Final, Self
+from typing import Any, Final, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from garagem.domain import Feel, Players, Section, SectionScore
-from garagem.dsl import brief, parse_text, realise, sec_line
+from garagem.dsl import AS_WRITTEN, Imposed, brief, parse_text, realise, sec_line
 from garagem.dsl.lines import SEC
 from garagem.engines import (
     Ending,
@@ -109,6 +109,10 @@ class SongSpec(BaseModel):
     style: str = ""
     # Anything else the songwriter should know, in the person's words.
     notes: str = ""
+    # How the band plays its bass (ADR-033 stage C), chosen by ear in the studio: "" stops
+    # every note after `BASS_BEATS`, "held" rings each to the next one. The players' choice,
+    # not the songwriter's: nothing it reads, so the song stays written as it was.
+    bass: Literal["", "held"] = ""
     verdict: Verdict = Verdict.NONE
     # Out of the concert and still in the file: a song set aside, not thrown away.
     parked: bool = False
@@ -360,8 +364,8 @@ def save_setlist(setlist: Setlist, path: Path) -> None:
 def composed_as(asked: SongSpec, song: Song, set_bpm: float) -> bool:
     """Whether `song` is what `asked` would have the songwriter write today.
 
-    A verdict, an order or being parked change nothing about the music, so they are not
-    compared. Everything the arranger or the songwriter reads is.
+    A verdict, an order, being parked or how the bass is played change nothing the songwriter
+    writes, so they are not compared. Everything the arranger or the songwriter reads is.
     """
     return (
         asked.title == song.title
@@ -374,6 +378,14 @@ def composed_as(asked: SongSpec, song: Song, set_bpm: float) -> bool:
         and asked.style == song.style
         and asked.notes == song.notes
     )
+
+
+def lifted_for(asked: SongSpec | None) -> frozenset[Imposed]:
+    """The rules lifted off a song's takes when it plays: those lifted for good, and the bass
+    held if the concert chose it for this song. A song with no concert plays as the band does."""
+    if asked is not None and asked.bass == "held":
+        return AS_WRITTEN | {Imposed.STACCATO}
+    return AS_WRITTEN
 
 
 def spec_beside(bake: Path) -> Path:

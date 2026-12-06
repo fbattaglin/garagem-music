@@ -64,6 +64,8 @@ ORDER: Final[tuple[Instrument, ...]] = (
     Instrument.KEYS,
     Instrument.LEAD,
 )
+# The tags a bar line can carry, which is where a refused one keeps its bar.
+BAR_TAGS: Final[frozenset[str]] = frozenset(str(instrument) for instrument in ORDER)
 
 # The rule name a line that would not parse is counted under. It is the name the exit
 # criterion is stated in — "≥95% schema conformance on the first pass".
@@ -96,7 +98,11 @@ class SectionStream:
         self._asked = asked
         self._decoder = StringField()
         self._buffer = ""
-        self._lines: dict[Instrument, list[BarLine]] = {instrument: [] for instrument in ORDER}
+        # `None` is a bar whose line was refused: it keeps its place, so the bars after it are
+        # still the bars they were written for (ADR-033), and `result` fills it in.
+        self._lines: dict[Instrument, list[BarLine | None]] = {
+            instrument: [] for instrument in ORDER
+        }
         self._chart: Chart | None = None
         self._violations: list[Violation] = []
         self._ready: set[Instrument] = set()
@@ -156,7 +162,7 @@ class SectionStream:
         self._buffer = ""
         self._done = True
         for instrument in ORDER:
-            if self._lines[instrument] and instrument not in self._ready:
+            if self._arrived(instrument) and instrument not in self._ready:
                 self._ready.add(instrument)
                 completed.append(instrument)
         return tuple(completed)
@@ -178,11 +184,24 @@ class SectionStream:
             return self._bar_line(text, tag)
         except LineError as error:
             self._violations.append(self._schema_violation(tag, str(error)))
-            return []
+            return self._refused(tag)
 
     def _bar_line(self, text: str, tag: str) -> list[Instrument]:
         parsed = parse_bar_line(text)
-        instrument = _instrument_of(parsed)
+        return self._place(_instrument_of(parsed), parsed, tag)
+
+    def _refused(self, tag: str) -> list[Instrument]:
+        """A bar line that would not parse still holds its bar (ADR-033).
+
+        Dropped, it moved every later bar of its instrument one bar early and the last bar
+        round to the first: the songwriter invented `ghost=` on nine drum lines, and one
+        verse of "Untitled 2" played four of its eight bars, out of order.
+        """
+        if tag not in BAR_TAGS:
+            return []
+        return self._place(Instrument(tag), None, tag)
+
+    def _place(self, instrument: Instrument, parsed: BarLine | None, tag: str) -> list[Instrument]:
         position = ORDER.index(instrument)
 
         # A line for a later instrument is proof that every earlier one is finished.
@@ -200,15 +219,18 @@ class SectionStream:
             return closed
 
         self._lines[instrument].append(parsed)
-        if len(self._lines[instrument]) == self._asked.bars:
+        if len(self._lines[instrument]) == self._asked.bars and self._arrived(instrument):
             self._ready.add(instrument)
             closed.append(instrument)
         return closed
 
+    def _arrived(self, instrument: Instrument) -> bool:
+        return any(line is not None for line in self._lines[instrument])
+
     def _close_before(self, position: int) -> list[Instrument]:
         closed = []
         for earlier in ORDER[:position]:
-            if self._lines[earlier] and earlier not in self._ready:
+            if self._arrived(earlier) and earlier not in self._ready:
                 self._ready.add(earlier)
                 closed.append(earlier)
         return closed
@@ -240,14 +262,31 @@ class SectionStream:
         make every live take truncated overnight and every leadless bake a fallback.
         """
         expected = len(WIRE_INSTRUMENTS)
-        arrived = sum(1 for instrument in WIRE_INSTRUMENTS if self._lines[instrument])
+        arrived = sum(1 for instrument in WIRE_INSTRUMENTS if self._arrived(instrument))
         return ParsedSection(
             section=self._asked,
             chart=self._chart,
-            lines={instrument: tuple(lines) for instrument, lines in self._lines.items() if lines},
+            lines={
+                instrument: _filled(lines)
+                for instrument, lines in self._lines.items()
+                if self._arrived(instrument)
+            },
             violations=tuple(self._violations),
             truncated=not self._saw_tool or arrived < expected,
         )
+
+
+def _filled(lines: list[BarLine | None]) -> tuple[BarLine, ...]:
+    """Each refused bar played as the bar before it; a refused first bar as the first that came.
+
+    The bar before is what a player who lost their place would play. It is never a rule's
+    invention: every line in the result is one the songwriter wrote for this section.
+    """
+    first = next(line for line in lines if line is not None)
+    filled: list[BarLine] = []
+    for line in lines:
+        filled.append(line if line is not None else filled[-1] if filled else first)
+    return tuple(filled)
 
 
 def _instrument_of(line: BarLine) -> Instrument:

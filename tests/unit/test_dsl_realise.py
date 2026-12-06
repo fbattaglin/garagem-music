@@ -25,9 +25,11 @@ from garagem.domain import (
     beats_of,
     render_grid,
 )
-from garagem.dsl import WIRE_INSTRUMENTS, ParsedSection, parse_section, realise
+from garagem.dsl import AS_WRITTEN, WIRE_INSTRUMENTS, Imposed, ParsedSection, parse_section, realise
+from garagem.dsl.realise import BASS_BEATS, BASS_RELEASE, RIDDEN_CRASH
 from garagem.engines import MAX_TIMING_BEATS
 from garagem.engines.groove import fill_for, groove_for
+from garagem.engines.humanise import MAX_VELOCITY
 from garagem.llm import EVENT_ADAPTER, StreamEvent
 from garagem.theory import POWER_ROOTS, RANGES, parse_chart, validate
 from garagem.theory.percussion import (
@@ -41,6 +43,7 @@ from garagem.theory.percussion import (
     SNARE_GHOST,
     TOM_HIGH,
     TOM_LOW,
+    TOMS,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -115,12 +118,18 @@ def attacks_of(grid: Grid) -> tuple[int, ...]:
     return tuple(index for index, attack in enumerate(grid) if attack)
 
 
+# Every rule imposed, as every take was played until ADR-033 lifted the fill.
+EVERY_RULE: frozenset[Imposed] = frozenset()
+# The fill lifted and the crash still the arrangement's, as between the two listens.
+FILL_ONLY: frozenset[Imposed] = frozenset({Imposed.FILL})
+
+
 # --------------------------------------------------------------------------------- drums
 
 
 def test_a_drum_line_becomes_notes_on_the_general_midi_map() -> None:
     parsed = parsed_from("DRM K:x...............\nS:....x...........\n", a_section(bars=1))
-    part = realise(parsed, 7).part(Instrument.DRUMS)
+    part = realise(parsed, 7, as_written=EVERY_RULE).part(Instrument.DRUMS)
     # The crash is the arrangement's, not the line's. See `test_the_section_opens_…`.
     assert {note.pitch for note in part.notes} == {KICK, CRASH}
 
@@ -129,7 +138,7 @@ def test_every_drum_voice_reaches_its_own_pitch() -> None:
     parsed = parsed_from(
         "DRM K:x............... S:....x........... H:x.x.x.x.x.x.x.x.\n", a_section(bars=1)
     )
-    part = realise(parsed, 7).part(Instrument.DRUMS)
+    part = realise(parsed, 7, as_written=EVERY_RULE).part(Instrument.DRUMS)
     assert {note.pitch for note in part.notes} == {KICK, SNARE, CLOSED_HAT, CRASH}
 
 
@@ -164,7 +173,7 @@ def test_the_last_bar_is_a_fill_and_not_the_models_snare() -> None:
     parsed = parsed_from(
         "DRM K:x............... S:....x...........\n", a_section(bars=4, tension=0.4)
     )
-    part = realise(parsed, 7).part(Instrument.DRUMS)
+    part = realise(parsed, 7, as_written=EVERY_RULE).part(Instrument.DRUMS)
     assert slots(part, 0, SNARE) == (4,)
     assert slots(part, 3, SNARE) == (8, 10)
     # The floor's fill, hands included: it ends by coming down the toms (ADR-031 stage E).
@@ -179,7 +188,7 @@ def test_the_last_bar_is_a_fill_and_not_the_models_snare() -> None:
 def test_the_fill_keeps_the_models_kick_and_silences_the_hat() -> None:
     """What `engines/drums.py` does, and what a drummer does: the kick plays through."""
     parsed = parsed_from("DRM K:x.......x....... H:x.x.x.x.x.x.x.x.\n", a_section(bars=2))
-    part = realise(parsed, 7).part(Instrument.DRUMS)
+    part = realise(parsed, 7, as_written=EVERY_RULE).part(Instrument.DRUMS)
     assert slots(part, 1, KICK) == (0, 8)
     assert slots(part, 1, CLOSED_HAT) == ()
     assert slots(part, 0, CLOSED_HAT) != ()
@@ -194,9 +203,192 @@ def test_a_one_bar_section_has_no_last_bar_to_fill() -> None:
 
 def test_more_tension_gives_a_denser_fill() -> None:
     dsl = "DRM K:x...............\n"
-    calm = realise(parsed_from(dsl, a_section(bars=4, tension=0.1)), 7).part(Instrument.DRUMS)
-    pushed = realise(parsed_from(dsl, a_section(bars=4, tension=0.9)), 7).part(Instrument.DRUMS)
-    assert len(slots(pushed, 3, SNARE)) > len(slots(calm, 3, SNARE))
+    calm = realise(parsed_from(dsl, a_section(bars=4, tension=0.1)), 7, as_written=EVERY_RULE)
+    pushed = realise(parsed_from(dsl, a_section(bars=4, tension=0.9)), 7, as_written=EVERY_RULE)
+    drums = Instrument.DRUMS
+    assert len(slots(pushed.part(drums), 3, SNARE)) > len(slots(calm.part(drums), 3, SNARE))
+
+
+# ------------------------------------------------------------ drums: the fill lifted
+#
+# ADR-033. The songwriter is asked for a fill in the last bar and writes one in 159 sections
+# of 161; the arrangement's replaced it. With the rule lifted the last bar is what it wrote,
+# and nothing else in the section moves, so the listen judged that bar and only that bar.
+# Lifted for good on 2026-11-22: it is the default now.
+
+# Four bars as the songwriter writes them: one line a bar, its own fill at the end.
+WRITTEN = (
+    "DRM K:1,9 S:5,13 H:1,3,5,7,9,11,13,15\n"
+    "DRM K:1,9,11 S:5,13 H:1,3,5,7,9,11,13,15\n"
+    "DRM K:1,9 S:5,13 H:1,3,5,7,9,11,13,15\n"
+    "DRM K:1,4 S:9,11,12,13,14,15,16 H:1,5\n"
+    "BAS oct=1 deg:1=1,9=1\n"
+    "GTR voi=pow rhy:1,3,5,7,9,11,13,15 palm=on\n"
+    "KEY voi=sus2 rhy:1 reg=mid\n"
+    "LED oct=4 deg:1=1,5=3,9=5\n"
+)
+
+
+def test_the_fill_and_the_crash_are_lifted_by_default() -> None:
+    assert frozenset({Imposed.FILL, Imposed.CRASH}) == AS_WRITTEN
+
+
+def test_with_the_fill_lifted_the_last_bar_is_the_songwriters() -> None:
+    parsed = parsed_from(WRITTEN, a_section(bars=4, tension=0.7))
+    part = realise(parsed, 7).part(Instrument.DRUMS)
+    assert slots(part, 3, SNARE) == (8, 10, 11, 12, 13, 14, 15)
+    assert slots(part, 3, KICK) == (0, 3)
+    assert not any(pitch in TOMS for pitch in pitches_in(part, 3))
+
+
+def test_with_the_fill_lifted_its_hats_drop_out_where_it_dropped_them() -> None:
+    """The prompt asks for "hats dropping out"; lifting them back would undo the request."""
+    parsed = parsed_from(WRITTEN, a_section(bars=4, dyn=4, tension=0.7))
+    ours = realise(parsed, 7, as_written=EVERY_RULE).part(Instrument.DRUMS)
+    theirs = realise(parsed, 7).part(Instrument.DRUMS)
+    hats = (CLOSED_HAT, OPEN_HAT)
+    assert [slot for hat in hats for slot in slots(ours, 3, hat)] == []
+    # Lifted to the chorus's density, as every other bar is, it would be 1, 3, 5 and 11.
+    assert sorted(slot for hat in hats for slot in slots(theirs, 3, hat)) == [0, 4]
+
+
+def test_lifting_the_fill_moves_nothing_but_the_last_bar_of_the_drums() -> None:
+    """Humanised from the same draws: the bass, the guitars, the lead and bars 1 to 3 are
+    note for note what they are with the rule in place."""
+    section = a_section(bars=4, tension=0.7)
+    parsed = parsed_from(WRITTEN, section)
+    ours = realise(parsed, 7, as_written=EVERY_RULE)
+    theirs = realise(parsed, 7, as_written=FILL_ONLY)
+    for instrument in ours.instruments() - {Instrument.DRUMS}:
+        assert theirs.part(instrument) == ours.part(instrument)
+    last = 3 * 4.0 - 0.1
+    before = [note for note in ours.part(Instrument.DRUMS).notes if note.start_beats < last]
+    after = [note for note in theirs.part(Instrument.DRUMS).notes if note.start_beats < last]
+    assert before == after
+    assert theirs.part(Instrument.DRUMS) != ours.part(Instrument.DRUMS)
+
+
+def test_lifting_the_fill_leaves_the_crash_to_the_arrangement() -> None:
+    """One rule at a time: the crash is the next listen's, not this one's."""
+    dsl = WRITTEN.replace("DRM K:1,4 S:9", "DRM K:1,4 C:1 S:9")
+    parsed = parsed_from(dsl, a_section(bars=4, dyn=2, tension=0.7))
+    part = realise(parsed, 7, as_written=FILL_ONLY).part(Instrument.DRUMS)
+    assert [slots(part, bar, CRASH) for bar in range(4)] == [(0,), (), (), ()]
+
+
+def test_one_line_for_every_bar_keeps_the_bands_fill() -> None:
+    """The live prompt's take: one line, written for no bar in particular. Lifting would leave
+    the section with no fill at all, which is not the songwriter's fill but none."""
+    parsed = parsed_from("DRM K:x.......x....... S:....x.......x...\n", a_section(bars=4))
+    assert realise(parsed, 7) == realise(parsed, 7, as_written=EVERY_RULE)
+
+
+def test_a_one_bar_section_is_the_same_whichever_fill_is_asked_for() -> None:
+    parsed = parsed_from("DRM K:1 S:5,13 H:1,3,5,7\n", a_section(bars=1))
+    assert realise(parsed, 7, as_written=FILL_ONLY) == realise(parsed, 7, as_written=EVERY_RULE)
+
+
+# ----------------------------------------------------------- drums: the crash lifted
+#
+# ADR-033 stage B. The songwriter wrote 344 crashes in the show; `crash_on` kept 215, dropped
+# 129 and added 6. Lifted, each bar crashes where its line does, and only the crashes move.
+
+# Lifted for good on 2026-11-24, so the default now; named for what these tests compare.
+CRASH_LIFTED = FILL_ONLY | {Imposed.CRASH}
+
+# Crashes on bars 1 and 3 and on the "and" of beat 4 in bar 4, none on the section's downbeat.
+CRASHED = WRITTEN.replace("DRM K:1,9,11 S:5,13", "DRM K:1,9,11 C:1 S:5,13").replace(
+    "DRM K:1,4 S:9", "DRM K:1,4 C:15 S:9"
+)
+
+
+def test_with_the_crash_lifted_it_lands_where_the_songwriter_wrote_it() -> None:
+    parsed = parsed_from(CRASHED, a_section(bars=4, dyn=2, tension=0.7))
+    ours = realise(parsed, 7, as_written=FILL_ONLY).part(Instrument.DRUMS)
+    theirs = realise(parsed, 7, as_written=CRASH_LIFTED).part(Instrument.DRUMS)
+    assert [slots(ours, bar, CRASH) for bar in range(4)] == [(0,), (), (), ()]
+    assert [slots(theirs, bar, CRASH) for bar in range(4)] == [(), (0,), (), (14,)]
+
+
+def test_with_the_crash_lifted_a_loud_section_crashes_only_where_written() -> None:
+    """The rule crashes every phrase of a chorus; the songwriter's crash is the only one."""
+    section = a_section(name="chorus", bars=8, dyn=4, tension=0.7)
+    drums = [line for line in CRASHED.splitlines(keepends=True) if line.startswith("DRM")]
+    others = [line for line in CRASHED.splitlines(keepends=True) if not line.startswith("DRM")]
+    parsed = parsed_from("".join(drums * 2 + others), section)
+    ours = realise(parsed, 7, as_written=FILL_ONLY).part(Instrument.DRUMS)
+    theirs = realise(parsed, 7, as_written=CRASH_LIFTED).part(Instrument.DRUMS)
+    assert [bar for bar in range(8) if slots(ours, bar, CRASH)] == [0, 4]
+    assert [bar for bar in range(8) if slots(theirs, bar, CRASH)] == [1, 3, 5, 7]
+
+
+def test_lifting_the_crash_moves_nothing_but_the_crashes() -> None:
+    """The other players are note for note the same, and so is every drum but the crash
+    where it strikes; after a crash that moved, the humaniser's draws are the next ones."""
+    section = a_section(bars=4, dyn=2, tension=0.7)
+    parsed = parsed_from(CRASHED, section)
+    ours = realise(parsed, 7, as_written=FILL_ONLY)
+    theirs = realise(parsed, 7, as_written=CRASH_LIFTED)
+    for instrument in ours.instruments() - {Instrument.DRUMS}:
+        assert theirs.part(instrument) == ours.part(instrument)
+    drums = Instrument.DRUMS
+    for bar in range(4):
+        for pitch in pitches_in(ours.part(drums), bar) - {CRASH}:
+            assert slots(theirs.part(drums), bar, pitch) == slots(ours.part(drums), bar, pitch)
+
+
+def test_one_line_for_every_bar_keeps_the_bands_crash() -> None:
+    """Lifted, a crash in a line repeated over eight bars would crash in all eight."""
+    parsed = parsed_from("DRM K:x............... C:x...............\n", a_section(bars=4))
+    part = realise(parsed, 7, as_written=CRASH_LIFTED).part(Instrument.DRUMS)
+    assert sum(note.pitch == CRASH for note in part.notes) == 1
+
+
+def test_the_crash_is_the_songwriters_by_default() -> None:
+    parsed = parsed_from(CRASHED, a_section(bars=4, dyn=2, tension=0.7))
+    assert realise(parsed, 7) == realise(parsed, 7, as_written=CRASH_LIFTED)
+
+
+# Duo's chorus: the crash where a hi-hat would be, on every beat, and no hat.
+RIDDEN = "DRM K:1,9 S:5,13 C:1,5,9,13\n" * 4 + "BAS oct=1 deg:1=1,9=1\n"
+
+
+def test_a_ridden_crash_is_struck_lighter_after_the_bars_first() -> None:
+    """The first stroke of each bar is the accent; every later one is ridden, `RIDDEN_CRASH`
+    lighter, give or take what the humaniser adds."""
+    parsed = parsed_from(RIDDEN, a_section(name="chorus", bars=4, dyn=4, tension=0.7))
+    part = realise(parsed, 7).part(Instrument.DRUMS)
+    for bar in range(4):
+        start, end = bar * 4.0 - 0.1, (bar + 1) * 4.0 - 0.1
+        crashes = [n for n in part.notes if n.pitch == CRASH and start <= n.start_beats < end]
+        first, *ridden = (note.velocity for note in crashes)
+        assert len(ridden) == 3
+        assert all(velocity < first for velocity in ridden)
+        gap = first - sum(ridden) / len(ridden)
+        assert abs(gap - RIDDEN_CRASH) <= MAX_VELOCITY
+
+
+def test_the_first_crash_of_a_bar_is_struck_as_hard_as_a_crash_alone() -> None:
+    """Only the strokes after it are lighter. Up to bar 1's first crash the notes are the same
+    in the same order, so the humaniser gives it the same draw either way."""
+    alone = RIDDEN.replace("C:1,5,9,13", "C:1")
+    section = a_section(name="chorus", bars=4, dyn=4, tension=0.7)
+    ridden = realise(parsed_from(RIDDEN, section), 7).part(Instrument.DRUMS)
+    lone = realise(parsed_from(alone, section), 7).part(Instrument.DRUMS)
+    first = next(note for note in ridden.notes if note.pitch == CRASH)
+    assert first == next(note for note in lone.notes if note.pitch == CRASH)
+
+
+def test_the_riff_has_no_crash_even_with_the_crash_lifted() -> None:
+    """The riff alone (ADR-032) is a form's rule, not the crash's: nobody has come in."""
+    parsed = parsed_from(CRASHED, a_section(name="riff", bars=4, dyn=2))
+    part = realise(parsed, 7, as_written=CRASH_LIFTED).part(Instrument.DRUMS)
+    assert not any(note.pitch == CRASH for note in part.notes)
+
+
+def pitches_in(part: Part, bar: int) -> set[int]:
+    start, end = bar * 4.0 - 0.1, (bar + 1) * 4.0 - 0.1
+    return {note.pitch for note in part.notes if start <= note.start_beats < end}
 
 
 def test_the_arrangement_touches_the_drums_and_nothing_else() -> None:
@@ -240,6 +432,70 @@ def test_every_bass_note_is_pulled_inside_the_instrument(octave: int) -> None:
     parsed = parsed_from(f"BAS deg=1 oct={octave} rhy:x...............\n", a_section(bars=1))
     part = realise(parsed, 7).part(Instrument.BASS)
     assert all(low <= note.pitch <= high for note in part.notes)
+
+
+# ------------------------------------------------------------------ bass: the length lifted
+#
+# ADR-033. A bass line says where a note starts and never how long it lasts, and every note
+# stopped after `BASS_BEATS`: a line of three notes a bar, as the arena songs of 2026-11-24
+# were written, is silent for most of it. Lifted, a note rings until the next one.
+
+HELD = AS_WRITTEN | {Imposed.STACCATO}
+# Humanised starts move either way; a length is computed from the grid, then the start moves.
+SLACK = 2 * MAX_TIMING_BEATS
+
+
+def lengths(dsl: str, as_written: frozenset[Imposed], bars: int = 1) -> list[float]:
+    part = realise(parsed_from(dsl, a_section(bars=bars)), 7, as_written=as_written)
+    return [note.duration_beats for note in part.part(Instrument.BASS).notes]
+
+
+def test_a_bass_note_stops_short_however_far_away_the_next_one_is() -> None:
+    assert lengths("BAS oct=1 deg:1=1,11=5\n", AS_WRITTEN) == [BASS_BEATS, BASS_BEATS]
+
+
+def test_with_the_bass_held_a_note_rings_until_the_next_one_or_the_bar_line() -> None:
+    first, second = lengths("BAS oct=1 deg:1=1,11=5\n", HELD)
+    assert abs(first - (2.5 - BASS_RELEASE)) <= SLACK
+    assert abs(second - (4.0 - 2.5 - BASS_RELEASE)) <= SLACK
+
+
+def test_held_eighths_sound_as_they_always_did() -> None:
+    """An eighth away, a held note lets go exactly where a short one stopped."""
+    dsl = "BAS deg=1 oct=2 rhy:x.x.x.x.x.x.x.x.\n"
+    parsed = parsed_from(dsl, a_section(bars=4))
+    assert realise(parsed, 7, as_written=HELD) == realise(parsed, 7)
+
+
+def test_a_held_note_does_not_ring_into_a_bar_the_songwriter_began_late() -> None:
+    first, _ = lengths("BAS oct=1 deg:1=1\nBAS oct=1 deg:5=5\n", HELD, bars=2)
+    assert abs(first - (4.0 - BASS_RELEASE)) <= SLACK
+
+
+def test_a_bass_with_nothing_in_it_is_held_as_nothing() -> None:
+    """The riff opens alone (ADR-032), and the songwriter writes its bass as `deg:` and no note."""
+    assert lengths("BAS oct=1 deg:\n", HELD, bars=2) == []
+
+
+def test_a_pushed_note_and_a_ghost_keep_their_lengths() -> None:
+    pushed = "BAS oct=1 deg:1=1,15=5 push=15\nBAS oct=1 deg:5=1\n"
+    assert lengths(pushed, HELD, bars=2)[1] == lengths(pushed, AS_WRITTEN, bars=2)[1]
+    ghosted = "BAS deg=1 oct=2 rhy:x...x........... ghost=5\n"
+    assert lengths(ghosted, HELD)[1] == BASS_BEATS
+
+
+def test_holding_the_bass_moves_nothing_but_its_lengths() -> None:
+    """The humaniser draws as it did: every other player is note for note the same, and the
+    bass starts where it started, at the pitch and the force it had."""
+    parsed = parsed_from(WRITTEN, a_section(bars=4, tension=0.7))
+    ours, theirs = realise(parsed, 7), realise(parsed, 7, as_written=HELD)
+    for instrument in ours.instruments() - {Instrument.BASS}:
+        assert theirs.part(instrument) == ours.part(instrument)
+    short, held = ours.part(Instrument.BASS).notes, theirs.part(Instrument.BASS).notes
+    assert [(n.pitch, n.start_beats, n.velocity) for n in short] == [
+        (n.pitch, n.start_beats, n.velocity) for n in held
+    ]
+    assert [n.duration_beats for n in held] != [n.duration_beats for n in short]
 
 
 # ------------------------------------------------------------------------ guitar and keys

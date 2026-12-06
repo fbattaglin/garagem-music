@@ -45,7 +45,10 @@
   - `ADR-032-songs-with-an-identity.md` — Phase 11: a style reaches more than the songwriter.
     Its own chords in chart words, its own forms, a guitar that can be given a line, and the
     players: the hat, the ghost notes, the floor guitarist's figure and who sits out.
-- `phase-0-findings.md` … `phase-11-findings.md` — what the measurements and the
+  - `ADR-033-whose-is-it.md` — Phase 12: what is heard is the songwriter's or a rule's. A rule
+    imposed on a take can be lifted and heard off in a song already composed, one at a time:
+    the last bar's fill, then the crash, then the bass's length (a song's choice), then a critique cycle.
+- `phase-0-findings.md` … `phase-12-findings.md` — what the measurements and the
   integrations actually met, as opposed to what ADR-000 assumed.
 
 ADR format: context, decision, rejected alternatives, consequences.

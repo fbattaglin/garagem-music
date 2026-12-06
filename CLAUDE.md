@@ -21,8 +21,10 @@ written to a file is in English.
 - `uv run garagem studio` — the screen that prepares the show (ADR-030): what kind of song
   (`new <style>`, `style`, `key`, `tempo`, `note`), when the songwriter writes (`compose`,
   `redo N chorus "heavier"`, each waiting for `yes`), which songs play (`listen`, `approve`,
-  `reject`) and in what order (`move`, `drop`). Reads and writes the concert's `.toml` and
-  `.json`. `--fake` is the same screen for free: the players write, into `<name>.fake.json`.
+  `reject`) and in what order (`move`, `drop`). Its fills and crashes are played as the
+  songwriter wrote them (ADR-033); `listen N held bass` holds each bass note until the next one,
+  and `bass N held` keeps it so for that song in the show.
+  Reads and writes the concert's `.toml` and `.json`. `--fake` is the same screen for free: the players write, into `<name>.fake.json`.
   `--concert setlists/<name>.toml` for another concert.
 - `uv run garagem commands` — the words that can be typed during the show, from `commands.toml`,
   with the pad that does the same.

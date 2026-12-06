@@ -36,6 +36,7 @@ from garagem.control import (
     load_controller,
 )
 from garagem.daw import DawError, DawPort, load_session
+from garagem.dsl import AS_WRITTEN, Imposed
 from garagem.llm import load_budget, load_catalog
 from garagem.obs import Event, EventLog, model_share, render_checks, setlist_checks
 from garagem.setlist import (
@@ -43,6 +44,7 @@ from garagem.setlist import (
     SetlistError,
     Song,
     briefings,
+    lifted_for,
     lineup,
     load_setlist,
     load_spec,
@@ -57,6 +59,13 @@ from garagem.transport import BarClock, CueQueue, FormPlan, Scheduler, ScoreBuff
 
 # How long teardown waits for the band's thread once it has been asked to stop.
 JOIN_S: Final = 5.0
+# Beside the title for the whole song, so which side of the listen is playing is never in doubt:
+# a rule lifted beyond the ones lifted for good, for this listen or by the concert's choice.
+LIFTED: Final[dict[Imposed, str]] = {
+    Imposed.FILL: "  [fills: the songwriter's]",
+    Imposed.CRASH: "  [crashes: the songwriter's]",
+    Imposed.STACCATO: "  [bass: held to the next note]",
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,6 +115,21 @@ def pick(
     return playing[number - 1], number, len(playing)
 
 
+def chosen_for(bake: Path, title: str) -> frozenset[Imposed] | str:
+    """What the concert beside the bake chose for the song called `title`, or why it can't say."""
+    beside = spec_beside(bake)
+    try:
+        concert = load_spec(beside) if beside.exists() else None
+    except SetlistError as exc:
+        return f"{exc}\n"
+    asked = (
+        None
+        if concert is None
+        else next((song for song in concert.songs if song.title == title), None)
+    )
+    return lifted_for(asked)
+
+
 def run_show(
     files: ShowFiles,
     number: int,
@@ -114,7 +138,10 @@ def run_show(
     out: TextIO,
     *,
     title: str | None = None,
+    as_written: frozenset[Imposed] | None = None,
 ) -> int:
+    """Play one song. `as_written` is the studio's listen; `None` plays the song as the
+    concert beside the bake chose for it (`lifted_for`)."""
     findings = ready_check(
         files.session, files.controller, files.commands, files.setlist, wiring.probes
     )
@@ -129,6 +156,12 @@ def run_show(
         out.write(picked)
         return 1
     song, number, songs = picked
+    if as_written is None:
+        chosen = chosen_for(files.setlist, song.title)
+        if isinstance(chosen, str):
+            out.write(chosen)
+            return 1
+        as_written = chosen
     # Where the song is in the bake's file, which is what curation joins a mark on. The
     # show's own order is the concert's and may differ.
     in_file = setlist.songs.index(song) + 1
@@ -147,7 +180,7 @@ def run_show(
     plan = FormPlan(song.form, song.endings)
     cues = CueQueue(stamp=lambda: clock.beat)
     view = ShowView(
-        title=song.title,
+        title=song.title + "".join(LIFTED[rule] for rule in sorted(as_written - AS_WRITTEN)),
         song=number,
         songs=songs,
         bpm=song.bpm,
@@ -177,6 +210,8 @@ def run_show(
             title=song.title,
             takes=len(song.playable()),
             serving="baked",
+            # The rules lifted off every take for this listen (ADR-033); "" is the band as is.
+            as_written=",".join(sorted(as_written)),
         )
         held = only(briefings(song))
         producer = Producer(
@@ -188,6 +223,7 @@ def run_show(
             seed=song.seed,
             route=held,
             on_disk=True,
+            as_written=as_written,
         )
         producer.start()
         prime(buffer, song.form[0], on_disk=held(song.form[0]))
@@ -198,6 +234,7 @@ def run_show(
             except ControllerUnavailableError as exc:
                 view.said(f"the MiniLab could not be opened, typed words only: {exc}")
                 minilab = None
+
         scheduler = Scheduler(
             daw,
             clock,

@@ -1,10 +1,31 @@
 # Roadmap status
 
-**Current phase: none open.** Phase 12 is not written yet. Its first stage, agreed on
-2026-11-13: how much of what is heard is the songwriter's and how much is a rule. The studio says
-when a song is all floor; the rules imposed on a written section (the last bar's fill, the
-opening crash) get a switch, each heard off in a song already composed; only then a critique
-cycle for the songwriter. The floor stays as it is.
+**Current phase: 12 — whose is it** ([ADR-033](ADR-033-whose-is-it.md)), opened on 2026-11-21
+after it was explained in sound: *"Sim, faz sentido."* 93% of every song's bars are the
+songwriter's, but the end of almost every section is a rule's: it writes its own fill in 159
+sections of 161 and the band plays one of five in 160 (`phase-12-findings.md` §1). The floor
+stays as it is.
+
+## Phase 12 exit criteria
+
+One rule at a time, each heard on and off in a song already composed, verdict quoted.
+
+- [x] **A. The fill.** Heard on and off in "Hypnotik Dreams" (duo, song 16), 2026-11-22:
+      *"as viradas do listen 16 written fill estão melhores. Tem um tom mais bluesy e parecem
+      mais naturais de uma rock band."* The songwriter's fill, lifted for good in every style
+      (`phase-12-findings.md` §2). On the way, a refused bar no longer moves the bars after
+      it (§3).
+- [x] **B. The crash.** Heard in "Hypnotik Dreams", 2026-11-24: *"eu gostei da agressividade
+      que estes pratos de ataque trazem"*, but too loud. Lifted for good, a ridden crash struck
+      lighter after the bar's first (§4), and heard again on 2026-11-25: *"Segue trazendo um
+      peso, mas não é overwhelming ao resto da música e dos instrumentos."*
+- [x] **C. The bass's length.** `listen N held bass` (§5). Heard on "Untitled 1", the arena
+      song whose bass was *"estranho"* twice, 2026-11-25: *"A versão held bass parece mais
+      sincronizada e no ritmo."* On "Fantastic One" (desert), 2026-12-04, the bass as it was:
+      *"Na verdade a versão 'listen 21' agora me parece muito boa."* So a song's choice, by
+      ear: `bass N held` in the studio, agreed on 2026-12-05 (*"sim"*); "Untitled 1" is held.
+- [ ] **D. The critique cycle**, with its cap written down before it is switched on.
+- [ ] **Nothing regresses**: suite, `ruff`, `mypy` clean.
 
 **Phase 11 — songs with an identity — closed on 2026-11-21**
 ([ADR-032](ADR-032-songs-with-an-identity.md)), its four stages each heard and quoted below,

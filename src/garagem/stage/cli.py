@@ -34,6 +34,7 @@ from garagem.control import (
 )
 from garagem.daw import AbletonOSCAdapter, DawPort, OscSettings
 from garagem.daw.live_log import latest_log
+from garagem.dsl import Imposed
 from garagem.llm import AnthropicAdapter
 from garagem.obs import load_events, marks
 from garagem.setlist import load_setlist, save_setlist
@@ -198,7 +199,7 @@ def _show(args: argparse.Namespace) -> int:
 def _studio(args: argparse.Namespace) -> int:
     probes = _probes(args)
 
-    def listen(bake: Path, title: str) -> str:
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
         """One song on the stage, and its keeps and vetoes written into the bake after."""
         if not (sys.stdin.isatty() and sys.stdout.isatty()):
             return "listening draws the show's screen: run the studio in a terminal\n"
@@ -213,7 +214,7 @@ def _studio(args: argparse.Namespace) -> int:
         )
         said = io.StringIO()
         wiring = Wiring(probes=probes, build_minilab=build_minilab)
-        run_show(files, 1, wiring, build_screen(), said, title=title)
+        run_show(files, 1, wiring, build_screen(), said, title=title, as_written=as_written)
         return said.getvalue() + save_marks(bake, args.show_log)
 
     def check(bake: Path) -> str:

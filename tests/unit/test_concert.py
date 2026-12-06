@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from garagem.domain import Feel
+from garagem.dsl import AS_WRITTEN, Imposed
 from garagem.setlist import (
     Setlist,
     SetlistError,
@@ -24,6 +25,7 @@ from garagem.setlist import (
     composed_as,
     direction_for,
     header_of,
+    lifted_for,
     lineup,
     load_spec,
     load_styles,
@@ -95,6 +97,7 @@ def test_everything_the_studio_decides_survives_the_file(tmp_path: Path) -> None
                 bpm=126.5,
                 style="southern",
                 notes='a "quoted" note,\nwith a second line and a back\\slash',
+                bass="held",
                 verdict=Verdict.APPROVED,
             ),
             asked("Set Aside", parked=True, verdict=Verdict.REJECTED),
@@ -108,6 +111,7 @@ def test_everything_the_studio_decides_survives_the_file(tmp_path: Path) -> None
 def test_a_song_is_written_as_what_was_asked_of_it_and_nothing_else() -> None:
     text = render_spec(SetlistSpec(name="t", songs=(asked("Plain"),)))
     assert "style" not in text and "verdict" not in text and "parked" not in text
+    assert "bass" not in text
     assert 'feel = "straight8"' in text
 
 
@@ -163,7 +167,9 @@ def test_anything_the_songwriter_or_the_arranger_reads_makes_it_stale(
     assert not composed_as(spec.model_copy(update=change), written(spec), BPM)
 
 
-@pytest.mark.parametrize("change", [{"verdict": Verdict.APPROVED}, {"parked": True}])
+@pytest.mark.parametrize(
+    "change", [{"verdict": Verdict.APPROVED}, {"parked": True}, {"bass": "held"}]
+)
 def test_a_verdict_or_being_set_aside_changes_nothing_about_the_music(
     change: dict[str, object],
 ) -> None:
@@ -259,3 +265,20 @@ def test_a_style_whose_tempo_is_not_a_range_is_refused(tmp_path: Path) -> None:
     )
     with pytest.raises(SetlistError, match="odd"):
         load_styles(tmp_path)
+
+
+# ------------------------------------------------------ the bass, held by song (ADR-033)
+
+
+def test_a_song_plays_its_bass_short_unless_the_concert_held_it() -> None:
+    """Stage C was preferred on one song and not on another, so it is a song's choice."""
+    assert lifted_for(None) == AS_WRITTEN
+    assert lifted_for(asked("Fantastic One")) == AS_WRITTEN
+    assert lifted_for(asked("Untitled 1", bass="held")) == AS_WRITTEN | {Imposed.STACCATO}
+
+
+def test_a_bass_the_file_does_not_know_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "t.toml"
+    path.write_text('[[song]]\ntitle = "A"\nkey = 0\nseconds = 60\nseed = 1\nbass = "long"\n')
+    with pytest.raises(SetlistError):
+        load_spec(path)

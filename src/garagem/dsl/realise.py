@@ -49,11 +49,21 @@ shuffle's eighths for everyone, and the prompt never told the model so: it write
 between the eighths as well, and the system then swings those a second time
 (`phase-4-findings.md` §16). On by default since the blind check preferred it in 5 of 5
 pairs (`phase-5-findings.md` §3).
+
+**A rule imposed on a take can be lifted, one at a time** (ADR-033). The songwriter is told
+to put a fill in the last bar, and it writes one in 159 sections of 161: the fill above
+replaces it in all but one. `as_written` names the rules that give way to what was written,
+so each can be heard off in a song already composed before anyone decides whose it should be.
+The fill was, on 2026-11-22, and the crash on 2026-11-24: both are lifted by default
+(`AS_WRITTEN`), so a take ends on its own last bar and crashes where it wrote, a ridden crash
+struck lighter after the bar's first. The two decisions above are the written takes' no more.
+Next is the bass's length (`Imposed.STACCATO`), which no bass line says.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable
+from enum import StrEnum
 from random import Random
 from typing import Final
 
@@ -117,6 +127,15 @@ ACCENT: Final = 14
 
 HIT_BEATS: Final = 0.125
 BASS_BEATS: Final = 0.45
+# With `Imposed.STACCATO` lifted, how long before the next note a held one lets go. An
+# eighth away, that leaves `BASS_BEATS`, so a line of eighths sounds as it always did and
+# only a gap wider than an eighth rings longer.
+BASS_RELEASE: Final = 0.05
+# How much lighter than the bar's first crash every later one in it is struck: a drummer
+# riding the crash leans into the stroke that opens the bar, not the others. Drum Kit
+# Designer's crash has velocity layers, so a lighter stroke is a softer sample, not only a
+# quieter one. Duo's choruses ride it, 2 to 8 strokes a bar (`phase-12-findings.md` §4).
+RIDDEN_CRASH: Final = 30
 MUTED_BEATS: Final = 0.12
 RING_BEATS: Final = 0.5
 # The longest a single note of a guitar riff rings when nothing follows it (ADR-032).
@@ -148,13 +167,47 @@ CRASH_HEAD: Final[Grid] = parse_grid("x...............")
 KEYS_FLOOR: Final = RANGES[Instrument.BASS][1] + 1
 
 
-def realise(parsed: ParsedSection, seed: int, *, straighten: bool = True) -> SectionScore:
+class Imposed(StrEnum):
+    """A rule the band imposes on what the songwriter wrote, and which can be lifted (ADR-033).
+
+    `FILL`: the last bar's snare becomes `fill_for(tension)` down the toms, and its hat stops.
+    `CRASH`: the crash opens the section and every phrase of a loud one (`crash_on`), wherever
+    the songwriter put its own.
+    `STACCATO`: every bass note stops after `BASS_BEATS`, however far away the next one is. A
+    bass line says where each note starts and never how long it lasts; lifted, a note rings
+    until the songwriter's next one, or the bar line.
+    """
+
+    FILL = "fill"
+    CRASH = "crash"
+    STACCATO = "staccato"
+
+
+# Lifted for good, each on a verdict, in every style. The fill on 2026-11-22, heard in
+# "Hypnotik Dreams": "as viradas do listen 16 written fill estão melhores. Tem um tom mais
+# bluesy e parecem mais naturais de uma rock band." The crash on 2026-11-24, in the same song:
+# "eu gostei da agressividade que estes pratos de ataque trazem", too loud, so a ridden
+# crash is struck lighter after the bar's first (`RIDDEN_CRASH`).
+AS_WRITTEN: Final[frozenset[Imposed]] = frozenset({Imposed.FILL, Imposed.CRASH})
+
+
+def realise(
+    parsed: ParsedSection,
+    seed: int,
+    *,
+    straighten: bool = True,
+    as_written: frozenset[Imposed] = AS_WRITTEN,
+) -> SectionScore:
     """Everything that arrived, as a playable score. Seeded, pure, and total.
 
     `straighten` moves a shuffle's in-between attacks onto the eighths first
     (`straightened`), and every other feel is untouched by it. On by default, because every
     model take should get it; `False` is for reading a take exactly as written, which only the
     notation's own round trip and the audition's other side need.
+
+    `as_written` lifts the rules it names (`Imposed`). `AS_WRITTEN` by default, the rules
+    lifted for good; empty is every rule imposed, which is how the takes were digested when
+    they were baked.
 
     Takes a seed rather than a `Random` for the same reason `engines.band.play_section`
     does: a `SectionScore` must be able to name what produced it (invariant 7), and a
@@ -174,7 +227,13 @@ def realise(parsed: ParsedSection, seed: int, *, straighten: bool = True) -> Sec
         for instrument in ORDER
         if (
             part := _part(
-                instrument, parsed.lines.get(instrument, ()), section, rng, straighten, stops
+                instrument,
+                parsed.lines.get(instrument, ()),
+                section,
+                rng,
+                straighten,
+                stops,
+                as_written,
             )
         )
         is not None
@@ -230,20 +289,21 @@ def _part(
     rng: Random,
     straighten: bool = False,
     stops: tuple[tuple[float, float], ...] = (),
+    as_written: frozenset[Imposed] = frozenset(),
 ) -> Part | None:
     if not lines:
         return None
     if instrument is Instrument.DRUMS:
-        notes = _drums(lines, section, straighten)
-    elif instrument is Instrument.BASS:
-        notes = _bass(lines, section)
-    elif instrument is Instrument.LEAD:
-        notes = _lead(lines, section)
-    else:
-        notes = _chordal(instrument, lines, section)
-    played = humanise(notes, rng, feel=section.feel)
-    if instrument is Instrument.DRUMS:
+        played = _drums_played(lines, section, rng, straighten, as_written)
         played = ghosted(played, section)
+    else:
+        if instrument is Instrument.BASS:
+            notes = _bass(lines, section, as_written)
+        elif instrument is Instrument.LEAD:
+            notes = _lead(lines, section)
+        else:
+            notes = _chordal(instrument, lines, section)
+        played = humanise(notes, rng, feel=section.feel)
     if stops:
         played = _stopped(played, stops)
     if section.players is not None and instrument in section.players.sits_out:
@@ -265,42 +325,98 @@ def _for_bar(lines: tuple[BarLine, ...], bar: int) -> BarLine:
 # --------------------------------------------------------------------------------- drums
 
 
-def _drums(lines: tuple[BarLine, ...], section: Section, straighten: bool = False) -> list[Note]:
+def _drums_played(
+    lines: tuple[BarLine, ...],
+    section: Section,
+    rng: Random,
+    straighten: bool,
+    as_written: frozenset[Imposed],
+) -> tuple[Note, ...]:
+    """The drums, humanised. A lifted rule moves only the notes it wrote (ADR-033).
+
+    The drums are humanised first, two draws a note, so drums with other notes in them would
+    move every draw after them: the bass, the guitars and the lead would all land a little
+    differently, and a listen meant for the drums would be judging a whole section. So the
+    drums with every rule imposed are still drawn for, and the songwriter's are humanised from
+    a copy of the generator as it stood. Up to the first note a lifted rule changes, the notes
+    are the same in the same order, so they come out identical too: with the fill lifted,
+    every bar but the last.
+
+    Only a take with a line for each bar has its rules lifted. One line repeated over the
+    section was written for none of them in particular: lifted, its last bar would have no
+    fill at all and every bar would crash where its one line does. The live prompt's takes are
+    all like that (`phase-3-findings.md` §11), and they keep the band's fill.
+    """
+    arranged = _drums(lines, section, straighten)
+    if not as_written or len(lines) < section.bars:
+        return humanise(arranged, rng, feel=section.feel)
+    aside = Random()
+    aside.setstate(rng.getstate())
+    humanise(arranged, rng, feel=section.feel)
+    written = _drums(lines, section, straighten, as_written=as_written)
+    return humanise(written, aside, feel=section.feel)
+
+
+def _drums(
+    lines: tuple[BarLine, ...],
+    section: Section,
+    straighten: bool = False,
+    *,
+    as_written: frozenset[Imposed] = frozenset(),
+) -> list[Note]:
     velocity = BASE_VELOCITY + DYN_VELOCITY * section.dyn
+    filled = Imposed.FILL not in as_written and section.bars > 1
+    crash_written = Imposed.CRASH in as_written
     notes: list[Note] = []
     for bar in range(section.bars):
         line = _for_bar(lines, bar)
         if not isinstance(line, DrumLine):
             continue
         offset = bar * SIXTEENTHS_PER_BAR
+        fill = filled and bar == section.bars - 1
         for field, pitch in DRUM_PITCHES:
-            grid = _arranged(line, field, bar, section, straighten)
+            grid = _arranged(
+                line, field, bar, section, straighten, fill=fill, crash_written=crash_written
+            )
+            struck = 0
             for slot, attack in enumerate(grid):
                 if not attack:
                     continue
-                drum = _struck(field, pitch, bar, slot, section)
+                drum = _struck(field, pitch, slot, section, fill=fill)
+                level = _accented(velocity + fill_weight(drum), slot)
+                if field == "crash" and struck:
+                    # The rule crashes once a bar at most, so only a written crash is ridden.
+                    level = max(1, level - RIDDEN_CRASH)
+                struck += 1
                 notes.append(
                     Note(
                         pitch=drum,
                         start_beats=beats_of(offset + slot, section.feel),
                         duration_beats=HIT_BEATS,
-                        velocity=_accented(velocity + fill_weight(drum), slot),
+                        velocity=level,
                     )
                 )
     return notes
 
 
-def _struck(field: str, pitch: int, bar: int, slot: int, section: Section) -> int:
+def _struck(field: str, pitch: int, slot: int, section: Section, *, fill: bool) -> int:
     """The drum an attack lands on: the arrangement picks the hat, and the fill's toms."""
     if field == "hat":
         return hat_for(section.feel, section.dyn, slot, hand_of(section))
-    if field == "snare" and bar == section.bars - 1 and section.bars > 1:
+    if field == "snare" and fill:
         return fill_drum(section.tension, slot)
     return pitch
 
 
 def _arranged(
-    line: DrumLine, field: str, bar: int, section: Section, straighten: bool = False
+    line: DrumLine,
+    field: str,
+    bar: int,
+    section: Section,
+    straighten: bool = False,
+    *,
+    fill: bool,
+    crash_written: bool = False,
 ) -> Grid:
     """The model's grid for this bar, with the section's form imposed on it.
 
@@ -310,21 +426,31 @@ def _arranged(
     the last bar's snare and silences its hat, and keeps the kick, which is what the engine
     does and what a drummer does.
 
-    A one-bar section has no last bar to fill: it *is* the section, and a fill would be
-    the whole of it. Same guard as the engine's `section.bars > 1`.
+    `fill` is false for a one-bar section, which has no last bar to fill: it *is* the
+    section, and a fill would be the whole of it. Same guard as the engine's
+    `section.bars > 1`. It is false as well when the fill is lifted (ADR-033), and then the
+    last bar is the songwriter's own, its hat included: the prompt asks for "hats dropping
+    out", and lifting them back to the engine's density would undo what was asked for.
+
+    `crash_written` lifts the crash (ADR-033): each bar crashes where its line does. Only for
+    a take written a line a bar, as every take in the show is (`_drums_played`).
     """
     if field == "crash":
         if section.name == RIFF:
             # The riff alone (ADR-032): nobody has come in, the cymbal included.
             return NO_ATTACKS
+        if crash_written:
+            return line.crash
         return CRASH_HEAD if crash_on(section.dyn, bar) else NO_ATTACKS
-    if bar == section.bars - 1 and section.bars > 1:
+    if fill:
         if field == "snare":
             return fill_for(section.tension)
         if field == "hat":
             return NO_ATTACKS
     grid: Grid = getattr(line, field)
     if field == "hat":
+        if bar == section.bars - 1 and section.bars > 1:
+            return grid
         lifted = _lifted(grid, section)
         # Doubling fills the middle of each gap, and under a shuffle the middle of a
         # two-slot gap is between the eighths: lifting would put back what was straightened.
@@ -522,10 +648,14 @@ def _merged(
 # ---------------------------------------------------------------------------------- bass
 
 
-def _bass(lines: tuple[BarLine, ...], section: Section) -> list[Note]:
+def _bass(
+    lines: tuple[BarLine, ...], section: Section, as_written: frozenset[Imposed] = frozenset()
+) -> list[Note]:
     low, high = RANGES[Instrument.BASS]
     velocity = BASE_VELOCITY + DYN_VELOCITY * section.dyn
-    notes: list[Note] = []
+    held = Imposed.STACCATO in as_written
+    # (absolute slot, pushed, ghost, the note at its shortest), in the order they sound.
+    struck: list[tuple[int, bool, bool, Note]] = []
     for bar in range(section.bars):
         line = _for_bar(lines, bar)
         if not isinstance(line, BassLine):
@@ -540,25 +670,48 @@ def _bass(lines: tuple[BarLine, ...], section: Section) -> list[Note]:
             if not attack:
                 continue
             ghost = slot in line.ghosts
+            pushed = slot in line.pushes
             degree = per_slot.get(slot, line.degree)
-            notes.append(
-                Note(
-                    pitch=_inside(
-                        _at_degree(ahead if slot in line.pushes else chord, degree, line.octave),
-                        low,
-                        high,
-                    ),
-                    start_beats=(at := beats_of(offset + slot, section.feel)),
-                    # A pushed note is held over the bar line it reaches for (ADR-032).
-                    duration_beats=(
-                        beats_of(offset + SIXTEENTHS_PER_BAR, section.feel) - at + BASS_BEATS
-                        if slot in line.pushes
-                        else BASS_BEATS
-                    ),
-                    velocity=GHOST_VELOCITY - 1 if ghost else _accented(velocity, slot),
-                )
+            at = beats_of(offset + slot, section.feel)
+            note = Note(
+                pitch=_inside(
+                    _at_degree(ahead if pushed else chord, degree, line.octave), low, high
+                ),
+                start_beats=at,
+                # A pushed note is held over the bar line it reaches for (ADR-032).
+                duration_beats=(
+                    beats_of(offset + SIXTEENTHS_PER_BAR, section.feel) - at + BASS_BEATS
+                    if pushed
+                    else BASS_BEATS
+                ),
+                velocity=GHOST_VELOCITY - 1 if ghost else _accented(velocity, slot),
             )
-    return notes
+            struck.append((offset + slot, pushed, ghost, note))
+    notes = [note for *_, note in struck]
+    if not held or not notes:
+        return notes
+    starts: list[float | None] = [note.start_beats for note in notes[1:]]
+    starts.append(None)
+    return [
+        note if pushed or ghost else _held(note, following, slot, section)
+        for (slot, pushed, ghost, note), following in zip(struck, starts, strict=True)
+    ]
+
+
+def _held(note: Note, following: float | None, slot: int, section: Section) -> Note:
+    """`note` ringing until the next one starts or its bar ends, never shorter than it was.
+
+    The bar line is where the songwriter's bar ends: a bar it began off the downbeat starts
+    with the silence it wrote, and a bar with no bass in it stays empty.
+    """
+    bar_end = beats_of((slot // SIXTEENTHS_PER_BAR + 1) * SIXTEENTHS_PER_BAR, section.feel)
+    until = bar_end if following is None else min(following, bar_end)
+    length = max(note.duration_beats, until - note.start_beats - BASS_RELEASE)
+    return (
+        note
+        if length == note.duration_beats
+        else note.model_copy(update={"duration_beats": length})
+    )
 
 
 # ---------------------------------------------------------------------------------- lead

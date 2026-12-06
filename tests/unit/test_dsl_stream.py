@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from garagem.domain import Feel, Instrument, Section
-from garagem.dsl import WIRE_INSTRUMENTS, SectionStream, parse_section
+from garagem.dsl import WIRE_INSTRUMENTS, DrumLine, ParsedSection, SectionStream, parse_section
 from garagem.dsl.errors import StreamProtocolError
 from garagem.llm import EVENT_ADAPTER, StreamDone, StreamEvent, TextDelta, ToolInputDelta
 from garagem.llm import ToolUseStart as Start
@@ -182,6 +182,41 @@ def test_violations_accumulate_rather_than_raising() -> None:
     broken = DSL.replace("voi=pow", "voi=quartal").replace("deg=1", "deg=one")
     parsed = parse_section(events_for(broken), a_section())
     assert len(parsed.violations) == 2
+
+
+def drums(parsed: ParsedSection) -> list[DrumLine]:
+    return [line for line in parsed.lines[Instrument.DRUMS] if isinstance(line, DrumLine)]
+
+
+def test_a_refused_bar_keeps_its_place_and_plays_the_bar_before_it() -> None:
+    """ADR-033. Dropped, it moved every later bar one early and the last round to the first:
+    the songwriter's `ghost=`, nine times, and one verse that played four of its eight bars."""
+    lines = "DRM K:1\nDRM K:1,5 ghost=7\nDRM K:1,9\nDRM K:1,13\n"
+    parsed = parse_section(events_for(lines), a_section(bars=4))
+    assert len(parsed.lines[Instrument.DRUMS]) == 4
+    assert parsed.lines[Instrument.DRUMS][1] == parsed.lines[Instrument.DRUMS][0]
+    assert [sum(line.kick) for line in drums(parsed)] == [1, 1, 2, 2]
+    assert drums(parsed)[3].kick[12]
+    assert [v.rule for v in parsed.violations] == ["schema"]
+
+
+def test_a_refused_first_bar_plays_the_first_bar_that_came() -> None:
+    parsed = parse_section(events_for("DRM K:1 ghost=7\nDRM K:1,9\n"), a_section(bars=2))
+    assert parsed.lines[Instrument.DRUMS] == (parsed.lines[Instrument.DRUMS][1],) * 2
+
+
+def test_an_instrument_whose_every_line_was_refused_did_not_arrive() -> None:
+    """The floor plays it, as it does any part the songwriter did not write."""
+    parsed = parse_section(
+        events_for("DRM K:1 ghost=7\nDRM K:1 ghost=7\nBAS oct=1 deg:1=1\n"), a_section(bars=2)
+    )
+    assert Instrument.DRUMS not in parsed.instruments()
+    assert Instrument.BASS in parsed.instruments()
+
+
+def test_a_line_of_no_instrument_holds_no_bar() -> None:
+    parsed = parse_section(events_for("XYZ 1\nDRM K:1\nDRM K:1,9\n"), a_section(bars=2))
+    assert [sum(line.kick) for line in drums(parsed)] == [1, 2]
 
 
 def test_more_lines_than_bars_is_a_violation() -> None:

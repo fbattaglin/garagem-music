@@ -48,7 +48,7 @@ from typing import Final
 from garagem.agents.routing import Route, everything
 from garagem.agents.section import request_for, worth_asking
 from garagem.domain import Section
-from garagem.dsl import ParsedSection, SectionStream, realise
+from garagem.dsl import AS_WRITTEN, Imposed, ParsedSection, SectionStream, realise
 from garagem.dsl.errors import DslError
 from garagem.engines import completed
 from garagem.llm import (
@@ -89,6 +89,7 @@ class Producer:
         seed: int = 0,
         route: Route = everything,
         on_disk: bool = False,
+        as_written: frozenset[Imposed] = AS_WRITTEN,
     ) -> None:
         self._provider = provider
         self._buffer = buffer
@@ -102,6 +103,8 @@ class Producer:
         # section the route admits is never too short to ask for: without this the riff that
         # opens a song (ADR-032), four bars long, would always be the floor's.
         self._on_disk = on_disk
+        # The rules the band lifts off every take it realises (ADR-033): a listen's switch.
+        self._as_written = as_written
 
         # Attempted once and never again, whatever the outcome (P7). A section that came
         # back malformed is not more likely to come back well the second time, and the
@@ -296,7 +299,7 @@ class Producer:
                 detail=violation.detail[:160],
             )
 
-        score = realise(parsed, seed)
+        score = realise(parsed, seed, as_written=self._as_written)
         if not score.parts:
             self._log.record(
                 "fallback",

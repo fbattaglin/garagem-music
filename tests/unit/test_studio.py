@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 from garagem.agents.songwriter import floor_answers, plan_song
+from garagem.dsl import AS_WRITTEN, Imposed
 from garagem.llm import BakedProvider, LLMProvider, ProviderError, Request, StreamEvent, Usage
 from garagem.obs import load_events
 from garagem.setlist import Verdict, load_setlist, load_spec, load_styles
@@ -112,6 +113,7 @@ def test_every_field_of_a_song_can_be_said_from_the_screen(tmp_path: Path) -> No
         'style 1 "like a train"',
         'note 1 "no organ"',
         "seed 1 99",
+        "bass 1 held",
     )
     song = load_spec(tmp_path / "setlists" / "t.toml").songs[0]
     assert song.model_dump(exclude={"verdict", "parked"}) == {
@@ -124,6 +126,7 @@ def test_every_field_of_a_song_can_be_said_from_the_screen(tmp_path: Path) -> No
         "bpm": 144.0,
         "style": "like a train",
         "notes": "no organ",
+        "bass": "held",
     }
 
 
@@ -372,18 +375,78 @@ def test_a_concert_keeps_at_least_one_song(tmp_path: Path) -> None:
 
 
 def test_listening_goes_to_the_stage_by_title_and_reads_the_marks_back(tmp_path: Path) -> None:
-    heard: list[tuple[Path, str]] = []
+    heard: list[tuple[Path, str, frozenset[Imposed]]] = []
 
-    def listen(bake: Path, title: str) -> str:
-        heard.append((bake, title))
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+        heard.append((bake, title, as_written))
         return "One: played to its end.\n"
 
     studio = a_studio(tmp_path, listen=listen)
     assert "compose 1" in studio.execute("listen 1")
     studio.execute("compose 1")
     said = studio.execute("listen 1")
-    assert heard == [(studio.bake, "One")]
+    assert heard == [(studio.bake, "One", AS_WRITTEN)]
     assert "played to its end" in said and "approve 1 or reject 1" in said
+
+
+def test_listening_with_the_bass_held_is_two_words_after_the_number(
+    tmp_path: Path,
+) -> None:
+    """ADR-033's switch, typed: `held bass` and nothing else, and the log says which side.
+    The fill and the crash are the songwriter's either way, lifted for good."""
+    heard: list[frozenset[Imposed]] = []
+
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+        heard.append(as_written)
+        return "One: played to its end.\n"
+
+    studio = a_studio(tmp_path, listen=listen)
+    studio.execute("compose 1")
+    studio.execute("listen 1")
+    studio.execute("listen 1 held bass")
+    held = frozenset({Imposed.FILL, Imposed.CRASH, Imposed.STACCATO})
+    assert heard == [AS_WRITTEN, held]
+    assert "listen 1 held bass" in studio.execute("listen 1 written crash")
+    assert "listen 1 held bass" in studio.execute("listen 1 bass")
+    assert heard == [AS_WRITTEN, held]
+    events = load_events(tmp_path / "studio.jsonl")
+    listened = [event.detail["as_written"] for event in events if event.kind == "song_listened"]
+    assert listened == ["crash,fill", "crash,fill,staccato"]
+
+
+def test_the_bass_is_held_by_song_and_listen_plays_what_was_chosen(tmp_path: Path) -> None:
+    """ADR-033 stage C: held on one song, short on another, so the choice is the song's. It is
+    no change to what the songwriter wrote: an approved song stays approved."""
+    heard: list[frozenset[Imposed]] = []
+
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+        heard.append(as_written)
+        return "One: played to its end.\n"
+
+    studio = a_studio(tmp_path, listen=listen)
+    held = AS_WRITTEN | {Imposed.STACCATO}
+    studio.execute("compose 1")
+    studio.execute("approve 1")
+    said = studio.execute("bass 1 held")
+    assert "held to the next note" in said and "compose" not in said
+    assert load_spec(tmp_path / "setlists" / "t.toml").songs[0].bass == "held"
+    assert concert(tmp_path)[0] == ("One", "approved")
+    assert "bass: held to the next note" in studio.execute("sheet 1")
+    assert studio.execute("bass 1 held") == "it already is; nothing changed"
+
+    studio.execute("listen 1")
+    studio.execute("listen 1 short bass")
+    studio.execute("listen 1 held bass")
+    assert heard == [held, AS_WRITTEN, held]
+
+    assert "short" in studio.execute("bass 1 short")
+    studio.execute("listen 1")
+    assert heard[-1] == AS_WRITTEN
+    assert "bass 1 held, or bass 1 short" in studio.execute("bass 1 long")
+    edited = [e.detail for e in load_events(tmp_path / "studio.jsonl") if e.kind == "song_edited"]
+    assert [detail["fields"] for detail in edited] == ["bass", "bass"]
+    studio.execute("undo")
+    assert load_spec(tmp_path / "setlists" / "t.toml").songs[0].bass == "held"
 
 
 def test_with_no_stage_listening_and_the_check_say_so(tmp_path: Path) -> None:

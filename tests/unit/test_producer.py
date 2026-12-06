@@ -20,7 +20,7 @@ import pytest
 
 from garagem.agents import Producer, only, structural
 from garagem.domain import Feel, Instrument, Section
-from garagem.dsl import serialize_section
+from garagem.dsl import AS_WRITTEN, Imposed, serialize_section
 from garagem.engines import play_section
 from garagem.llm import (
     BreakerPolicy,
@@ -42,6 +42,7 @@ from garagem.llm import (
 )
 from garagem.obs import EventLog
 from garagem.theory import parse_chart, validate
+from garagem.theory.percussion import TOMS
 from garagem.transport import FormPlan, ScoreBuffer
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,10 +90,17 @@ def responding(*dsl: str, usage: Usage | None = None, **kwargs: object) -> FakeP
 class Rig:
     """A producer with everything it needs and nothing it should not have."""
 
-    def __init__(self, provider: LLMProvider, sections: tuple[Section, ...] = FORM) -> None:
+    def __init__(
+        self,
+        provider: LLMProvider,
+        sections: tuple[Section, ...] = FORM,
+        as_written: frozenset[Imposed] = AS_WRITTEN,
+    ) -> None:
         self.buffer = ScoreBuffer()
         self.log = EventLog(None)
-        self.producer = Producer(provider, self.buffer, self.log, sections, model=MODEL, seed=7)
+        self.producer = Producer(
+            provider, self.buffer, self.log, sections, model=MODEL, seed=7, as_written=as_written
+        )
 
     def produce(self, index: int) -> bool:
         return asyncio.run(self.producer.produce(index))
@@ -111,6 +119,26 @@ def test_a_produced_section_reaches_the_buffer() -> None:
     rig = Rig(responding(dsl_for(FORM[0])))
     assert rig.produce(0)
     assert rig.buffer.take(0) is not None
+
+
+def test_a_producer_plays_the_last_bar_as_written_unless_every_rule_is_imposed() -> None:
+    """ADR-033, the fill lifted for good: the notation has no toms, so it is on the snare."""
+
+    def toms_in_last_bar(rig: Rig) -> int:
+        score = rig.buffer.take(0)
+        assert score is not None
+        last = (FORM[0].bars - 1) * 4.0 - 0.1
+        drums = score.part(Instrument.DRUMS).notes
+        return sum(note.pitch in TOMS for note in drums if note.start_beats >= last)
+
+    ours, theirs = (
+        Rig(responding(dsl_for(FORM[0])), as_written=frozenset()),
+        Rig(responding(dsl_for(FORM[0]))),
+    )
+    ours.produce(0)
+    theirs.produce(0)
+    assert toms_in_last_bar(ours) > 0
+    assert toms_in_last_bar(theirs) == 0
 
 
 def test_what_reaches_the_buffer_is_playable() -> None:

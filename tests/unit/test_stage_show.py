@@ -12,6 +12,7 @@ import pytest
 from garagem.control import ControllerSpec, FakeController
 from garagem.daw import FakeDawAdapter, load_session
 from garagem.daw.fake import DEFAULT_VOLUME
+from garagem.dsl import AS_WRITTEN, Imposed
 from garagem.llm import AnthropicAdapter
 from garagem.obs import Event, load_events
 from garagem.setlist import (
@@ -19,12 +20,13 @@ from garagem.setlist import (
     SongSpec,
     Verdict,
     load_setlist,
+    load_spec,
     save_setlist,
     save_spec,
 )
 from garagem.stage.check import Probes
 from garagem.stage.screen import ShowView
-from garagem.stage.show import ShowFiles, Wiring, pick, run_show
+from garagem.stage.show import ShowFiles, Wiring, chosen_for, pick, run_show
 from garagem.stage.terminal import HeadlessScreen
 from garagem.transport import Scheduler
 
@@ -80,8 +82,21 @@ class Rig:
         self.pads.append(pad)
         return pad
 
-    def show(self, tmp_path: Path, screen: HeadlessScreen, **kwargs: object) -> int:
-        return run_show(files(tmp_path, **kwargs), 1, self.wiring, screen, self.out)  # type: ignore[arg-type]
+    def show(
+        self,
+        tmp_path: Path,
+        screen: HeadlessScreen,
+        as_written: frozenset[Imposed] | None = AS_WRITTEN,
+        **kwargs: object,
+    ) -> int:
+        return run_show(
+            files(tmp_path, **kwargs),  # type: ignore[arg-type]
+            1,
+            self.wiring,
+            screen,
+            self.out,
+            as_written=as_written,
+        )
 
 
 @pytest.fixture(autouse=True)
@@ -118,6 +133,32 @@ def test_a_ready_show_plays_the_song_from_disk_and_ends_on_its_card(
     kinds = [event.kind for event in load_events(tmp_path / "show.jsonl")]
     assert kinds[0] == "setlist_loaded" and kinds[-1] == "session_ended"
     assert rig.daw.calls.index("start_playing") < rig.daw.calls.index("stop_playing")
+
+
+def test_a_show_with_the_bass_held_says_so_on_screen_and_in_the_log(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Which side of ADR-033's listen is playing is never in doubt, then or afterwards."""
+    monkeypatch.setattr(Scheduler, "run", finished)
+    rig = Rig()
+    screen = HeadlessScreen()
+    assert rig.show(tmp_path, screen, as_written=AS_WRITTEN | {Imposed.STACCATO}) == 0
+    assert any("[bass: held to the next note]" in line for line in screen.last)
+    loaded = next(e for e in load_events(tmp_path / "show.jsonl") if e.kind == "setlist_loaded")
+    assert loaded.detail["as_written"] == "crash,fill,staccato"
+
+
+def test_a_show_says_nothing_of_the_rules_lifted_for_good(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The songwriter's fill and crash are the band's now: no marker, and the log records them."""
+    monkeypatch.setattr(Scheduler, "run", finished)
+    rig = Rig()
+    screen = HeadlessScreen()
+    assert rig.show(tmp_path, screen) == 0
+    assert not any("the songwriter's]" in line for line in screen.last)
+    loaded = next(e for e in load_events(tmp_path / "show.jsonl") if e.kind == "setlist_loaded")
+    assert loaded.detail["as_written"] == "crash,fill"
 
 
 def test_live_stops_when_the_song_ends_not_when_the_end_card_is_closed(
@@ -257,6 +298,27 @@ def test_a_concert_with_nothing_approved_sends_the_person_to_the_studio(tmp_path
     bake = concert_beside(tmp_path, "rejected", "rejected", "rejected")
     said = pick(load_setlist(bake), bake, 1, None)
     assert isinstance(said, str) and "uv run garagem studio" in said
+
+
+def test_the_show_holds_the_bass_of_the_songs_the_concert_held(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """ADR-033 stage C: the studio's `bass N held` reaches the show, on screen and in the log."""
+    monkeypatch.setattr(Scheduler, "run", finished)
+    bake = concert_beside(tmp_path, "approved", "", "")
+    spec = load_spec(tmp_path / "c.toml")
+    first = spec.songs[0].model_copy(update={"bass": "held"})
+    save_spec(spec.model_copy(update={"songs": (first, *spec.songs[1:])}), tmp_path / "c.toml")
+    assert chosen_for(bake, first.title) == AS_WRITTEN | {Imposed.STACCATO}
+    assert chosen_for(bake, spec.songs[1].title) == AS_WRITTEN
+    assert chosen_for(tmp_path / "nowhere.json", first.title) == AS_WRITTEN
+
+    rig = Rig()
+    screen = HeadlessScreen()
+    assert rig.show(tmp_path, screen, as_written=None, setlist=bake) == 0
+    assert any("[bass: held to the next note]" in line for line in screen.last)
+    loaded = next(e for e in load_events(tmp_path / "show.jsonl") if e.kind == "setlist_loaded")
+    assert loaded.detail["as_written"] == "crash,fill,staccato"
 
 
 def test_an_audition_plays_a_song_whatever_its_verdict(tmp_path: Path) -> None:

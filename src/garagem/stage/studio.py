@@ -55,6 +55,7 @@ from garagem.agents.songwriter import (
 )
 from garagem.daw import load_session
 from garagem.domain import Feel
+from garagem.dsl import AS_WRITTEN, Imposed
 from garagem.llm import (
     BakedProvider,
     GuardedProvider,
@@ -78,6 +79,7 @@ from garagem.setlist import (
     askable,
     composed_as,
     direction_for,
+    lifted_for,
     lineup,
     load_setlist,
     load_spec,
@@ -93,6 +95,8 @@ NOTES: Final = {
     "g": 7, "g#": 8, "ab": 8, "a": 9, "a#": 10, "bb": 10, "b": 11,
 }  # fmt: skip
 SCALES: Final = ("major", "minor")
+# What `bass N` takes, and what it writes into the song's `bass` (ADR-033 stage C).
+BASS: Final[dict[str, str]] = {"held": "held", "short": ""}
 
 # Every word the studio knows, in the order `help` prints them.
 WORDS: Final[tuple[tuple[str, str], ...]] = (
@@ -109,7 +113,9 @@ WORDS: Final[tuple[tuple[str, str], ...]] = (
     ("redo N", "write the whole song again"),
     ('redo N <section> ["note"]', 'write one kind of section again: redo 2 chorus "heavier"'),
     ("yes", "go ahead with what was just estimated"),
-    ("listen N", "play a song with the band (needs Live); keeps and vetoes are saved after"),
+    ("listen N", "play a song as the show will (needs Live); keeps and vetoes are saved after"),
+    ("listen N held|short bass", "the same, each bass note held to the next one, or short"),
+    ("bass N held|short", "how the show plays a song's bass, once you have heard both"),
     ("approve N / reject N", "say whether a song plays in the show"),
     ("move N M", "put song N at position M"),
     ("drop N / add N", "set a song aside, out of the concert, or bring it back"),
@@ -146,8 +152,9 @@ class StudioWiring:
 
     # The paid songwriter. Raises `ProviderError` when there is no key.
     connect: Callable[[], LLMProvider]
-    # Plays one song of this bake by title and says how it went. None: no stage here.
-    listen: Callable[[Path, str], str] | None = None
+    # Plays one song of this bake by title, with the rules named lifted off its takes
+    # (ADR-033), and says how it went. None: no stage here.
+    listen: Callable[[Path, str, frozenset[Imposed]], str] | None = None
     # The ready check against this bake, rendered. None: no stage here.
     check: Callable[[Path], str] | None = None
     today: Callable[[], date] = date.today
@@ -334,6 +341,7 @@ class Studio:
             "compose": self._compose,
             "redo": self._redo,
             "listen": self._listen,
+            "bass": self._bass,
             "approve": lambda a: self._judge(a, Verdict.APPROVED),
             "reject": lambda a: self._judge(a, Verdict.REJECTED),
             "move": self._move,
@@ -595,15 +603,30 @@ class Studio:
     def _listen(self, args: list[str]) -> str:
         at = self._at(args)
         asked = self._songs[at]
+        as_written = _lifted(args[1:], at, lifted_for(asked))
         if self._baked(asked.title) is None:
             raise StudioError(f"song {at + 1} is not written yet: compose {at + 1}")
         if self._wiring.listen is None:
             raise StudioError("no stage here: listening needs a terminal and Live")
-        said = self._wiring.listen(self.bake, asked.title)
+        said = self._wiring.listen(self.bake, asked.title, as_written)
         # The stage may have written the keeps and vetoes struck while it played.
         self._setlist = load_setlist(self.bake)
-        self._record("song_listened", title=asked.title)
+        self._record("song_listened", title=asked.title, as_written=",".join(sorted(as_written)))
         return said + f"approve {at + 1} or reject {at + 1} when you have decided.\n"
+
+    def _bass(self, args: list[str]) -> str:
+        """The bass held or short in the show. Not a change to the music the songwriter wrote,
+        so an approved song stays approved and nothing needs composing again."""
+        at = self._at(args)
+        if len(args) != 2 or args[1].lower() not in BASS:
+            raise StudioError(f"bass {at + 1} held, or bass {at + 1} short")
+        bass = BASS[args[1].lower()]
+        asked = self._songs[at]
+        if asked.bass == bass:
+            return "it already is; nothing changed"
+        self._change(at, {"bass": bass}, music=False)
+        how = "held to the next note" if bass else "short, as the band always played it"
+        return f"{at + 1}. {asked.title}: its bass {how}, in the show and in listen {at + 1}."
 
     def _judge(self, args: list[str], verdict: Verdict) -> str:
         at = self._at(args)
@@ -663,6 +686,8 @@ class Studio:
         ]
         if asked.notes:
             lines.append(f"notes: {asked.notes}")
+        if asked.bass:
+            lines.append("bass: held to the next note")
         baked = self._baked(asked.title)
         if baked is None:
             form = self._plan(at).form
@@ -749,6 +774,22 @@ class Studio:
 
 def _spent_by(provider: GuardedProvider) -> Decimal:
     return provider.governor.snapshot().spent_usd
+
+
+def _lifted(words: Sequence[str], at: int, chosen: frozenset[Imposed]) -> frozenset[Imposed]:
+    """What follows `listen N`: nothing, the song as `chosen` for the show, or `held bass` or
+    `short bass`, the other side of ADR-033's listen. Matched whole.
+
+    The fill and the crash are the songwriter's either way, lifted for good (`AS_WRITTEN`).
+    """
+    if not words:
+        return chosen
+    asked = [word.lower() for word in words]
+    if asked == ["held", "bass"]:
+        return AS_WRITTEN | {Imposed.STACCATO}
+    if asked == ["short", "bass"]:
+        return AS_WRITTEN
+    raise StudioError(f"listen {at + 1}, listen {at + 1} held bass or listen {at + 1} short bass")
 
 
 def run_studio(studio: Studio, lines: TextIO, out: TextIO) -> int:

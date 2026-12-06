@@ -17,7 +17,7 @@ from garagem.dsl.lines import (
     parse_sec,
     rhythm_of,
 )
-from garagem.dsl.realise import realise
+from garagem.dsl.realise import AS_WRITTEN, Imposed, realise
 from garagem.dsl.schema import (
     SYSTEM,
     SYSTEM_ARRANGED,
@@ -35,6 +35,7 @@ from garagem.dsl.serialize import sec_line, serialize_score, serialize_section
 from garagem.dsl.stream import ORDER, ParsedSection, SectionStream, parse_section, parse_text
 
 __all__ = [
+    "AS_WRITTEN",
     "ESCAPES",
     "ORDER",
     "PARSE_RULES",
@@ -50,6 +51,7 @@ __all__ = [
     "ChordLine",
     "DrumLine",
     "DslError",
+    "Imposed",
     "LeadLine",
     "LineError",
     "ParsedSection",
