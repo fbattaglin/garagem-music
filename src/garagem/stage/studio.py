@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import asyncio
 import shlex
+import tempfile
 from collections.abc import Awaitable, Callable, Sequence
 from contextlib import suppress
 from dataclasses import dataclass
@@ -41,6 +42,13 @@ from typing import Final, TextIO
 from pydantic import ValidationError
 
 from garagem.agents import composer
+from garagem.agents.critic import (
+    critique,
+    critique_estimate,
+    floor_critique,
+    plan_round,
+    revise,
+)
 from garagem.agents.songwriter import (
     Planned,
     compose_song,
@@ -64,10 +72,14 @@ from garagem.llm import (
     ProviderError,
     Warmable,
     load_catalog,
+    load_critique_cap,
     load_studio_cap,
 )
 from garagem.obs import EventLog
 from garagem.setlist import (
+    Critique,
+    CritiqueNote,
+    CritiqueVerdict,
     Setlist,
     SetlistError,
     SetlistSpec,
@@ -77,6 +89,7 @@ from garagem.setlist import (
     TakeStatus,
     Verdict,
     askable,
+    before_round,
     composed_as,
     direction_for,
     lifted_for,
@@ -84,6 +97,7 @@ from garagem.setlist import (
     load_setlist,
     load_spec,
     load_styles,
+    open_round,
     save_setlist,
     save_spec,
     sketch,
@@ -115,7 +129,10 @@ WORDS: Final[tuple[tuple[str, str], ...]] = (
     ("yes", "go ahead with what was just estimated"),
     ("listen N", "play a song as the show will (needs Live); keeps and vetoes are saved after"),
     ("listen N held|short bass", "the same, each bass note held to the next one, or short"),
+    ("listen N before", "the song as it was before the producer's last round"),
     ("bass N held|short", "how the show plays a song's bass, once you have heard both"),
+    ("critique N", "the producer reads the song and notes what to change; yes rewrites it"),
+    ("keep N / back N", "keep the producer's round, or go back to the song before it"),
     ("approve N / reject N", "say whether a song plays in the show"),
     ("move N M", "put song N at position M"),
     ("drop N / add N", "set a song aside, out of the concert, or bring it back"),
@@ -147,6 +164,15 @@ class StudioFiles:
 
 
 @dataclass(frozen=True, slots=True)
+class Heard:
+    """What the stage said, and whether the song was heard: played to its end or stopped by
+    hand. Refused by the ready check, or stopped by a failure, it was not."""
+
+    said: str
+    played: bool
+
+
+@dataclass(frozen=True, slots=True)
 class StudioWiring:
     """How the studio reaches the songwriter and the stage. Swapped for fakes in tests."""
 
@@ -154,7 +180,7 @@ class StudioWiring:
     connect: Callable[[], LLMProvider]
     # Plays one song of this bake by title, with the rules named lifted off its takes
     # (ADR-033), and says how it went. None: no stage here.
-    listen: Callable[[Path, str, frozenset[Imposed]], str] | None = None
+    listen: Callable[[Path, str, frozenset[Imposed]], Heard] | None = None
     # The ready check against this bake, rendered. None: no stage here.
     check: Callable[[Path], str] | None = None
     today: Callable[[], date] = date.today
@@ -179,6 +205,7 @@ class Studio:
         self._catalog = load_catalog(files.catalog)
         self._model: ModelSpec = composer(self._catalog)
         self._cap = load_studio_cap(files.budget)
+        self._round_cap = load_critique_cap(files.budget)
         self._set_bpm = load_session(files.session).tempo_bpm
         self._styles: dict[str, Style] = load_styles(files.styles)
         self._log = EventLog(files.log)
@@ -340,6 +367,9 @@ class Studio:
             "key": self._key,
             "compose": self._compose,
             "redo": self._redo,
+            "critique": self._critique,
+            "keep": self._keep,
+            "back": self._back,
             "listen": self._listen,
             "bass": self._bass,
             "approve": lambda a: self._judge(a, Verdict.APPROVED),
@@ -380,8 +410,13 @@ class Studio:
     def _new(self, args: list[str]) -> str:
         if not args or args[0] not in self._styles:
             return 'new <style> ["notes"]. ' + self._list_styles([])
-        seed = max((song.seed for song in self._songs), default=0) + 1
-        taken = {song.title for song in self._songs}
+        # A song deleted from the concert is still in the bake, so `undo` can bring it back. Its
+        # seed would sketch it again, and its title would find what was written for it.
+        kept = self._setlist.songs if self._setlist is not None else ()
+        seed = (
+            max([song.seed for song in self._songs] + [song.seed for song in kept], default=0) + 1
+        )
+        taken = {song.title for song in self._songs} | {song.title for song in kept}
         title = next(
             f"Untitled {n}" for n in range(1, len(taken) + 2) if f"Untitled {n}" not in taken
         )
@@ -504,16 +539,21 @@ class Studio:
         titles = ", ".join(song.spec.title for song in plans)
         return self._gate(f"write {titles}", calls + len(plans), calls, len(plans), write)
 
-    def _redo(self, args: list[str]) -> str:
-        at = self._at(args)
-        if len(args) == 1:
-            return self._ask_to_write([at])
+    def _written_as_asked(self, at: int) -> tuple[SongSpec, Song]:
+        """The song at `at` and its bake, when what is written is what is asked for."""
         asked = self._songs[at]
         baked = self._baked(asked.title)
         if baked is None:
             raise StudioError(f"song {at + 1} is not written yet: compose {at + 1}")
         if not composed_as(asked, baked, self._set_bpm):
             raise StudioError(f"song {at + 1} changed since it was written: compose {at + 1} first")
+        return asked, baked
+
+    def _redo(self, args: list[str]) -> str:
+        at = self._at(args)
+        if len(args) == 1:
+            return self._ask_to_write([at])
+        asked, baked = self._written_as_asked(at)
         kind, note = args[1].lower(), " ".join(args[2:])
         planned = planned_from(baked, direction_for(asked, self._styles))
         indices = [index for index in planned.asked if baked.form[index].name == kind]
@@ -553,30 +593,57 @@ class Studio:
         return setlist
 
     def _gate(
-        self, what: str, calls: int, sections: int, themes: int, write: Callable[[], str]
+        self,
+        what: str,
+        calls: int,
+        sections: int,
+        themes: int,
+        write: Callable[[], str],
+        *,
+        cost: tuple[Decimal, Decimal] | None = None,
+        cap: Decimal | None = None,
     ) -> str:
-        """Do it now when it is free; otherwise say what it costs and wait for `yes`."""
+        """Do it now when it is free; otherwise say what it costs and wait for `yes`.
+
+        `cost` is (expected, at most) when the call is not the songwriter's sections; `cap` a
+        ceiling of the job's own under the session's, as the producer's round has.
+        """
         if self._fake:
             return write()
         left = self._cap - self._spent
         if left <= 0:
             return f"this session has spent its ${self._cap:.2f}; nothing sent"
-        expected, bound = estimate(self._model, sections, songwriter=True, songs=themes)
+        if cap is not None:
+            left = min(left, cap)
+        expected, bound = (
+            cost
+            if cost is not None
+            else estimate(self._model, sections, songwriter=True, songs=themes)
+        )
         if expected > left:
             # Asking anyway would have the cap refuse every call and leave the floor's song.
             return (
-                f"to {what}: about ${expected:.2f}, but this session has ${left:.2f} left; "
+                f"to {what}: about ${expected:.2f}, but only ${left:.2f} may be spent on it; "
                 "nothing sent. Quit and start the studio again for a new session."
             )
         self._pending = write
         return (
             f"to {what}: {calls} call(s) to {self._model.id}, about ${expected:.2f}, at most "
-            f"${min(bound, left):.2f}. This session has ${left:.2f} left. Type yes to go ahead."
+            f"${min(bound, left):.2f}. ${left:.2f} may be spent on it. Type yes to go ahead."
         )
 
-    def _paid[T](self, answers: dict[str, str], work: Callable[[LLMProvider], Awaitable[T]]) -> T:
-        """Run `work` against the songwriter, under what is left of the session's cap."""
+    def _paid[T](
+        self,
+        answers: dict[str, str],
+        work: Callable[[LLMProvider], Awaitable[T]],
+        *,
+        cap: Decimal | None = None,
+    ) -> T:
+        """Run `work` against the songwriter, under what is left of the session's cap, and of
+        the job's own `cap` when it has one."""
         left = self._cap - self._spent
+        if cap is not None:
+            left = min(left, cap)
         try:
             inner = BakedProvider(answers, name="fake") if self._fake else self._wiring.connect()
         except ProviderError as exc:
@@ -603,16 +670,187 @@ class Studio:
     def _listen(self, args: list[str]) -> str:
         at = self._at(args)
         asked = self._songs[at]
-        as_written = _lifted(args[1:], at, lifted_for(asked))
-        if self._baked(asked.title) is None:
+        words = args[1:]
+        before = [word.lower() for word in words[:1]] == ["before"]
+        as_written = _lifted(words[1:] if before else words, at, lifted_for(asked))
+        baked = self._baked(asked.title)
+        if baked is None:
             raise StudioError(f"song {at + 1} is not written yet: compose {at + 1}")
         if self._wiring.listen is None:
             raise StudioError("no stage here: listening needs a terminal and Live")
-        said = self._wiring.listen(self.bake, asked.title, as_written)
-        # The stage may have written the keeps and vetoes struck while it played.
-        self._setlist = load_setlist(self.bake)
-        self._record("song_listened", title=asked.title, as_written=",".join(sorted(as_written)))
+        if before:
+            heard = self._listen_before(at, baked, as_written)
+        else:
+            heard = self._wiring.listen(self.bake, asked.title, as_written)
+            # The stage may have written the keeps and vetoes struck while it played.
+            self._setlist = load_setlist(self.bake)
+        said = heard.said
+        if not heard.played:
+            # Not a listen: nothing to judge, and nothing for the log to say was heard.
+            return (
+                said + f"song {at + 1} was not heard; listen {at + 1} again once that is fixed.\n"
+            )
+        self._record(
+            "song_listened",
+            title=asked.title,
+            as_written=",".join(sorted(as_written)),
+            **({"before": True} if before else {}),
+        )
+        if before:
+            return said + f"keep {at + 1} or back {at + 1} when you have decided.\n"
         return said + f"approve {at + 1} or reject {at + 1} when you have decided.\n"
+
+    def _listen_before(self, at: int, baked: Song, as_written: frozenset[Imposed]) -> Heard:
+        """The song before the producer's round, from a bake that exists only while it plays.
+
+        Keeps and vetoes struck on it are not written back: they would fall on takes the round
+        retired, and the song in the concert is the one after it.
+        """
+        earlier = before_round(baked)
+        if earlier is None or self._setlist is None or self._wiring.listen is None:
+            raise StudioError(
+                f"song {at + 1} has no round of the producer's to hear it before: critique {at + 1}"
+            )
+        songs = tuple(earlier if s.title == baked.title else s for s in self._setlist.songs)
+        with tempfile.TemporaryDirectory() as folder:
+            bake = Path(folder) / self.bake.name
+            save_setlist(self._setlist.model_copy(update={"songs": songs}), bake)
+            return self._wiring.listen(bake, baked.title, as_written)
+
+    # ------------------------------------------------- the producer's round (ADR-033 D)
+
+    def _critique(self, args: list[str]) -> str:
+        at = self._at(args)
+        asked, baked = self._written_as_asked(at)
+        planned = planned_from(baked, direction_for(asked, self._styles))
+
+        def read() -> str:
+            spent = self._spent
+            if self._fake:
+                reading: Critique | None = floor_critique(baked)
+                left: list[str] = []
+            else:
+                reading, left = self._paid(
+                    {},
+                    lambda provider: critique(provider, self._model, baked, planned),
+                    cap=self._round_cap,
+                )
+            if reading is None:
+                self._record("song_critiqued", title=asked.title, notes=0, failed=True)
+                return "the producer could not read it: " + "; ".join(left) + "\n"
+            song = baked.model_copy(update={"critiques": (*baked.critiques, reading)})
+            self._setlist = self._swap(song)
+            self._record(
+                "song_critiqued",
+                title=asked.title,
+                model=reading.model,
+                notes=len(reading.notes),
+                left_out=len(left),
+                cost_usd=float(reading.cost_usd),
+            )
+            said = _notes_said(reading, left)
+            round_, over = plan_round(reading.notes, song)
+            said += "".join(
+                f"  not in this round (over {at + 1}'s four sections): the {note.section}\n"
+                for note in over
+            )
+            if not round_:
+                return said + self._spent_line()
+            return said + self._ask_to_revise(
+                at, song, planned, round_, self._round_cap - (self._spent - spent)
+            )
+
+        expected, bound = critique_estimate(self._model)
+        return self._gate(
+            f"have the producer read {asked.title}",
+            1,
+            0,
+            0,
+            read,
+            cost=(expected, bound),
+            cap=self._round_cap,
+        )
+
+    def _ask_to_revise(
+        self,
+        at: int,
+        song: Song,
+        planned: Planned,
+        round_: list[tuple[CritiqueNote, list[int]]],
+        cap: Decimal,
+    ) -> str:
+        sections = sum(len(indices) for _, indices in round_)
+
+        def write() -> str:
+            said: list[str] = []
+            answers: dict[str, str] = {}
+            if self._fake:
+                for note, indices in round_:
+                    answers |= floor_sections(planned, indices, song.theme, note.change)
+
+            async def work(provider: LLMProvider) -> Song:
+                return await revise(provider, self._model, song, planned, round_, said.append)
+
+            revised = self._paid(answers, work, cap=cap)
+            self._setlist = self._swap(revised)
+            done = revised.critiques[-1].revised
+            self._record(
+                "song_revised",
+                title=song.title,
+                sections=",".join(str(index + 1) for index in done),
+                asked=sections,
+            )
+            n = at + 1
+            return (
+                "".join(said)
+                + f"{len(done)} of {sections} section(s) written again. listen {n} plays the song "
+                f"now, listen {n} before as it was; then keep {n} or back {n}.\n"
+                + self._spent_line()
+            )
+
+        kinds = ", ".join(note.section for note, _ in round_)
+        return self._gate(
+            f"write the {kinds} of {song.title} again from these notes",
+            sections,
+            sections,
+            0,
+            write,
+            cap=cap,
+        )
+
+    def _round_of(self, at: int) -> tuple[Song, Critique]:
+        asked = self._songs[at]
+        baked = self._baked(asked.title)
+        last = None if baked is None else open_round(baked)
+        if baked is None or last is None:
+            raise StudioError(
+                f"song {at + 1} has no round of the producer's to decide on: critique {at + 1}"
+            )
+        return baked, last
+
+    def _keep(self, args: list[str]) -> str:
+        at = self._at(args)
+        baked, last = self._round_of(at)
+        if last.verdict is CritiqueVerdict.KEPT:
+            return "it already is; nothing changed"
+        kept = last.model_copy(update={"verdict": CritiqueVerdict.KEPT})
+        self._setlist = self._swap(
+            baked.model_copy(update={"critiques": (*baked.critiques[:-1], kept)})
+        )
+        self._record("critique_kept", title=baked.title, sections=len(last.revised))
+        return f"{at + 1}. {baked.title}: the producer's round kept."
+
+    def _back(self, args: list[str]) -> str:
+        at = self._at(args)
+        baked, last = self._round_of(at)
+        earlier = before_round(baked)
+        assert earlier is not None  # `_round_of` found the round open
+        self._setlist = self._swap(earlier)
+        self._record("critique_back", title=baked.title, sections=len(last.revised))
+        return (
+            f"{at + 1}. {baked.title}: back as it was before the producer's notes. "
+            "What the round wrote is kept aside."
+        )
 
     def _bass(self, args: list[str]) -> str:
         """The bass held or short in the show. Not a change to the music the songwriter wrote,
@@ -688,6 +926,8 @@ class Studio:
             lines.append(f"notes: {asked.notes}")
         if asked.bass:
             lines.append("bass: held to the next note")
+        if baked_for_sheet := self._baked(asked.title):
+            lines += _critique_lines(baked_for_sheet)
         baked = self._baked(asked.title)
         if baked is None:
             form = self._plan(at).form
@@ -774,6 +1014,33 @@ class Studio:
 
 def _spent_by(provider: GuardedProvider) -> Decimal:
     return provider.governor.snapshot().spent_usd
+
+
+def _notes_said(reading: Critique, left: Sequence[str]) -> str:
+    """The producer's notes as the studio prints them, and what was left out of them."""
+    if not reading.notes and not left:
+        return "the producer would change nothing.\n"
+    lines = [f"  {note.section}: {note.change}" for note in reading.notes]
+    lines += [f"  left out: {why}" for why in left]
+    head = "the producer's notes:" if reading.notes else "the producer's notes could not be used:"
+    return "\n".join([head, *lines]) + "\n"
+
+
+def _critique_lines(song: Song) -> list[str]:
+    """`sheet N`'s word on the producer's last round, when there was one."""
+    if not song.critiques:
+        return []
+    last = song.critiques[-1]
+    state = (
+        str(last.verdict)
+        if last.verdict is not CritiqueVerdict.NONE
+        else ("waiting for keep or back" if open_round(song) else "nothing rewritten")
+    )
+    notes = "; ".join(f"{note.section}: {note.change}" for note in last.notes) or "none"
+    return [
+        f"producer ({len(song.critiques)} round(s)), last: {notes}",
+        f"  sections rewritten: {', '.join(str(i + 1) for i in last.revised) or 'none'}; {state}",
+    ]
 
 
 def _lifted(words: Sequence[str], at: int, chosen: frozenset[Imposed]) -> frozenset[Imposed]:

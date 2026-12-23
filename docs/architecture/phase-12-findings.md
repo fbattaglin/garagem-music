@@ -164,6 +164,39 @@ concert's `.toml`, set in the studio with `bass N held` (and back with `bass N s
 as chosen, and the show's title says `[bass: held to the next note]` when it is held. It is
 not a change to what the songwriter wrote: an approved song stays approved and nothing is
 composed again. Not a style's setting either, which would reach only songs composed after it
-(ADR-032 §3). "Untitled 1" is the first held; every other song plays its bass as it did.
+(ADR-032 §3). "Untitled 1" was set held, then deleted from the concert on 2026-12-05 before
+it was played so; no song in the show holds its bass yet.
 
-Suite at **3667 passed, 27 skipped**; `ruff` and `mypy` clean.
+## 6. Stage D: the producer's round
+
+**Built, 2026-12-06, not yet paid for.** `agents/critic.py`: the producer's one call
+(`critique`), its notes kept only when a round can act on them (`kept_notes`: a section the
+song has, one note a kind, at most three), the round planned whole kinds at a time up to four
+takes (`plan_round`), and written through the songwriter's own `redo` (`revise`). A song keeps
+every reading in `Song.critiques`, with its cost, the sections it rewrote and the digest of
+each new take; `before_round` gives the song back on the takes the round retired, for as long
+as nothing else has moved them. `--fake` runs the round whole and free, with a producer of
+its own (`floor_critique`).
+
+**What a reading will cost is estimated, not measured:** a song as written is 2.7k to 4k
+tokens of notation over the 18 composed with `claude-opus-5-5`; with the brief, about 6.5k in
+and 3k out, $0.086 a reading, $0.20 at most. The first rounds replace the figure.
+
+**The credit ran out first.** On 2026-12-05 the last song composed, a riff-stops "Untitled 1",
+got 2 of its 8 sections; the other six came back *"Your credit balance is too low to access
+the Anthropic API"*. He deleted the song. Nothing paid can run until the balance is topped up.
+
+**A listen cut short left the Set behind.** On 2026-12-05 at 12:36 a listen set Live to
+136 BPM and stopped at 12:38 with none of its ending: no transport stop, no tempo back, nothing
+in either log, as when the studio's process is killed. Since then the Set has also been down to
+4 scenes (the saved Set has 8), so every listen was refused by the ready check, and the studio
+still asked for `approve` and logged a listen. A song the stage did not play to its end or stop
+by hand is no longer either (`Heard`).
+
+**A deleted song came back from `new`.** `new` took the concert's highest seed plus one and the
+first free "Untitled N". A song deleted from the concert stays in the bake for `undo`, so the
+next `new` drew its seed again: the same key, feel and tempo in the same style, the same key in
+another, and the deleted song's writing found under the title. Both now count the bake's songs
+too (2026-12-18, on his *"sim"*).
+
+Suite at **3692 passed, 27 skipped**; `ruff` and `mypy` clean.

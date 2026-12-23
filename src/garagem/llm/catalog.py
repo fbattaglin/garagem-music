@@ -106,6 +106,18 @@ def load_budget(path: Path) -> SessionBudget:
     )
 
 
+def load_critique_cap(path: Path) -> Decimal:
+    """What one producer's round may spend on one song (ADR-033 stage D)."""
+    raw: dict[str, Any] = tomllib.loads(path.read_text(encoding="utf-8"))
+    critique = raw.get("critique")
+    if not critique or "song_usd" not in critique:
+        raise ValueError(f"{path} declares no [critique] song_usd")
+    cap = Decimal(str(critique["song_usd"]))
+    if cap <= 0:
+        raise ValueError(f"{path}: [critique] song_usd must be more than nothing")
+    return cap
+
+
 def load_studio_cap(path: Path) -> Decimal:
     """What one sitting in the studio may spend on the songwriter (ADR-030).
 

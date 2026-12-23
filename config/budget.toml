@@ -35,3 +35,11 @@ target_usd = 0.30
 # sitting. Every paid command still says its own estimate first and waits for `yes`.
 [studio]
 session_usd = 2.00
+
+# What the producer's round may spend on one song (ADR-033 stage D): its reading of the whole
+# song and the sections rewritten from its notes, together. Agreed with Fabiano on 2026-12-06,
+# before the first call: about $0.40 expected, $0.60 at most, under the studio's cap above.
+# Every reservation is the worst case (`max_tokens` of output), so the round stops before a
+# call that could cross it, not after.
+[critique]
+song_usd = 0.60

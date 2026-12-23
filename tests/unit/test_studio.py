@@ -9,6 +9,7 @@ is its own: nothing is sent before `yes`.
 from __future__ import annotations
 
 import io
+import json
 from collections.abc import AsyncIterator
 from dataclasses import replace
 from datetime import date
@@ -17,12 +18,44 @@ from pathlib import Path
 
 import pytest
 
-from garagem.agents.songwriter import floor_answers, plan_song
-from garagem.dsl import AS_WRITTEN, Imposed
-from garagem.llm import BakedProvider, LLMProvider, ProviderError, Request, StreamEvent, Usage
+from garagem.agents.critic import TOOL_CRITIC
+from garagem.agents.songwriter import (
+    floor_answers,
+    plan_song,
+    planned_from,
+    section_message,
+)
+from garagem.dsl import AS_WRITTEN, Imposed, serialize_section
+from garagem.engines import play_section
+from garagem.llm import (
+    BakedProvider,
+    LLMProvider,
+    ProviderError,
+    Request,
+    StopReason,
+    StreamDone,
+    StreamEvent,
+    ToolInputDelta,
+    ToolUseStart,
+    Usage,
+)
 from garagem.obs import load_events
-from garagem.setlist import Verdict, load_setlist, load_spec, load_styles
-from garagem.stage.studio import Studio, StudioFiles, StudioWiring, bake_of, run_studio
+from garagem.setlist import (
+    CritiqueVerdict,
+    Verdict,
+    direction_for,
+    load_setlist,
+    load_spec,
+    load_styles,
+)
+from garagem.stage.studio import (
+    Heard,
+    Studio,
+    StudioFiles,
+    StudioWiring,
+    bake_of,
+    run_studio,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CONCERT = """# A test concert.
@@ -90,6 +123,23 @@ def test_a_new_song_starts_from_its_style_and_is_in_the_file_at_once(tmp_path: P
     assert song.feel in style.feels and song.seed == 12
     assert "compose 3" in said
     assert "idea" in studio.screen()
+
+
+def test_a_song_deleted_and_made_again_is_a_different_song(tmp_path: Path) -> None:
+    """2026-12-05: deleted, `new arena` sketched the same key, feel and tempo under the same
+    title, and found the deleted song's writing under it. The bake keeps it for `undo`, so a
+    new song takes neither its seed nor its title."""
+    studio = a_studio(tmp_path)
+    typed(studio, "new arena", "compose 3")
+    first = load_spec(tmp_path / "setlists" / "t.toml").songs[2]
+    typed(studio, "delete 3", "new arena")
+    again = load_spec(tmp_path / "setlists" / "t.toml").songs[2]
+    assert again.seed == first.seed + 1 and again.title == "Untitled 2"
+    assert "not written yet" in studio.execute("sheet 3")
+    # And the deleted song still comes back as it was written.
+    typed(studio, "undo", "undo")
+    assert [title for title, _ in concert(tmp_path)][2:] == [first.title]
+    assert "not written yet" not in studio.execute("sheet 3")
 
 
 def test_new_with_no_style_or_an_unknown_one_lists_the_styles_and_adds_nothing(
@@ -377,9 +427,9 @@ def test_a_concert_keeps_at_least_one_song(tmp_path: Path) -> None:
 def test_listening_goes_to_the_stage_by_title_and_reads_the_marks_back(tmp_path: Path) -> None:
     heard: list[tuple[Path, str, frozenset[Imposed]]] = []
 
-    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
         heard.append((bake, title, as_written))
-        return "One: played to its end.\n"
+        return Heard("One: played to its end.\n", played=True)
 
     studio = a_studio(tmp_path, listen=listen)
     assert "compose 1" in studio.execute("listen 1")
@@ -389,6 +439,22 @@ def test_listening_goes_to_the_stage_by_title_and_reads_the_marks_back(tmp_path:
     assert "played to its end" in said and "approve 1 or reject 1" in said
 
 
+def test_a_song_the_stage_refused_is_not_heard_and_not_logged(tmp_path: Path) -> None:
+    """The ready check failed (2026-12-05: the Set left at 136 BPM, 4 scenes): nothing played,
+    so there is nothing to approve and no listen for the log."""
+
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
+        return Heard("FAIL  the Set: 136.0 BPM, expected 132.0\n", played=False)
+
+    studio = a_studio(tmp_path, listen=listen)
+    studio.execute("compose 1")
+    said = studio.execute("listen 1")
+    assert "136.0 BPM" in said and "song 1 was not heard" in said
+    assert "approve 1" not in said
+    kinds = [event.kind for event in load_events(tmp_path / "studio.jsonl")]
+    assert "song_listened" not in kinds
+
+
 def test_listening_with_the_bass_held_is_two_words_after_the_number(
     tmp_path: Path,
 ) -> None:
@@ -396,9 +462,9 @@ def test_listening_with_the_bass_held_is_two_words_after_the_number(
     The fill and the crash are the songwriter's either way, lifted for good."""
     heard: list[frozenset[Imposed]] = []
 
-    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
         heard.append(as_written)
-        return "One: played to its end.\n"
+        return Heard("One: played to its end.\n", played=True)
 
     studio = a_studio(tmp_path, listen=listen)
     studio.execute("compose 1")
@@ -419,9 +485,9 @@ def test_the_bass_is_held_by_song_and_listen_plays_what_was_chosen(tmp_path: Pat
     no change to what the songwriter wrote: an approved song stays approved."""
     heard: list[frozenset[Imposed]] = []
 
-    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
         heard.append(as_written)
-        return "One: played to its end.\n"
+        return Heard("One: played to its end.\n", played=True)
 
     studio = a_studio(tmp_path, listen=listen)
     held = AS_WRITTEN | {Imposed.STACCATO}
@@ -531,3 +597,146 @@ def test_the_screen_is_typed_at_until_quit(tmp_path: Path) -> None:
 
 def test_the_end_of_the_input_ends_the_studio(tmp_path: Path) -> None:
     assert run_studio(a_studio(tmp_path), io.StringIO(""), io.StringIO()) == 0
+
+
+# ------------------------------------------------- the producer's round (ADR-033 D)
+
+NOTE = "Let the bass drive the eighths under the chorus."
+
+
+class Producing(Paid):
+    """The paid songwriter, and a producer whose one note is on the chorus."""
+
+    def __init__(self, answers: dict[str, str], notes: list[dict[str, str]]) -> None:
+        super().__init__(answers)
+        self._answers = dict(answers)
+        self._notes = notes
+        self.readings = 0
+
+    def learn(self, answers: dict[str, str]) -> None:
+        self._answers |= answers
+        self._inner = BakedProvider(self._answers)
+
+    async def stream(self, request: Request) -> AsyncIterator[StreamEvent]:
+        if request.tool is None or request.tool.name != TOOL_CRITIC.name:
+            async for event in super().stream(request):
+                yield event
+            return
+        self.readings += 1
+        yield ToolUseStart(id="notes", name=TOOL_CRITIC.name)
+        yield ToolInputDelta(fragment=json.dumps({"notes": self._notes}))
+        yield StreamDone(
+            stop=StopReason.TOOL_USE, usage=Usage(input_tokens=6000, output_tokens=2500)
+        )
+
+
+def producing_studio(
+    tmp_path: Path, notes: list[dict[str, str]] | None = None, **wiring: object
+) -> tuple[Studio, Producing]:
+    spec = load_spec(files(tmp_path).concert)
+    styles = load_styles(ROOT / "styles")
+    plans = [plan_song(song, 132.0, styles) for song in spec.songs]
+    chorus = [{"section": "chorus", "change": NOTE}]
+    provider = Producing(floor_answers(plans, songwriter=True), chorus if notes is None else notes)
+    studio = a_studio(tmp_path, fake=False, connect=lambda: provider, **wiring)
+    typed(studio, "compose 1", "yes")
+    song = load_setlist(studio.bake).songs[0]
+    planned = planned_from(song, direction_for(spec.songs[0], styles))
+    choruses = [take.section for take in song.takes if take.briefing.name == "chorus"]
+    # The rewrite answered with another arrangement of each chorus, so before and after differ.
+    provider.learn(
+        {
+            section_message(planned, at, song.theme, NOTE): serialize_section(
+                play_section(song.form[at], song.seed + at + 1000), pitched=True
+            )
+            for at in choruses
+        }
+    )
+    return studio, provider
+
+
+def test_the_producer_reads_only_after_yes_and_its_notes_come_before_the_rewrite(
+    tmp_path: Path,
+) -> None:
+    studio, provider = producing_studio(tmp_path)
+    before = provider.calls
+    said = studio.execute("critique 1")
+    assert "have the producer read One" in said and "about $" in said and "Type yes" in said
+    assert "$0.60 may be spent on it" in said
+    assert provider.readings == 0
+
+    said = studio.execute("yes")
+    assert provider.readings == 1 and provider.calls == before
+    assert f"chorus: {NOTE}" in said
+    assert "write the chorus of One again from these notes" in said and "Type yes" in said
+
+    said = studio.execute("yes")
+    assert "written again" in said and "listen 1 before" in said
+    assert provider.calls > before
+    song = load_setlist(studio.bake).songs[0]
+    assert song.critiques[-1].notes[0].change == NOTE and song.critiques[-1].revised
+    assert song.critiques[-1].cost_usd > 0
+
+
+def test_a_round_is_heard_before_and_after_then_kept_or_taken_back(tmp_path: Path) -> None:
+    heard: list[tuple[str, frozenset[str]]] = []
+
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
+        song = next(s for s in load_setlist(bake).songs if s.title == title)
+        heard.append((bake.name, frozenset(take.digest for take in song.takes)))
+        return Heard("One: played to its end.\n", played=True)
+
+    studio, _ = producing_studio(tmp_path, listen=listen)
+    first = frozenset(take.digest for take in load_setlist(studio.bake).songs[0].takes)
+    assert "no round of the producer's" in studio.execute("listen 1 before")
+    typed(studio, "critique 1", "yes", "yes")
+    after = frozenset(take.digest for take in load_setlist(studio.bake).songs[0].takes)
+
+    assert "keep 1 or back 1" in studio.execute("listen 1 before")
+    studio.execute("listen 1")
+    assert first != after
+    assert heard == [(studio.bake.name, first), (studio.bake.name, after)]
+    assert "kept" in studio.execute("keep 1")
+    assert "back as it was" in studio.execute("back 1")
+    song = load_setlist(studio.bake).songs[0]
+    assert frozenset(take.digest for take in song.takes) == first
+    assert song.critiques[-1].verdict is CritiqueVerdict.BACK
+    assert "no round of the producer's" in studio.execute("keep 1")
+    events = load_events(tmp_path / "studio.jsonl")
+    assert [event.kind for event in events][-6:] == [
+        "song_critiqued",
+        "song_revised",
+        "song_listened",
+        "song_listened",
+        "critique_kept",
+        "critique_back",
+    ]
+    listened = [event.detail for event in events if event.kind == "song_listened"]
+    assert listened[-2].get("before") is True and "before" not in listened[-1]
+
+
+def test_a_producer_with_nothing_to_change_asks_for_nothing_more(tmp_path: Path) -> None:
+    studio, provider = producing_studio(tmp_path, notes=[])
+    typed(studio, "critique 1")
+    said = studio.execute("yes")
+    assert "would change nothing" in said
+    assert studio.execute("yes") == "nothing is waiting for a yes"
+    assert provider.readings == 1
+
+
+def test_a_note_on_a_section_the_song_does_not_have_is_said_and_left_out(tmp_path: Path) -> None:
+    studio, _ = producing_studio(tmp_path, notes=[{"section": "coda", "change": "x"}])
+    typed(studio, "critique 1")
+    said = studio.execute("yes")
+    assert "left out: 'coda' is not a section the songwriter wrote here" in said
+    assert studio.execute("yes") == "nothing is waiting for a yes"
+
+
+def test_a_fake_round_runs_whole_and_free(tmp_path: Path) -> None:
+    studio = a_studio(tmp_path)
+    typed(studio, "compose 1")
+    said = studio.execute("critique 1")
+    assert "the producer's notes:" in said and "written again" in said
+    assert "waiting for keep or back" in studio.execute("sheet 1")
+    kinds = [event.kind for event in load_events(tmp_path / "studio.jsonl")]
+    assert kinds[-2:] == ["song_critiqued", "song_revised"]

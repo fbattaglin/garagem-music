@@ -14,6 +14,7 @@ from garagem.llm.catalog import (
     SessionBudget,
     load_budget,
     load_catalog,
+    load_critique_cap,
     load_studio_cap,
     prices_of,
 )
@@ -117,6 +118,7 @@ __all__ = [
     "input_tokens_of",
     "load_budget",
     "load_catalog",
+    "load_critique_cap",
     "load_studio_cap",
     "prices_of",
     "record",

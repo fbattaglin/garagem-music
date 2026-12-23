@@ -23,7 +23,9 @@ written to a file is in English.
   `redo N chorus "heavier"`, each waiting for `yes`), which songs play (`listen`, `approve`,
   `reject`) and in what order (`move`, `drop`). Its fills and crashes are played as the
   songwriter wrote them (ADR-033); `listen N held bass` holds each bass note until the next one,
-  and `bass N held` keeps it so for that song in the show.
+  and `bass N held` keeps it so for that song in the show. `critique N` has a producer read
+  the whole song and note at most three things; `yes` rewrites what they name (at most four
+  takes, $0.60 a song at most), `listen N before` plays it as it was, `keep N` or `back N`.
   Reads and writes the concert's `.toml` and `.json`. `--fake` is the same screen for free: the players write, into `<name>.fake.json`.
   `--concert setlists/<name>.toml` for another concert.
 - `uv run garagem commands` — the words that can be typed during the show, from `commands.toml`,
@@ -99,7 +101,8 @@ Run `ruff` and `mypy` before any commit.
 - `src/garagem/dsl/` — incremental parser, serializer, tool-use schemas
 - `src/garagem/engines/` — deterministic generators (the musical floor, no LLM)
 - `src/garagem/agents/` — personas, prompts, routing policies, and the songwriter
-  (`songwriter.py`): composing a song, or a section of it again, offline (ADR-030)
+  (`songwriter.py`): composing a song, or a section of it again, offline (ADR-030), and the
+  producer (`critic.py`): notes on a whole song and the round written from them (ADR-033)
 - `src/garagem/llm/` — `LLMProvider` port + adapters + governor + circuit breaker
 - `src/garagem/daw/` — `DawPort` port + AbletonOSC adapter + fake
 - `src/garagem/transport/` — BarClock, ScoreBuffer, CueQueue, clip-ahead scheduler

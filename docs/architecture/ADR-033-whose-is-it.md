@@ -70,8 +70,22 @@ records the switch in `setlist_loaded` and `song_listened`. Nothing is paid for.
   style's setting reaches only songs composed after it (ADR-032 §3), and one song a style is
   no evidence for a whole style. Not the songwriter's: nothing it reads, so a song stays
   written, and approved, when its bass is held.
-- **D. The critique cycle**: write, criticise, revise in the bake, with takes to choose
-  between. It spends money, so its cap is written down before it is switched on.
+- **D. The producer's round.** Agreed on 2026-12-06 (*"aprovado"*), cap and rule written here
+  before the first paid call. `critique N` in the studio: **one call** to the composer's model,
+  as a producer, reads the whole song as written (the direction, the material, every take,
+  the songwriter's own brief as its system block) and returns **at most three notes**, each a
+  kind of section and what to change, in the form of the bandleader's own `redo N chorus
+  "note"`. The notes are shown before anything else is paid for. On `yes` the songwriter
+  writes the sections they name again, with the note in hand, **at most four takes a round**,
+  whole kinds only, in the producer's order. The takes replaced are retired, not deleted:
+  `listen N before` plays the song as it was, `keep N` or `back N` is the verdict. Nothing runs
+  on its own and nothing loops: one round a command, each paid step behind its own `yes`.
+  **Cap:** about $0.40 a song expected, **$0.60 at most** (`config/budget.toml` `[critique]`),
+  under the studio's $2.00 a sitting; every reservation is the worst case, so the round stops
+  before a call that could cross it. **The rule, written before:** three approved songs in
+  three styles ("Lost Bass", arena; "Hypnotik Dreams", duo; "Fantastic One", desert), each
+  heard before and after. If the round is kept in at least two of the three, `critique` stays
+  in the studio; if not, it is switched off and the money was the price of finding out.
 
 **5. A refused bar keeps its place.** On the way: the songwriter invented `ghost=` on nine
 drum lines. A refused line was dropped, and every later bar of its instrument moved one bar
@@ -90,6 +104,13 @@ violation is still counted. No approved song changes; "Untitled 2" and two V1 so
 - **A field in the style's `[players]`, for the listen.** A composed song never reads its style
   again (ADR-032 §3), so the field could only be heard in a song composed after it: money
   spent, and a new song judged at the same time as the rule.
+- **A producer that loops until it is satisfied.** It would spend without a person between
+  calls, and the one judge of whether a song got better is an ear.
+- **The producer's version taking the song's place by itself.** The notes may be wrong; the
+  song before the round stays one word away until he says which.
+- **Notes on anything but what the songwriter writes.** Chords, form, key and tempo are the
+  arranger's; tone, force and a bass note's length are the band's. A note on them would be
+  written again by a songwriter who cannot change them.
 
 ## Consequences
 

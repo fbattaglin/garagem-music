@@ -23,8 +23,12 @@ One rule at a time, each heard on and off in a song already composed, verdict qu
       song whose bass was *"estranho"* twice, 2026-11-25: *"A versão held bass parece mais
       sincronizada e no ritmo."* On "Fantastic One" (desert), 2026-12-04, the bass as it was:
       *"Na verdade a versão 'listen 21' agora me parece muito boa."* So a song's choice, by
-      ear: `bass N held` in the studio, agreed on 2026-12-05 (*"sim"*); "Untitled 1" is held.
-- [ ] **D. The critique cycle**, with its cap written down before it is switched on.
+      ear: `bass N held` in the studio, agreed on 2026-12-05 (*"sim"*). No song holds it yet.
+- [ ] **D. The producer's round.** Cap and rule agreed 2026-12-06 (*"aprovado"*), written in
+      ADR-033 §4 before the first call: $0.60 a song at most; three approved songs heard before
+      and after, kept in two of three or switched off. Built (`critique N`, `listen N before`,
+      `keep N`, `back N`), run in `--fake` only: **the API credit ran out on 2026-12-05** and
+      must be topped up first (§6).
 - [ ] **Nothing regresses**: suite, `ruff`, `mypy` clean.
 
 **Phase 11 — songs with an identity — closed on 2026-11-21**

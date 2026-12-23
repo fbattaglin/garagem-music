@@ -103,6 +103,12 @@ KINDS: Final[tuple[str, ...]] = (
     "song_brought_back",
     "song_deleted",
     "change_undone",
+    # The producer's round (ADR-033 stage D): its reading, the sections written again from
+    # it, and the bandleader's verdict after hearing the song before and after.
+    "song_critiqued",
+    "song_revised",
+    "critique_kept",
+    "critique_back",
 )
 
 # The kinds a rate can be computed over, and what each one divides by. Written down so

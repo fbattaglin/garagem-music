@@ -273,6 +273,50 @@ class Missed(BaseModel):
     dsl: str = ""
 
 
+class CritiqueNote(BaseModel):
+    """One thing the producer would change (ADR-033 stage D): a kind of section, and what."""
+
+    model_config = FROZEN
+
+    section: str = Field(min_length=1)
+    change: str = Field(min_length=1)
+
+
+class CritiqueVerdict(StrEnum):
+    """What the bandleader said after hearing the song before and after the producer's notes."""
+
+    NONE = ""
+    KEPT = "kept"
+    BACK = "back"
+
+
+class Critique(BaseModel):
+    """The producer's reading of a whole song, and what was rewritten from it (ADR-033 D).
+
+    Kept with the song, every one, because whether the notes made it better is the stage's
+    whole question and the answer is in these records and his verdicts.
+    """
+
+    model_config = FROZEN
+
+    model: str
+    notes: tuple[CritiqueNote, ...] = ()
+    input_tokens: int = Field(default=0, ge=0)
+    output_tokens: int = Field(default=0, ge=0)
+    cost_usd: Decimal = Field(default=Decimal(0), ge=0)
+    # The sections rewritten from the notes, and the digest of each take written then: while
+    # the song still plays those takes, the round can be heard against what it replaced.
+    revised: tuple[int, ...] = ()
+    written: tuple[str, ...] = ()
+    verdict: CritiqueVerdict = CritiqueVerdict.NONE
+
+    @model_validator(mode="after")
+    def _one_take_a_section(self) -> Self:
+        if len(self.revised) != len(self.written):
+            raise ValueError("a critique names one written take for each section it revised")
+        return self
+
+
 class Song(BaseModel):
     model_config = FROZEN
 
@@ -297,6 +341,8 @@ class Song(BaseModel):
     # Vetoed takes that a new bake replaced. Kept, because a veto is a preference and the
     # material it fell on is half of the evidence (ADR-000 §10.4).
     retired: tuple[Take, ...] = ()
+    # The producer's readings of it, oldest first (ADR-033 stage D). Optional, as `theme` is.
+    critiques: tuple[Critique, ...] = ()
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -522,3 +568,49 @@ def drifted(song: Song) -> tuple[int, ...]:
 
 
 OFFSETS: Final = _offsets()
+
+
+# ------------------------------------------------------------ the producer's round (ADR-033 D)
+
+
+def open_round(song: Song) -> Critique | None:
+    """The last critique, while the song still plays every take its round wrote.
+
+    `None` when there is none, when it rewrote nothing, or when something since (a `redo`, a
+    veto replaced, `back`) has moved one of those sections: hearing "before" would then mean
+    nothing anybody could name.
+    """
+    if not song.critiques:
+        return None
+    last = song.critiques[-1]
+    if not last.revised or last.verdict is CritiqueVerdict.BACK:
+        return None
+    takes = {take.section: take.digest for take in song.takes}
+    if any(takes.get(at) != digest for at, digest in zip(last.revised, last.written, strict=True)):
+        return None
+    return last
+
+
+def before_round(song: Song) -> Song | None:
+    """The song as it was before its open round: each revised section back on the take the
+    round retired, or on the floor where the round filled a section that had none."""
+    last = open_round(song)
+    if last is None:
+        return None
+    revised = set(last.revised)
+    takes = {take.section: take for take in song.takes if take.section not in revised}
+    retired = list(song.retired)
+    for at in last.revised:
+        earlier = next((t for t in reversed(retired) if t.section == at), None)
+        if earlier is not None:
+            retired.remove(earlier)
+            takes[at] = earlier
+    gone = [take for take in song.takes if take.section in revised]
+    critiques = (*song.critiques[:-1], last.model_copy(update={"verdict": CritiqueVerdict.BACK}))
+    return song.model_copy(
+        update={
+            "takes": tuple(takes[at] for at in sorted(takes)),
+            "retired": (*retired, *gone),
+            "critiques": critiques,
+        }
+    )

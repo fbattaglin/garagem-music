@@ -41,7 +41,7 @@ from garagem.setlist import load_setlist, save_setlist
 from garagem.stage.check import Probes, ready, ready_check, render_check
 from garagem.stage.curate import curate
 from garagem.stage.show import ShowFiles, Wiring, run_show
-from garagem.stage.studio import Studio, StudioFiles, StudioWiring, run_studio
+from garagem.stage.studio import Heard, Studio, StudioFiles, StudioWiring, run_studio
 from garagem.stage.terminal import CursesScreen, Screen
 
 DEFAULT_SESSION: Final = Path("session.toml")
@@ -199,10 +199,10 @@ def _show(args: argparse.Namespace) -> int:
 def _studio(args: argparse.Namespace) -> int:
     probes = _probes(args)
 
-    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> str:
+    def listen(bake: Path, title: str, as_written: frozenset[Imposed]) -> Heard:
         """One song on the stage, and its keeps and vetoes written into the bake after."""
         if not (sys.stdin.isatty() and sys.stdout.isatty()):
-            return "listening draws the show's screen: run the studio in a terminal\n"
+            return Heard("listening draws the show's screen: run the studio in a terminal\n", False)
         files = ShowFiles(
             session=args.session,
             controller=args.controller,
@@ -214,8 +214,8 @@ def _studio(args: argparse.Namespace) -> int:
         )
         said = io.StringIO()
         wiring = Wiring(probes=probes, build_minilab=build_minilab)
-        run_show(files, 1, wiring, build_screen(), said, title=title, as_written=as_written)
-        return said.getvalue() + save_marks(bake, args.show_log)
+        code = run_show(files, 1, wiring, build_screen(), said, title=title, as_written=as_written)
+        return Heard(said.getvalue() + save_marks(bake, args.show_log), played=code == 0)
 
     def check(bake: Path) -> str:
         return render_check(ready_check(args.session, args.controller, args.commands, bake, probes))

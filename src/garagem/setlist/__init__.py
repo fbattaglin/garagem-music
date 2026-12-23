@@ -2,6 +2,9 @@
 
 from garagem.setlist.setlist import (
     FORMAT,
+    Critique,
+    CritiqueNote,
+    CritiqueVerdict,
     Missed,
     Setlist,
     SetlistError,
@@ -14,6 +17,7 @@ from garagem.setlist.setlist import (
     answers,
     arranged,
     askable,
+    before_round,
     body,
     briefings,
     composed_as,
@@ -24,6 +28,7 @@ from garagem.setlist.setlist import (
     lineup,
     load_setlist,
     load_spec,
+    open_round,
     played,
     render_spec,
     save_setlist,
@@ -35,6 +40,9 @@ from garagem.setlist.style import Style, direction_for, load_styles, sketch
 
 __all__ = [
     "FORMAT",
+    "Critique",
+    "CritiqueNote",
+    "CritiqueVerdict",
     "Missed",
     "Setlist",
     "SetlistError",
@@ -48,6 +56,7 @@ __all__ = [
     "answers",
     "arranged",
     "askable",
+    "before_round",
     "body",
     "briefings",
     "composed_as",
@@ -60,6 +69,7 @@ __all__ = [
     "load_setlist",
     "load_spec",
     "load_styles",
+    "open_round",
     "played",
     "render_spec",
     "save_setlist",

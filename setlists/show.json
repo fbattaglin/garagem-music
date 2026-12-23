@@ -3,7 +3,7 @@
   "name": "show",
   "provider": "anthropic",
   "model": "claude-opus-5-5",
-  "baked_on": "2026-12-05",
+  "baked_on": "2026-12-22",
   "bpm": 132.0,
   "songs": [
     {
@@ -884,7 +884,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Night Bus",
@@ -1621,7 +1622,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Paper Crowns",
@@ -2281,7 +2283,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Last Light",
@@ -3117,7 +3120,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Smoking and Driving",
@@ -3865,7 +3869,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Our Love is a Rat Race",
@@ -4701,7 +4706,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Upside down Ice Cream Cone",
@@ -6033,7 +6039,8 @@
           "digest": "3c8587605aae9dc2",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "She likes to drink Aperol",
@@ -6913,7 +6920,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Bubble Bath",
@@ -8157,7 +8165,8 @@
           "digest": "6944f7c84991fdd4",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Sand Wells",
@@ -9048,7 +9057,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Red, Black, and Suits",
@@ -10171,7 +10181,8 @@
           "digest": "d84170e755d339dc",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Long Run",
@@ -11095,7 +11106,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Surfing Odissey",
@@ -12425,7 +12437,8 @@
           "digest": "5a0c56922e4e5ce7",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Space Sex",
@@ -13206,7 +13219,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Lost Bass",
@@ -14685,7 +14699,8 @@
           "digest": "4f455605a35f249c",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Hurricane",
@@ -15642,7 +15657,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Hypnotik Dreams",
@@ -16789,7 +16805,8 @@
           "digest": "43610b7c7d4c90db",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Midnight Drive",
@@ -17865,7 +17882,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Guitar Lullaby",
@@ -18789,7 +18807,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Untitled 2",
@@ -19854,7 +19873,8 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Untitled 1",
@@ -21897,7 +21917,8 @@
           "digest": "df6b655935c75613",
           "status": "unmarked"
         }
-      ]
+      ],
+      "critiques": []
     },
     {
       "title": "Untitled 3",
@@ -22889,7 +22910,8 @@
           "dsl": ""
         }
       ],
-      "retired": []
+      "retired": [],
+      "critiques": []
     },
     {
       "title": "Fantastic One",
@@ -23949,7 +23971,2010 @@
         }
       ],
       "missed": [],
-      "retired": []
+      "retired": [],
+      "critiques": []
+    },
+    {
+      "title": "Untitled 4",
+      "key": 6,
+      "scale": "minor",
+      "feel": "halftime",
+      "seconds": 200.0,
+      "seed": 65,
+      "form": [
+        {
+          "name": "intro",
+          "bars": 4,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 1,
+          "tension": 0.2,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "solo",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 3,
+          "tension": 0.65,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 11,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 2,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 5,
+          "tension": 0.8,
+          "chart": {
+            "chords": [
+              {
+                "root": 2,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "outro",
+          "bars": 4,
+          "key": 6,
+          "scale": "minor",
+          "feel": "halftime",
+          "bpm": 114.0,
+          "dyn": 2,
+          "tension": 0.15,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 65,
+          "players": {
+            "hat": "closed",
+            "ghosts": false,
+            "guitar": "",
+            "sits_out": []
+          }
+        }
+      ],
+      "endings": [
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "stop",
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "stop",
+        "fill",
+        "final"
+      ],
+      "theme": "GTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nLED oct=4 deg:3=3,5=4,9=5,11=4 hold=11\nLED oct=4 deg:3=4,5=3,9=4 hold=5\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9",
+      "style": "desert",
+      "notes": "",
+      "takes": [
+        {
+          "section": 1,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 2,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 66,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=F#m feel=halftime bpm=114 dyn=2 tension=0.35\nCHD | F#m | D | A | E | F#m | D | A | E |\nDRM K:1,3,7,11 S:9 H:1,5,9,13 C:1\nDRM K:1,3,7,11 S:9 H:1,5,9,13\nDRM K:1,3,7,11 S:9 H:1,5,9,13\nDRM K:1,3,7,11 S:9 H:1,5,9,13\nDRM K:1,3,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,11 S:9 H:1,3,5,7,9,11,13,14,15,16\nDRM K:1,3,7,11 S:9,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,12=5\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,15=1 push=15\nBAS oct=1 deg:3=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,15=1 palm=on push=15\nGTR oct=2 deg:3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=on acc=1\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:1=1,3=3,5=4,9=5,11=4 hold=11\nLED oct=4 deg:1=5,3=4,5=3,9=3 hold=9\nLED oct=4 deg:1=1,3=3,5=4,9=5,11=4 hold=11\nLED oct=4 deg:1=5,3=4,5=3,9=3 hold=9\nLED oct=4 deg:1=1,3=3,5=4,9=5,11=4 hold=11\nLED oct=4 deg:1=5,3=4,5=3,9=3 hold=9\nLED oct=4 deg:1=1,3=3,5=4,9=5,11=4 hold=11\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 814,
+          "output_tokens": 3402,
+          "cost_usd": "0.087471",
+          "digest": "1d89024a6aa2c976",
+          "status": "unmarked"
+        },
+        {
+          "section": 2,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 11,
+                  "quality": "min"
+                },
+                {
+                  "root": 2,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 67,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=F#m feel=halftime bpm=114 dyn=4 tension=0.7\nCHD | Bm | D | E | F#m | Bm | D | E | F#m |\nDRM K:1,3,7,14 S:9 H:1,5,9,13 C:1\nDRM K:1,3,7,14 S:9 H:1,5,9,13\nDRM K:1,3,7,14 S:9 H:1,5,9,13\nDRM K:1,3,7,14 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,14 S:9 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,7,14 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,14 S:9 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,3,7 S:9,12,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,3=1,7=1,14=1\nBAS oct=1 deg:1=1,3=1,7=1,14=5\nBAS oct=1 deg:1=1,3=1,7=1,14=1\nBAS oct=1 deg:1=1,3=1,7=1,15=1 push=15\nBAS oct=1 deg:3=1,7=1,14=1\nBAS oct=1 deg:1=1,3=1,7=1,14=5\nBAS oct=1 deg:1=1,9=1,14=7\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR voi=pow rhy:1,3,6,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,6,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,6,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,6,7,9,11,15 palm=off acc=1,9 push=15\nGTR voi=pow rhy:3,6,7,9,11,14 palm=off acc=9\nGTR voi=pow rhy:1,3,6,7,9,11,14 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 823,
+          "output_tokens": 3960,
+          "cost_usd": "0.083139",
+          "digest": "a04f89f9b51bdead",
+          "status": "unmarked"
+        },
+        {
+          "section": 3,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 2,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 68,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=F#m feel=halftime bpm=114 dyn=3 tension=0.65\nCHD | F#m | E | D | C#m | F#m | E | D | C#m |\nDRM K:1,7,11 S:9 H:1,5,9,13 C:1\nDRM K:1,7,11 S:9 H:1,5,9,13\nDRM K:1,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,7,11 S:9 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,7,11 S:9 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,7,11 S:9,12,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,7=1,11=1,14=7\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR voi=pow rhy:1,3,7,11 palm=on\nGTR voi=pow rhy:1,3,7,11 palm=on\nGTR voi=pow rhy:1,3,7,11 palm=on\nGTR voi=pow rhy:1,3,7,11,14 palm=on\nGTR voi=pow rhy:1,3,7,11 palm=on acc=1\nGTR voi=pow rhy:1,3,7,11 palm=on\nGTR voi=pow rhy:1,3,7,11 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 rel=key deg:1=5,5=4,7=3,9=1,12=3,15=4 hold=9\nLED oct=4 rel=key deg:1=4,3=5,5=6,7=7,9=7,13=6 hold=9\nLED oct=4 rel=key deg:1=6,4=5,7=4,9=3,11=4,13=5 hold=13\nLED oct=4 rel=key deg:1=5,5=7,7=8,9=9,15=8 hold=9\nLED oct=4 rel=key deg:1=8,3=9,5=10,9=10,11=11,13=10 hold=9\nLED oct=4 rel=key deg:1=9,4=11,7=10,9=9,12=8,14=7 hold=9\nLED oct=4 rel=key deg:1=8,3=7,5=6,9=6,11=5,13=4,15=3 hold=9\nLED oct=4 rel=key deg:1=5 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 766,
+          "output_tokens": 4412,
+          "cost_usd": "0.091951",
+          "digest": "5845d58d01b9e887",
+          "status": "unmarked"
+        },
+        {
+          "section": 4,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 2,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 69,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=F#m feel=halftime bpm=114 dyn=4 tension=0.7\nCHD | D | E | F#m | F#m | D | E | F#m | F#m |\nDRM K:1,3,7,11 S:9 H:1,5,9,13 C:1\nDRM K:1,3,7,11 S:9 H:1,5,9,13\nDRM K:1,3,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,11,15 S:9 H:1,3,5,7,9,11,13,15\nDRM K:3,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,7,11 S:9 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,3,7,11 S:9 H:1,3,4,5,7,8,9,11,12,13,15,16\nDRM K:1,3,7,11 S:9,12,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,3=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,11=1,15=1 push=15\nBAS oct=1 deg:3=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR voi=pow rhy:1,3,7,11 palm=off acc=1\nGTR voi=pow rhy:1,3,7,11 palm=off acc=1\nGTR voi=pow rhy:1,3,7,11 palm=off acc=1\nGTR voi=pow rhy:1,3,7,11,15 palm=off acc=1 push=15\nGTR voi=pow rhy:3,7,11 palm=off acc=3\nGTR voi=pow rhy:1,3,7,11 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 819,
+          "output_tokens": 3940,
+          "cost_usd": "0.082723",
+          "digest": "7937574f0b3912e3",
+          "status": "unmarked"
+        },
+        {
+          "section": 5,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 11,
+                  "quality": "min"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 2,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 70,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=F#m feel=halftime bpm=114 dyn=3 tension=0.55\nCHD | Bm | E | A | D | Bm | E | A | D |\nDRM K:1,4,11 S:9 H:1,5,9,13 C:1\nDRM K:1,4,11 S:9 H:1,5,9,13\nDRM K:1,4,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,4,11 S:9 H:1,3,5,7,9,11 stop=13\nDRM K:1,4,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,4,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,4,11 S:9 H:1,3,5,7,9,10,11,13,14,15\nDRM K:1,4,11 S:9,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,7=1,9=1,13=5\nBAS oct=1 deg:1=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,7=1,9=1,13=5\nBAS oct=1 deg:1=1,4=1,11=1\nBAS oct=1 deg:1=1,4=1,11=1\nBAS oct=1 deg:1=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off\nGTR voi=pow rhy:1,9 palm=off acc=1\nGTR voi=pow rhy:1,9 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:1=5,5=4,9=3,11=4 hold=11\nLED oct=4 deg:1=3,3=4,9=5 hold=9\nLED oct=4 deg:1=5,3=4,9=3,13=7 hold=13\nLED oct=4 deg:1=5 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 770,
+          "output_tokens": 2978,
+          "cost_usd": "0.063287",
+          "digest": "54383f617c4e0969",
+          "status": "unmarked"
+        },
+        {
+          "section": 9,
+          "briefing": {
+            "name": "solo",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 3,
+            "tension": 0.65,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 11,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 74,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC solo bars=8 key=F#m feel=halftime bpm=114 dyn=3 tension=0.65\nCHD | F#m | Bm | C#m | F#m | F#m | Bm | C#m | F#m |\nDRM K:1,3,11,14 S:9 H:1,5,9,13 C:1\nDRM K:1,3,11,14 S:9 H:1,5,9,13\nDRM K:1,3,11,14 S:9 H:1,5,9,13\nDRM K:1,3,11,14 S:9 H:1,5,9,13\nDRM K:1,3,11,14 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,11,14 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,11,14 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,3,11 S:9,13,14,15,16 H:1,5\nBAS oct=1 deg:1=1,3=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,3=1,9=1,12=5\nBAS oct=1 deg:1=1,3=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,3=1,9=1,12=5\nBAS oct=1 deg:1=1,3=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,3=1,9=1,12=5\nBAS oct=1 deg:1=1,3=1,9=1,11=1,14=7\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=on\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,12=5,13=4,14=3 palm=off acc=1,9\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:................ reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 rel=key deg:1=5,3=4,5=3,9=5,12=7,13=8 hold=13\nLED oct=4 rel=key deg:1=8,4=7,6=6,9=4,11=6,13=8,15=9\nLED oct=4 rel=key deg:1=9,3=8,5=7,9=5,11=7,14=9 hold=14\nLED oct=4 rel=key deg:1=8,3=10,5=11,7=10,9=8,13=7,15=5 hold=9\nLED oct=4 rel=key deg:1=10,3=11,4=12,7=11,9=10,11=11,13=12,15=11\nLED oct=4 rel=key deg:1=11,3=12,5=11,7=10,9=8,11=10,13=11,15=12\nLED oct=4 rel=key deg:1=12,4=11,5=10,7=9,9=9,11=10,12=11,13=12,15=11\nLED oct=4 rel=key deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 774,
+          "output_tokens": 3980,
+          "cost_usd": "0.083343",
+          "digest": "b9bafddd57396051",
+          "status": "unmarked"
+        },
+        {
+          "section": 12,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 6,
+            "scale": "minor",
+            "feel": "halftime",
+            "bpm": 114.0,
+            "dyn": 5,
+            "tension": 0.8,
+            "chart": {
+              "chords": [
+                {
+                  "root": 2,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 65,
+            "players": {
+              "hat": "closed",
+              "ghosts": false,
+              "guitar": "",
+              "sits_out": []
+            }
+          },
+          "seed": 77,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=F#m feel=halftime bpm=114 dyn=5 tension=0.8\nCHD | D | E | F#m | F#m | D | E | F#m | F#m |\nDRM K:1,4,7,11 S:9 H:1,5,9,13 C:1\nDRM K:1,4,7,11 S:9 H:1,5,9,13\nDRM K:1,4,7,11 S:9 H:1,5,9,13\nDRM K:1,4,7,11 S:9 H:1,5,9,13\nDRM K:1,4,7,11 S:9 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,11 S:9 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7 S:9,11,13,14,15,16\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,4=1,7=1,11=5\nBAS oct=1 deg:1=1,4=1,7=1,11=1,15=1 push=15\nBAS oct=1 deg:4=1,7=1,11=1\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7\nBAS oct=1 deg:1=1\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1\nGTR voi=pow rhy:1,4,7,11,15 palm=off acc=1 push=15\nGTR voi=pow rhy:4,7,11 palm=off acc=4\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1\nGTR oct=2 deg:1=1,3=1,6=3,7=4,9=1,11=1,14=7 palm=off acc=1\nGTR voi=pow rhy:1 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=10,3=11,9=8,15=7 hold=9\nLED oct=4 deg:1=8,7=7,9=5 hold=1\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 814,
+          "output_tokens": 2541,
+          "cost_usd": "0.054723",
+          "digest": "ad4cae382d900d60",
+          "status": "unmarked"
+        }
+      ],
+      "missed": [],
+      "retired": [],
+      "critiques": []
+    },
+    {
+      "title": "Untitled 5",
+      "key": 1,
+      "scale": "minor",
+      "feel": "straight8",
+      "seconds": 200.0,
+      "seed": 66,
+      "form": [
+        {
+          "name": "intro",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 1,
+          "tension": 0.2,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "verse",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.35,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 4,
+          "tension": 0.7,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "bridge",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 3,
+          "tension": 0.55,
+          "chart": {
+            "chords": [
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 4,
+                "quality": "maj"
+              },
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "chorus",
+          "bars": 8,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 5,
+          "tension": 0.8,
+          "chart": {
+            "chords": [
+              {
+                "root": 6,
+                "quality": "min"
+              },
+              {
+                "root": 9,
+                "quality": "maj"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        },
+        {
+          "name": "outro",
+          "bars": 4,
+          "key": 1,
+          "scale": "minor",
+          "feel": "straight8",
+          "bpm": 170.0,
+          "dyn": 2,
+          "tension": 0.15,
+          "chart": {
+            "chords": [
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 11,
+                "quality": "maj"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              },
+              {
+                "root": 1,
+                "quality": "min"
+              }
+            ]
+          },
+          "tune": 66,
+          "players": {
+            "hat": "closed",
+            "ghosts": true,
+            "guitar": "clipped",
+            "sits_out": []
+          }
+        }
+      ],
+      "endings": [
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "fill",
+        "stop",
+        "fill",
+        "fill",
+        "build",
+        "fill",
+        "build",
+        "fill",
+        "stop",
+        "fill",
+        "build",
+        "fill",
+        "stop",
+        "fill",
+        "final"
+      ],
+      "theme": "GTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5\nLED oct=4 deg:3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:2=3,3=2,5=1,7=1,9=2,11=3\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5",
+      "style": "riff-stops",
+      "notes": "straight16 148",
+      "takes": [
+        {
+          "section": 1,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 67,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=170 dyn=2 tension=0.35\nCHD | C#m | A | E | B | C#m | A | E | B |\nDRM K:1,4,7,11 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,7,9,11 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,11 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,7,9,11 S:5,12 H:1,2,3,4,5,6,7,8,9,10,11,12 stop=13\nDRM K:1,4,7,11 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,3,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:4,7,11 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,7 S:5,8,9,10,11,12 H:1,3 stop=13\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,6=1,9=1,11=5\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,6=1,9=1,11=5\nBAS oct=1 deg:1=1,4=1,7=1,11=1\nBAS oct=1 deg:1=1,6=1,9=1,11=5,15=1 push=15\nBAS oct=1 deg:4=1,7=1,11=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,6,9\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,6,9\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5,15=1 palm=on acc=1,9,15 push=15\nGTR oct=2 deg:3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1,6,9,11\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nLED oct=4 deg:1=1,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=5,2=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=1,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=5,2=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=1,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=5,2=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=1,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 880,
+          "output_tokens": 4471,
+          "cost_usd": "0.109115",
+          "digest": "c20a1a4fbda09979",
+          "status": "unmarked"
+        },
+        {
+          "section": 2,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 68,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=170 dyn=4 tension=0.7\nCHD | F#m | A | B | C#m | F#m | A | B | C#m |\nDRM K:1,4,7,9,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,3,7,9,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,9,12,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,9,11 S:5,11 H:1,3,5,7,9 C:11 stop=13\nDRM K:1,4,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,3,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,4,7,9,12,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,7,9 S:5,9,10,11,12,13,14,15,16 H:1,3,5 C:1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=5,15=1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,12=5,14=1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=5,15=1 push=15\nBAS oct=1 deg:4=1,7=1,9=1,12=5,14=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nGTR voi=pow rhy:1,4,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,7\nGTR voi=pow rhy:1,4,7,9,12,14 palm=off acc=1,9\nGTR voi=pow rhy:1,4,7,9,11 palm=off acc=1,11\nGTR voi=pow rhy:1,4,7,9,11,14 palm=off acc=1,9\nGTR voi=pow rhy:1,3,7,9,11,15 palm=off acc=1,15 push=15\nGTR voi=pow rhy:4,7,9,12,14 palm=off acc=9\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=3 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=3 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=3 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=3 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=3 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=3 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=3 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=3 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 885,
+          "output_tokens": 4240,
+          "cost_usd": "0.088987",
+          "digest": "6fab9f4dcb189784",
+          "status": "unmarked"
+        },
+        {
+          "section": 6,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 72,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=C#m feel=straight8 bpm=170 dyn=3 tension=0.55\nCHD | F#m | B | E | A | F#m | B | E | A |\nDRM K:1,4,7,11,12 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,11,14 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:1,4,7,11 S:5,9,11 H:1,3,5,7,9,11 stop=13\nDRM K:1,4,7,11,12 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,10,11 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14 stop=15\nDRM K:1,3,4,7,11,12,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,7,11 S:5,9,10,11,12,13,14,15,16 H:1,3,5\nBAS oct=1 deg:1=1,4=1,7=7,11=1\nBAS oct=1 deg:1=1,6=5,9=1,15=1 push=15\nBAS oct=1 deg:4=1,7=1,11=1,14=5\nBAS oct=1 deg:1=1,4=1,7=5,11=1\nBAS oct=1 deg:1=1,4=1,7=7,11=1\nBAS oct=1 deg:1=1,6=5,9=1,11=5\nBAS oct=1 deg:1=1,4=1,7=1,11=1,15=5\nBAS oct=1 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5,15=1 palm=on acc=1,15 push=15\nGTR voi=pow rhy:4,7,11,14 palm=off acc=4,7\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,7,11\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=off acc=1,7\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1,9\nGTR voi=pow rhy:1,3,4,7,11,12,15 palm=off acc=1,7\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=off acc=1\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=high\nKEY voi=triad rhy:1 reg=high\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:1=5,5=4,9=3 hold=9\nLED oct=4 deg:1=3,5=2,9=1 hold=9\nLED oct=4 deg:1=3,4=4,5=5,9=5,13=6 hold=9\nLED oct=4 deg:1=5 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 826,
+          "output_tokens": 4085,
+          "cost_usd": "0.085651",
+          "digest": "8072e9ed7ced9a52",
+          "status": "unmarked"
+        },
+        {
+          "section": 7,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 4,
+            "tension": 0.7,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 73,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=170 dyn=4 tension=0.7\nCHD | A | B | C#m | C#m | A | B | C#m | C#m |\nDRM K:1,4,7,9,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,9,11,15 S:5,13 H:1,3,5,7,9,11,13 C:15\nDRM K:4,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,6,7,9,11 S:5,9,12 H:1,2,3,4,5,6,7,8,9,10,11,12 stop=13\nDRM K:1,4,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,9,11,14,16 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,4,7,8,11,12,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,4,7 S:5,9,10,11,12,13,14,15,16 H:1,2,3,4,5,6,7,8 C:1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,15=1 push=15\nBAS oct=1 deg:4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=5,14=1\nBAS oct=1 deg:1=1,4=1,7=7,11=1,15=1\nBAS oct=1 deg:1=1,7=1,9=1\nGTR voi=pow rhy:1,4,7,9,11,14 palm=off acc=1,7,11\nGTR voi=pow rhy:1,4,7,9,11,15 palm=off acc=1,15 push=15\nGTR voi=pow rhy:4,7,9,11,14 palm=off acc=4,9\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,9\nGTR voi=pow rhy:1,4,7,9,11,14 palm=off acc=1,7,11\nGTR voi=pow rhy:1,4,7,9,11,14 palm=off acc=1,9\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 878,
+          "output_tokens": 4779,
+          "cost_usd": "0.099739",
+          "digest": "2b81cc1ecd0f7553",
+          "status": "unmarked"
+        },
+        {
+          "section": 8,
+          "briefing": {
+            "name": "bridge",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 3,
+            "tension": 0.55,
+            "chart": {
+              "chords": [
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 4,
+                  "quality": "maj"
+                },
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 74,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC bridge bars=8 key=C#m feel=straight8 bpm=170 dyn=3 tension=0.55\nCHD | A | E | F#m | B | A | E | F#m | B |\nDRM K:1,4,7,9,11,14 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,11,15 S:5,13 H:1,3,5,7,9,11,13,15\nDRM K:4,7,9,11,14 S:5,13 H:1,3,5,7,9,11,13,14,15\nDRM K:1,4,7,11 S:5,11,12 H:1,2,3,4,5,6,7,8,9,10,11,12 stop=13\nDRM K:1,4,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,11 S:5,9,11,12 H:1,2,3,4,5,6,7,8,9,10,11,12 stop=13\nDRM K:1,3,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,4,7 S:5,9,10,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,7=1,11=5,14=1\nBAS oct=1 deg:1=1,7=1,11=5,15=1 push=15\nBAS oct=1 deg:7=1,11=5,14=1\nBAS oct=1 deg:1=1,7=1,11=5\nBAS oct=1 deg:1=1,4=1,7=7,11=1\nBAS oct=1 deg:1=1,6=5,9=1,11=5\nBAS oct=1 deg:1=1,4=1,8=5,11=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nGTR voi=pow rhy:1,4,7,11,14 palm=off acc=1,7\nGTR voi=pow rhy:1,4,7,11,15 palm=off acc=1,15 push=15\nGTR voi=pow rhy:4,7,11,14 palm=off acc=7\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,11\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,7\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,9\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,7\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1,6,9\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:\nLED oct=4 deg:1=5,4=3,9=1 hold=9\nLED oct=4 deg:1=3,5=2,9=1 hold=9\nLED oct=4 deg:1=5,5=8,9=5 hold=9\nLED oct=4 deg:1=3 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 827,
+          "output_tokens": 4069,
+          "cost_usd": "0.085335",
+          "digest": "fa6f704c1045cffb",
+          "status": "unmarked"
+        },
+        {
+          "section": 11,
+          "briefing": {
+            "name": "verse",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 2,
+            "tension": 0.35,
+            "chart": {
+              "chords": [
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 77,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC verse bars=8 key=C#m feel=straight8 bpm=170 dyn=2 tension=0.35\nCHD | C#m | C#m | A | B | C#m | C#m | A | B |\nDRM K:1,4,7,11,12 S:5,13 H:1,3,5,7,9,11,13,15 C:1\nDRM K:1,4,7,11,14 S:5,13 H:1,3,5,7,9,11,13,15,16\nDRM K:1,4,7,9,11,15 S:5,13 H:1,3,5,7,8,9,11,13,15,16\nDRM K:4,7,9,11 S:5,11 H:3,5,6,7,9,10,11 C:11 stop=13\nDRM K:1,4,7,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,9,11 S:5,11 H:1,2,3,4,5,6,7,8,9,10,11 C:11 stop=13\nDRM K:1,3,4,7,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7 S:5,9,10,11,12,13,14,15,16 H:1,3,5,7\nBAS oct=1 deg:1=1,3=1,7=7,11=1\nBAS oct=1 deg:1=1,6=5,9=1,11=5\nBAS oct=1 deg:1=1,3=1,7=7,11=1,15=1 push=15\nBAS oct=1 deg:6=5,9=1,11=5\nBAS oct=1 deg:1=1,3=1,7=7,11=1\nBAS oct=1 deg:1=1,6=5,9=1,11=5\nBAS oct=1 deg:1=1,3=1,7=7,11=1,14=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,7,9\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=1 palm=on acc=1,4,11,15 push=15\nGTR oct=2 deg:3=1,6=5,7=7,9=8,11=5 palm=on acc=7,11\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=on acc=1,7,11\nGTR oct=2 deg:1=1,3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=on acc=1,4,11,15\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1,7,9,11\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:................ reg=mid\nKEY voi=sus2 rhy:1 reg=low\nKEY voi=sus2 rhy:1 reg=low\nLED oct=4 deg:1=5,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=5,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=5,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=3,3=2,5=1,7=1,9=1,11=3\nLED oct=4 deg:1=5,3=5,4=5,6=4,7=5,9=3,11=3,12=4,14=3\nLED oct=4 deg:1=1 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 870,
+          "output_tokens": 4822,
+          "cost_usd": "0.100567",
+          "digest": "5d1cc1f7fd1c2078",
+          "status": "unmarked"
+        },
+        {
+          "section": 18,
+          "briefing": {
+            "name": "chorus",
+            "bars": 8,
+            "key": 1,
+            "scale": "minor",
+            "feel": "straight8",
+            "bpm": 170.0,
+            "dyn": 5,
+            "tension": 0.8,
+            "chart": {
+              "chords": [
+                {
+                  "root": 6,
+                  "quality": "min"
+                },
+                {
+                  "root": 9,
+                  "quality": "maj"
+                },
+                {
+                  "root": 11,
+                  "quality": "maj"
+                },
+                {
+                  "root": 1,
+                  "quality": "min"
+                }
+              ]
+            },
+            "tune": 66,
+            "players": {
+              "hat": "closed",
+              "ghosts": true,
+              "guitar": "clipped",
+              "sits_out": []
+            }
+          },
+          "seed": 84,
+          "model": "claude-opus-5-5",
+          "dsl": "SEC chorus bars=8 key=C#m feel=straight8 bpm=170 dyn=5 tension=0.8\nCHD | F#m | A | B | C#m | F#m | A | B | C#m |\nDRM K:1,3,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,3,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,4,7,9,11 S:5,11 H:1,2,3,4,5,6,7,8,9,10,11,12 stop=13\nDRM K:1,3,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 C:1\nDRM K:1,4,7,9,11,15 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:3,7,9,11,14 S:5,13 H:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\nDRM K:1,7,9 S:5,9,11,12,13,14,15,16 H:1,3,5,7 C:1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1,15=5\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=1,14=5\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1,15=5\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=1\nBAS oct=1 deg:1=1,3=1,7=1,9=1,11=1,15=5\nBAS oct=1 deg:1=1,4=1,7=1,9=1,11=1,15=1 push=15\nBAS oct=1 deg:3=1,7=7,11=1,14=1\nBAS oct=1 deg:1=1,3=1,6=5,7=7,9=8,11=5\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,7\nGTR voi=pow rhy:1,4,7,11,14 palm=off acc=1,4\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,7\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,11\nGTR voi=pow rhy:1,4,7,11 palm=off acc=1,7\nGTR voi=pow rhy:1,4,7,11,15 palm=off acc=1,15 push=15\nGTR oct=2 deg:3=1,4=8,7=7,8=5,11=1,12=3,15=4 palm=off acc=3,11\nGTR oct=2 deg:1=1,3=1,6=5,7=7,9=8,11=5 palm=off acc=1,9\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nKEY voi=sus2 rhy:1 reg=mid\nKEY voi=triad rhy:1 reg=mid\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=12,3=11,5=10,9=8 hold=1,5\nLED oct=4 deg:1=10,4=9,5=8,9=12,16=13 hold=5,9\nLED oct=4 deg:1=8 hold=1",
+          "parts": "BAS,DRM,GTR,KEY,LED",
+          "input_tokens": 871,
+          "output_tokens": 5410,
+          "cost_usd": "0.112331",
+          "digest": "6a00caaed5a511b1",
+          "status": "unmarked"
+        }
+      ],
+      "missed": [],
+      "retired": [],
+      "critiques": []
     }
   ]
 }
