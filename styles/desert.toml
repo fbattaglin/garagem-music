@@ -20,3 +20,98 @@ a bar that drops to drums alone is worth more than one more note.
 [players]
 hat = "closed"
 ghosts = false
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song this band writes (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "robot"
+summary = "fast, mechanical, one idea driven until it turns into a trance"
+feels = ["straight8", "straight16"]
+scales = ["minor"]
+bpm = [140, 168]
+direction = """
+Machine rock: a motor somebody forgot to switch off. One short figure is struck over and over
+at speed, by everybody, with nobody showing any feeling about it, and the pleasure is in how
+little changes and in exactly when it does. The drums are a piston: relentless, almost no
+fills, one odd accent that comes back in the same wrong place. The bass and the guitar are
+one engine. The melody is deadpan and catchy, a few notes chanted against the machine, never
+soaring. The chorus is a gear change and not a sunrise: one chord moves, or the accent flips.
+Somewhere the machine jams, for a bar, and starts again as if nothing had happened.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "1m", "1m"], ["1m", "1m", "1m", "b2"]]
+chorus = [["b3", "b3", "1m", "1m"], ["4", "4", "b6", "5"]]
+bridge = [["b2", "b2", "1m", "1m"], ["b6", "5", "b6", "5"]]
+
+[[facets.forms]]
+top = ["riff", "verse", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo", "verse", "chorus"], ["bridge", "chorus"]]
+end = ["break", "verse", "chorus", "outro"]
+
+[[facets]]
+name = "swagger"
+summary = "sly and loose-hipped, late at night, more groove than weight"
+feels = ["shuffle", "straight16"]
+scales = ["dorian", "mixolydian"]
+bpm = [92, 112]
+direction = """
+Desert rock with its collar open: a slow strut that would rather seduce than threaten. The
+groove is the song. It sits back, it swings from the hips, and the drums leave holes the bass
+walks through; ghosted snare and a lazy kick, nothing in a hurry. The bass is the lead dancer
+and moves more than the guitar does. The guitar speaks in short, dirty answers between the
+melody's phrases and then shuts up. The organ may simmer. The melody is high, cool and
+teasing, sliding between neighbouring notes, and the chorus invites and does not shout.
+Tension comes from holding back; let one chord be stranger than the others.
+"""
+
+[facets.charts.minor]
+verse = [["1m7", "1m7", "4", "1m7"], ["1m7", "4", "1m7", "b7"]]
+chorus = [["4", "4", "1m7", "1m7"], ["b3", "4", "1m7", "57"]]
+bridge = [["b6", "57", "1m7", "1m7"], ["2m", "4", "b7", "57"]]
+
+[facets.charts.major]
+verse = [["17", "17", "4", "17"], ["17", "b7", "4", "17"]]
+chorus = [["4", "b7", "17", "17"], ["2m", "4", "17", "17"]]
+bridge = [["6m", "2m", "4", "57"], ["b3", "4", "17", "17"]]
+
+[facets.players]
+ghosts = true
+
+[[facets.forms]]
+top = ["intro", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo", "chorus"], ["bridge", "verse", "chorus"]]
+end = ["chorus", "outro"]
+
+[[facets]]
+name = "dusk"
+summary = "slow, haunted and grand, with keys in the shadows"
+feels = ["straight8", "halftime"]
+scales = ["minor"]
+bpm = [84, 108]
+direction = """
+The desert after sunset: slow, elegant and full of dread. The keys lead as much as the
+guitar, with sparse, falling figures, and the harmony slips sideways into chords that do not
+belong. The drums are few and heavy, each stroke placed; whole bars may pass with only a kick.
+The guitar is held in reserve, a low line under the verse, and when it finally arrives it
+changes the size of the room. The verse melody is intimate and tired, close steps and long
+rests. The chorus is beautiful before it is loud, with a melody that turns downward where a
+brighter band would climb. Let one section fall almost silent.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "5m", "b6", "4m"], ["1m", "b2", "1m", "5"]]
+prechorus = [["4m", "4m", "5", "5"]]
+chorus = [["b6", "b3", "4m", "5"], ["1m", "3m", "b6", "5"]]
+bridge = [["b2", "b6", "b2", "5"], ["4m", "1m", "b2", "5"]]
+
+[facets.players]
+hat = "closed"
+ghosts = false
+
+[[facets.forms]]
+top = ["intro", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["bridge", "chorus"], ["solo", "verse", "chorus"]]
+end = ["break", "chorus", "outro"]

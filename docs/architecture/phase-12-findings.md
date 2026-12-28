@@ -184,7 +184,8 @@ and 3k out, $0.086 a reading, $0.20 at most. The first rounds replace the figure
 
 **The credit ran out first.** On 2026-12-05 the last song composed, a riff-stops "Untitled 1",
 got 2 of its 8 sections; the other six came back *"Your credit balance is too low to access
-the Anthropic API"*. He deleted the song. Nothing paid can run until the balance is topped up.
+the Anthropic API"*. He deleted the song. Songs were
+composed again from 2026-12-23, so the balance is back; the producer's trial is still to be run.
 
 **A listen cut short left the Set behind.** On 2026-12-05 at 12:36 a listen set Live to
 136 BPM and stopped at 12:38 with none of its ending: no transport stop, no tempo back, nothing

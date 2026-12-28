@@ -52,7 +52,7 @@ from garagem.setlist import (
 )
 from garagem.stage.band import build_setlist_provider, candidate_scenes, prime, variant_scenes
 from garagem.stage.check import Probes, ready, ready_check, render_check
-from garagem.stage.roles import palms_of, pitches_of, tracks_of
+from garagem.stage.roles import palms_of, pitches_of, rest_the_other_keys, tracks_for
 from garagem.stage.screen import Planned, ShowView
 from garagem.stage.terminal import Screen
 from garagem.transport import BarClock, CueQueue, FormPlan, Scheduler, ScoreBuffer
@@ -197,6 +197,8 @@ def run_show(
         try:
             daw.warm()
             daw.set_tempo(song.bpm)
+            tracks = tracks_for(spec, song, daw)
+            rest_the_other_keys(daw, spec, tracks)
         except DawError as exc:
             out.write(f"{exc}\n")
             return 1
@@ -239,7 +241,7 @@ def run_show(
             daw,
             clock,
             buffer,
-            tracks_of(spec),
+            tracks,
             log,
             seed=song.seed,
             cues=cues,

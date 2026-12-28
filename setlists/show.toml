@@ -239,3 +239,195 @@ seed = 66
 bpm = 170
 style = "riff-stops"
 notes = "straight16 148"
+
+[[song]]
+title = "Ego"
+key = 1
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 67
+bpm = 96
+style = "riff-stops"
+facet = "velvet"
+verdict = "approved"
+
+[[song]]
+title = "I'm nothing without you"
+key = 11
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 68
+bpm = 84
+style = "riff-stops"
+facet = "crooner"
+verdict = "approved"
+
+[[song]]
+title = "Untitled 6"
+key = 10
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 69
+bpm = 112
+style = "groove"
+facet = "psych"
+
+[[song]]
+title = "Momma said No"
+key = 1
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 70
+bpm = 114
+style = "groove"
+facet = "dance"
+verdict = "approved"
+
+[[song]]
+title = "Untitled 7"
+key = 5
+scale = "dorian"
+feel = "straight16"
+seconds = 200
+seed = 71
+bpm = 112
+style = "desert"
+facet = "swagger"
+
+[[song]]
+title = "Audio Storm"
+key = 1
+scale = "dorian"
+feel = "straight16"
+seconds = 200
+seed = 72
+bpm = 114
+style = "duo"
+facet = "juke"
+
+[[song]]
+title = "Night Shift"
+key = 4
+scale = "minor"
+feel = "shuffle"
+seconds = 200
+seed = 73
+bpm = 100
+style = "groove"
+facet = "pop-soul"
+verdict = "approved"
+
+[[song]]
+title = "A Green Day"
+key = 9
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 74
+bpm = 162
+style = "arena"
+facet = "sprint"
+verdict = "approved"
+
+[[song]]
+title = "Untitled 9"
+key = 7
+scale = "minor"
+feel = "shuffle"
+seconds = 200
+seed = 75
+bpm = 104
+style = "riff-stops"
+facet = "noir"
+
+[[song]]
+title = "No Stop Lights"
+key = 5
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 76
+bpm = 146
+style = "desert"
+facet = "robot"
+
+[[song]]
+title = "It Only Hurts the First Time"
+key = 4
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 77
+bpm = 154
+style = "interlock"
+facet = "rush"
+verdict = "approved"
+
+[[song]]
+title = "Teenage Dreams"
+key = 3
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 78
+bpm = 140
+style = "southern"
+facet = "coastal"
+
+[[song]]
+title = "Strawberry Dreams"
+key = 2
+scale = "major"
+feel = "straight8"
+seconds = 200
+seed = 79
+bpm = 114
+style = "groove"
+
+[[song]]
+title = "Untitled 8"
+key = 4
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 80
+bpm = 92
+style = "desert"
+facet = "dusk"
+
+[[song]]
+title = "Vanilla Snickers"
+key = 8
+scale = "major"
+feel = "shuffle"
+seconds = 200
+seed = 81
+bpm = 112
+style = "interlock"
+facet = "late-night"
+
+[[song]]
+title = "Untitled 10"
+key = 2
+scale = "minor"
+feel = "shuffle"
+seconds = 200
+seed = 82
+bpm = 168
+style = "southern"
+facet = "garage"
+
+[[song]]
+title = "Untitled 11"
+key = 7
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 83
+bpm = 88
+style = "groove"
+facet = "psych"

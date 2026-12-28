@@ -33,6 +33,7 @@ from garagem.daw import (
     apply_session,
     diff_session,
     fix_step,
+    in_the_way,
     load_session,
     observe,
 )
@@ -213,7 +214,7 @@ def _live(spec: SessionSpec | None, probes: Probes, findings: list[Finding], *, 
         if divergences is None:
             return
         findings.extend(_divergence(divergence) for divergence in divergences)
-        if not divergences and spec is not None:
+        if not in_the_way(divergences) and spec is not None:
             findings.append(
                 Finding(
                     Level.OK,
@@ -282,6 +283,15 @@ def _silenced(daw: DawPort) -> list[Finding]:
 
 
 def _divergence(divergence: Divergence) -> Finding:
+    if not in_the_way((divergence,)):
+        # The keyboard player falls back to the organ (`roles.tracks_for`).
+        return Finding(
+            Level.WARN,
+            SET,
+            f"{divergence.detail}. A song written for it plays on the organ",
+            fix_step(divergence),
+            f"set_{divergence.kind}",
+        )
     step = FIX_IT if divergence.fixable else fix_step(divergence)
     return Finding(Level.FAIL, SET, divergence.detail, step, f"set_{divergence.kind}")
 

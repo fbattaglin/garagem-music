@@ -15,7 +15,8 @@ velocity:
   followed by Lite's Saturator and an EQ Three standing in for a speaker cabinet. Each guitar
   comes twice: a crunch for GTR (the indie verse) and a heavier one for GTR 2 (the arena chorus).
   And once more as a lead (ADR-031): the same strings ringing at every velocity, driven hard
-  enough to sing, through a brighter speaker.
+  enough to sing, through a brighter speaker. The Strat also comes as a nearly clean lead and
+  the Warm Electric as a fuzz, to choose from by ear.
 - **Basses:** Picked Rock and Fingerstyle, in their five velocity layers, an octave below where
   GarageBand maps them, so the band's low E is the string's.
 - **Kits:** Drum Kit Designer's SoCal and Heavy, each piece on the note the band writes for it
@@ -27,7 +28,7 @@ declares: the band clamps every guitar note to it on the way out.
 
 Nothing is downloaded. Apple's files are only read, and audio is decoded with macOS's own
 `afconvert`. The WAVs and the preset go into Live's User Library, never into this repository.
-Running it twice writes the same bytes.
+Running it twice writes nothing the second time, so it can run while Live has the Set open.
 """
 
 from __future__ import annotations
@@ -35,7 +36,6 @@ from __future__ import annotations
 import argparse
 import gzip
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -115,13 +115,32 @@ KIT_VOICE: Final = Voice(
 )
 
 
-# Saturator's curves, as Live numbers them.
-MEDIUM_CURVE: Final = "2"
-HARD_CURVE: Final = "3"
+# Saturator's curves, as Live 12 numbers them: 0 Analog Clip, 1 Soft Sine, 2 Bass Shaper,
+# 3 Medium, 4 Hard, 5 Sinoid Fold, 6 Digital Clip. Until 2026-12-28 this file called 2 "medium"
+# and 3 "hard", from a list without the Bass Shaper. Only the names were wrong: every sound
+# built with them was approved by ear, so the numbers stay.
+SOFT_SINE: Final = "1"
+BASS_SHAPER: Final = "2"
+MEDIUM_CURVE: Final = "3"
+DIGITAL_CLIP: Final = "6"
 # EQ Three's gains are amplitudes: 1 is 0 dB.
 UNITY: Final = "1"
+MINUS_3_DB: Final = "0.708"
 MINUS_6_DB: Final = "0.5"
+MINUS_9_DB: Final = "0.355"
 MINUS_15_DB: Final = "0.178"
+
+# The rhythm guitars' speaker: lows under 120 Hz down 6 dB so the drive does not turn to mud,
+# the mids where the guitar lives left alone, highs over 5 kHz down 15 dB, which is roughly
+# where a guitar speaker gives up. Every band is set: the template is Core Library's "Hi", which
+# silences the lows and the mids, and a band left out keeps its -70 dB (phase-8-findings §4).
+CABINET: Final = (
+    ("GainLo", MINUS_6_DB),
+    ("FreqLo", "120"),
+    ("GainMid", UNITY),
+    ("GainHi", MINUS_15_DB),
+    ("FreqHi", "5000"),
+)
 
 
 @dataclass(frozen=True)
@@ -132,33 +151,60 @@ class Drive:
     pre_drive_db: float
     curve: str
     post_drive_db: float
+    cabinet: tuple[tuple[str, str], ...] = CABINET
 
 
-# Starting points, to be moved by ear in Live. The cabinet is the same for both: lows under
-# 120 Hz down 6 dB so the drive does not turn to mud, the mids where the guitar lives left
-# alone, highs over 5 kHz down 15 dB, which is roughly where a guitar speaker gives up. Every
-# band is set: the template is Core Library's "Hi", which silences the lows and the mids, and a
-# band left out keeps its -70 dB (phase-8-findings §4).
-CRUNCH: Final = Drive(suffix="", pre_drive_db=15.0, curve=MEDIUM_CURVE, post_drive_db=-12.0)
-HEAVY: Final = Drive(suffix=" Heavy", pre_drive_db=27.0, curve=HARD_CURVE, post_drive_db=-20.0)
-CABINET: Final = (
-    ("GainLo", MINUS_6_DB),
-    ("FreqLo", "120"),
-    ("GainMid", UNITY),
-    ("GainHi", MINUS_15_DB),
-    ("FreqHi", "5000"),
-)
-# The lead's voice (ADR-031 stage F): the heavy drive's hard curve, which holds a single note
+# Starting points, to be moved by ear in Live.
+CRUNCH: Final = Drive(suffix="", pre_drive_db=15.0, curve=BASS_SHAPER, post_drive_db=-12.0)
+HEAVY: Final = Drive(suffix=" Heavy", pre_drive_db=27.0, curve=MEDIUM_CURVE, post_drive_db=-20.0)
+# The lead's voice (ADR-031 stage F): the heavy drive's curve, which holds a single note
 # up as it dies and so makes it sing, and a brighter speaker than the rhythm guitars', highs
 # down 6 dB where theirs are down 15, so the line is heard over two of them. Its samples have
 # no palm mute: see `lead_parts`.
-LEAD: Final = Drive(suffix=" Lead", pre_drive_db=24.0, curve=HARD_CURVE, post_drive_db=-18.0)
-LEAD_CABINET: Final = (
-    ("GainLo", MINUS_6_DB),
-    ("FreqLo", "120"),
-    ("GainMid", UNITY),
-    ("GainHi", MINUS_6_DB),
-    ("FreqHi", "5000"),
+LEAD: Final = Drive(
+    suffix=" Lead",
+    pre_drive_db=24.0,
+    curve=MEDIUM_CURVE,
+    post_drive_db=-18.0,
+    cabinet=(
+        ("GainLo", MINUS_6_DB),
+        ("FreqLo", "120"),
+        ("GainMid", UNITY),
+        ("GainHi", MINUS_6_DB),
+        ("FreqHi", "5000"),
+    ),
+)
+# Two more to choose from (2026-12-28). Their output levels come from an estimate over the
+# samples themselves, so a swap in Live compares the tone and not the volume.
+#
+# Nearly clean: a soft curve barely touched, and most of the pick's brightness left in.
+CLEAN_LEAD: Final = Drive(
+    suffix=" Lead Clean",
+    pre_drive_db=4.0,
+    curve=SOFT_SINE,
+    post_drive_db=-3.0,
+    cabinet=(
+        ("GainLo", MINUS_6_DB),
+        ("FreqLo", "120"),
+        ("GainMid", UNITY),
+        ("GainHi", MINUS_3_DB),
+        ("FreqHi", "5000"),
+    ),
+)
+# A fuzz: all the drive the device has, into a flat clip, so a note is a buzzing block that
+# hardly fades. More body than the lead, and a darker top, where a flat clip turns to fizz.
+FUZZ_LEAD: Final = Drive(
+    suffix=" Lead Fuzz",
+    pre_drive_db=36.0,
+    curve=DIGITAL_CLIP,
+    post_drive_db=-23.0,
+    cabinet=(
+        ("GainLo", MINUS_3_DB),
+        ("FreqLo", "120"),
+        ("GainMid", UNITY),
+        ("GainHi", MINUS_9_DB),
+        ("FreqHi", "5000"),
+    ),
 )
 
 
@@ -204,11 +250,13 @@ class Source:
     name: str
     # Under `LOGIC_INSTRUMENTS`.
     exs: Path
+    # The leads a guitar is also built as. A bass and a kit have none.
+    leads: tuple[Drive, ...] = ()
 
 
 GUITARS: Final = (
-    Source("GB Vintage Strat", Path("08 Guitars/Vintage Strat.exs")),
-    Source("GB Warm Electric", Path("08 Guitars/Warm Electric.exs")),
+    Source("GB Vintage Strat", Path("08 Guitars/Vintage Strat.exs"), (LEAD, CLEAN_LEAD)),
+    Source("GB Warm Electric", Path("08 Guitars/Warm Electric.exs"), (LEAD, FUZZ_LEAD)),
 )
 ELECTRIC_BASS: Final = Path("02 Bass/02 Electric Bass")
 BASSES: Final = (
@@ -348,20 +396,19 @@ def _parts(family: str, instrument: ExsInstrument, split: int, hard: int) -> tup
 def _presets(
     family: str, source: Source, templates: Templates, instrument: ExsInstrument, hard: int
 ) -> tuple[Preset, ...]:
-    """A guitar once per drive and once as a lead; a bass and a kit once, each with its own
+    """A guitar once per drive and once per lead; a bass and a kit once, each with its own
     chain (ADR-031)."""
     if family == "guitar":
         rhythm = tuple(
             Preset(source.name + drive.suffix, GUITAR_VOICE, _effects(drive, templates))
             for drive in DRIVES
         )
-        lead = Preset(
-            source.name + LEAD.suffix,
-            GUITAR_VOICE,
-            _effects(LEAD, templates, LEAD_CABINET),
-            lead_parts(instrument, hard),
+        ringing = lead_parts(instrument, hard)
+        leads = tuple(
+            Preset(source.name + drive.suffix, GUITAR_VOICE, _effects(drive, templates), ringing)
+            for drive in source.leads
         )
-        return (*rhythm, lead)
+        return (*rhythm, *leads)
     if family == "bass":
         chain = _dynamics(BASS_SQUEEZE, BASS_GRIT, templates)
         return (Preset(source.name, BASS_VOICE, chain),)
@@ -437,15 +484,13 @@ def _build(
     for preset in presets:
         own = chains if preset.parts is None else chains_of(preset.parts)
         data = instrument_rack(rack, preset.name, annotation, own, preset.voice, preset.effects)
-        (preset_dir / f"{preset.name}.adg").write_bytes(data)
+        _write_if_changed(preset_dir / f"{preset.name}.adg", data)
     megabytes = sum(file.size for file in files.values()) / 1e6
     names = " and ".join(preset.name for preset in presets)
     return f"{names}: {len(chains)} zones over {len(files)} samples, {megabytes:.0f} MB\n"
 
 
-def _effects(
-    drive: Drive, templates: Templates, cabinet_settings: tuple[tuple[str, str], ...] = CABINET
-) -> tuple[Effect, ...]:
+def _effects(drive: Drive, templates: Templates) -> tuple[Effect, ...]:
     saturator = Effect(
         template=templates.saturator,
         name="Drive" + drive.suffix,
@@ -457,7 +502,7 @@ def _effects(
             ("Oversampling", "true"),
         ),
     )
-    cabinet = Effect(template=templates.eq, name="Cabinet", settings=cabinet_settings)
+    cabinet = Effect(template=templates.eq, name="Cabinet", settings=drive.cabinet)
     return (saturator, cabinet)
 
 
@@ -487,7 +532,7 @@ def _dynamics(squeeze: Squeeze, grit: Grit, templates: Templates) -> tuple[Effec
         name="Grit",
         settings=(
             ("PreDrive", f"{grit.pre_drive_db:g}"),
-            ("Type", MEDIUM_CURVE),
+            ("Type", BASS_SHAPER),
             ("PostDrive", f"{grit.post_drive_db:g}"),
             ("PreDcFilter", "true"),
             ("Oversampling", "true"),
@@ -508,10 +553,7 @@ def _roots_in_order(parts: Sequence[Part]) -> dict[ExsZone, int]:
 def _write_samples(
     instrument: ExsInstrument, roots: dict[ExsZone, int], sample_dir: Path, preset_dir: Path
 ) -> dict[ExsZone, SampleFile]:
-    if sample_dir.exists():
-        # Only this instrument's own folder, which nothing but this script writes into.
-        shutil.rmtree(sample_dir)
-    sample_dir.mkdir(parents=True)
+    sample_dir.mkdir(parents=True, exist_ok=True)
     zones = list(roots)
     numbers = {zone: number for number, zone in enumerate(zones, start=1)}
     files: dict[ExsZone, SampleFile] = {}
@@ -525,7 +567,7 @@ def _write_samples(
             cuts = cut(wav, [(zone.start, zone.end) for zone in these])
             for zone, piece in zip(these, cuts, strict=True):
                 path = sample_dir / f"{numbers[zone]:03d} {roots[zone]}.wav"
-                path.write_bytes(piece.data)
+                _write_if_changed(path, piece.data)
                 files[zone] = SampleFile(
                     path=str(path),
                     relative=os.path.relpath(path, preset_dir),
@@ -533,7 +575,29 @@ def _write_samples(
                     rate=piece.rate,
                     size=len(piece.data),
                 )
+    _drop_stale(sample_dir, {Path(file.path).name for file in files.values()})
     return files
+
+
+def _write_if_changed(path: Path, data: bytes) -> None:
+    """Live plays these files while its Set is open, so one that is already right is left be."""
+    if path.is_file() and path.read_bytes() == data:
+        return
+    path.write_bytes(data)
+    _analysis_of(path).unlink(missing_ok=True)
+
+
+def _analysis_of(sample: Path) -> Path:
+    """Where Live keeps what it worked out about a sample, beside it."""
+    return sample.with_name(sample.name + ".asd")
+
+
+def _drop_stale(sample_dir: Path, wanted: set[str]) -> None:
+    """Samples an earlier mapping left in this instrument's own folder, and Live's notes on them."""
+    for path in sorted(sample_dir.glob("*.wav")):
+        if path.name not in wanted:
+            path.unlink()
+            _analysis_of(path).unlink(missing_ok=True)
 
 
 def _decoded(source: Path, bits: int, scratch: Path) -> bytes:
@@ -589,7 +653,10 @@ def _next_steps(families: Sequence[str], split: int) -> str:
         steps.append("Click the DRUMS track's name, then double-click GB SoCal Kit.")
         roles.append("drums")
     if "guitar" in families:
-        steps.append("Click the LEAD track's name, then double-click GB Vintage Strat Lead.")
+        steps.append(
+            "Click the LEAD track's name, then double-click GB Vintage Strat Lead Clean. Or\n"
+            "     another, by ear: Vintage Strat Lead, Warm Electric Lead, Warm Electric Lead Fuzz."
+        )
         roles.append("lead")
     steps.append("Save the Set (Cmd-S).")
     lines = ["", "In Live, with the Set open:"]

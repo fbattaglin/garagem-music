@@ -39,6 +39,7 @@ KINDS: Final[tuple[str, ...]] = (
     "quantization",
     "track_name",
     "missing_track",
+    "missing_optional_track",
     "extra_track",
     "missing_scene",
     "no_instrument",
@@ -88,6 +89,9 @@ class TrackSpec:
     # articulation by velocity needs the band's muted notes and its ringing ones never to
     # cross; `transport/render.py` keeps them apart. `None`: the instrument does not care.
     palm_mute_below: int | None = None
+    # A track the band can play without (ADR-034): a Set that lacks it is reported and still
+    # plays. Only the last ones, or every index after a missing track would be another's.
+    optional: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -210,16 +214,20 @@ def _tracks(path: Path, entries: Sequence[dict[str, Any]]) -> tuple[TrackSpec, .
             name=str(entry["name"]),
             role=str(entry.get("role", "")),
             instrument=str(entry.get("instrument", "")),
-            armed=_armed(path, entry),
+            armed=_flag(path, entry, "armed"),
             pitches=_pitches(path, entry),
             volume=_level(path, entry, "volume", 0.0, 1.0),
             pan=_level(path, entry, "pan", -1.0, 1.0),
             sends=_sends(path, entry),
             palm_mute_below=_palm(path, entry),
+            optional=_flag(path, entry, "optional") or False,
         )
         for entry in entries
     )
     _contiguous(path, "track", [track.index for track in tracks])
+    needed = max((track.index for track in tracks if not track.optional), default=-1)
+    if any(track.optional and track.index < needed for track in tracks):
+        raise SessionSpecError(f"{path}: an optional track must come after every other track")
 
     names = [track.name for track in tracks]
     if any(not name.strip() for name in names):
@@ -265,14 +273,14 @@ def _palm(path: Path, entry: dict[str, Any]) -> int | None:
     return value
 
 
-def _armed(path: Path, entry: dict[str, Any]) -> bool | None:
+def _flag(path: Path, entry: dict[str, Any], key: str) -> bool | None:
     """`true`, `false` or absent. A quoted `"false"` is refused: it is truthy in Python."""
-    if "armed" not in entry:
+    if key not in entry:
         return None
-    value = entry["armed"]
+    value = entry[key]
     if not isinstance(value, bool):
         raise SessionSpecError(
-            f"{path}: track {entry.get('index')} armed must be true or false, got {value!r}"
+            f"{path}: track {entry.get('index')} {key} must be true or false, got {value!r}"
         )
     return value
 
@@ -365,9 +373,8 @@ def diff_session(spec: SessionSpec, observed: ObservedSet) -> tuple[Divergence, 
         if track.index >= len(observed.track_names):
             found.append(
                 Divergence(
-                    "missing_track",
-                    f"track {track.index} ({track.name}) does not exist; "
-                    f"it wants {track.instrument!r}",
+                    "missing_optional_track" if track.optional else "missing_track",
+                    f"track {track.index} ({track.name}) does not exist; it wants {_wanted(track)}",
                     False,
                     track=track.index,
                 )
@@ -418,7 +425,7 @@ def diff_session(spec: SessionSpec, observed: ObservedSet) -> tuple[Divergence, 
                 Divergence(
                     "no_instrument",
                     f"track {track.index} ({track.name}) carries no device, so it will be "
-                    f"silent; it wants {track.instrument!r}",
+                    f"silent; it wants {_wanted(track)}",
                     False,
                     track=track.index,
                 )
@@ -448,6 +455,15 @@ def diff_session(spec: SessionSpec, observed: ObservedSet) -> tuple[Divergence, 
             )
         )
     return tuple(found)
+
+
+def _wanted(track: TrackSpec) -> str:
+    return repr(track.instrument) if track.instrument else "any instrument"
+
+
+def in_the_way(divergences: Sequence[Divergence]) -> tuple[Divergence, ...]:
+    """The ones the band cannot play over: all but an optional track the Set does not have."""
+    return tuple(d for d in divergences if d.kind != "missing_optional_track")
 
 
 def _carries(devices: Sequence[str], instrument: str) -> bool:
@@ -582,6 +598,11 @@ def fix_step(divergence: Divergence) -> str:
             return (
                 "open the Set, add a MIDI track at that position, name it as above,"
                 " and load the preset named above onto it"
+            )
+        case "missing_optional_track":
+            return (
+                "nothing, to go on without it; or in Live: Create -> Insert MIDI Track, move it"
+                " after the band's other tracks, name it as above and load its sound"
             )
         case "no_instrument":
             return (

@@ -37,6 +37,7 @@ from garagem.daw import (
     apply_session,
     diff_session,
     ensure_clip,
+    in_the_way,
     load_session,
     normalised,
     observe,
@@ -88,7 +89,7 @@ def test_the_open_set_matches_the_session_spec(live_daw: AbletonOSCAdapter) -> N
     """If this fails, the message says what to do in Live. Fix it there, not here."""
     left = apply_session(live_daw, SPEC)
     assert left == (), f"\n{render_divergences(left)}"
-    assert diff_session(SPEC, observe(live_daw)) == ()
+    assert in_the_way(diff_session(SPEC, observe(live_daw))) == ()
 
 
 def test_the_bridge_writes_em_c_g_d_across_four_bars(live_daw: AbletonOSCAdapter) -> None:

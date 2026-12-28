@@ -175,6 +175,7 @@ def test_every_field_of_a_song_can_be_said_from_the_screen(tmp_path: Path) -> No
         "seed": 99,
         "bpm": 144.0,
         "style": "like a train",
+        "facet": "",
         "notes": "no organ",
         "bass": "held",
     }
@@ -415,6 +416,46 @@ def test_a_deleted_song_is_out_of_the_file_and_undo_brings_it_back(tmp_path: Pat
     assert [title for title, _ in concert(tmp_path)] == ["One", "Two"]
     assert "composed" in studio.screen()
     assert studio.execute("undo") == "nothing to take back"
+
+
+def test_new_goes_round_the_bands_facets_and_takes_one_by_name(tmp_path: Path) -> None:
+    studio = a_studio(tmp_path)
+    typed(studio, "new arena", "new arena", "new arena", "new arena")
+    facets = [song.facet for song in load_spec(tmp_path / "setlists" / "t.toml").songs[2:]]
+    assert sorted(facets) == ["", "anthem", "slow-burn", "sprint"]
+
+    said = studio.execute('new riff-stops velvet "the sea at night"')
+    song = load_spec(tmp_path / "setlists" / "t.toml").songs[-1]
+    assert (song.style, song.facet, song.notes) == ("riff-stops", "velvet", "the sea at night")
+    assert "riff-stops/velvet" in said and "leather jacket" in said
+    assert "riff-stops/velvet" in studio.screen()
+
+
+def test_another_facet_brings_its_own_tempo_and_keeps_what_the_person_chose(
+    tmp_path: Path,
+) -> None:
+    studio = a_studio(tmp_path)
+    typed(studio, 'new riff-stops classic "rain"', 'title 3 "Rain"', "key 3 D minor")
+    before = load_spec(tmp_path / "setlists" / "t.toml").songs[2]
+    assert "changed" in studio.execute("facet 3 velvet")
+    after = load_spec(tmp_path / "setlists" / "t.toml").songs[2]
+    assert (after.title, after.key, after.notes) == ("Rain", 2, "rain")
+    assert before.bpm is not None and after.bpm is not None and after.bpm <= 97 < before.bpm
+    assert "already is" in studio.execute("facet 3 velvet")
+    assert "there are classic, velvet" in studio.execute("facet 3 loud")
+    assert "no facets" in studio.execute("facet 1 velvet")
+    studio.execute("style 3 arena")
+    assert load_spec(tmp_path / "setlists" / "t.toml").songs[2].facet == ""
+
+
+def test_a_song_in_a_facet_is_composed_with_it_and_stays_composed(tmp_path: Path) -> None:
+    studio = a_studio(tmp_path)
+    typed(studio, "new desert dusk", "compose 3")
+    song = load_setlist(studio.bake).songs[-1]
+    assert (song.style, song.facet) == ("desert", "dusk") and song.takes
+    assert "composed" in studio.execute("sheet 3")
+    assert "written as asked" in studio.execute("compose 3")
+    assert "delivered" in studio.execute("redo 3 chorus")
 
 
 def test_a_concert_keeps_at_least_one_song(tmp_path: Path) -> None:

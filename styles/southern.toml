@@ -20,3 +20,99 @@ held and yearning, sung on long notes over the same driving bass.
 [players]
 hat = "ride"
 guitar = "ringing"
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song this band writes (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "garage"
+summary = "the first record: young, scruffy, in a hurry to get somewhere worse"
+feels = ["straight8", "shuffle"]
+scales = ["mixolydian", "minor"]
+bpm = [140, 168]
+direction = """
+Four boys from the south in a rented room, before anybody told them to open wide. Short,
+rough, twitching songs with dirt under the nails. The guitar jangles and scratches in quick
+figures, neither chords nor a riff but something between. The bass is restless and high up
+the neck, chasing the kick. The drums skip and tumble and leave the beat hanging now and
+then. The melody yelps: it starts in the wrong place, crams too many notes into a bar and
+slides off the end of the line. The chorus comes quickly, does its business and goes. It is
+loose by feel and never by accident: when they all land together, they land exactly.
+"""
+
+[facets.charts.major]
+verse = [["1", "1", "b7", "4"], ["1", "4", "1", "5"]]
+chorus = [["4", "b7", "1", "1"], ["b7", "4", "1", "5"]]
+bridge = [["6m", "4", "6m", "5"], ["2m", "4", "b7", "b7"]]
+
+[facets.charts.minor]
+verse = [["1m", "b7", "4", "1m"], ["1m", "1m", "4", "b3"]]
+chorus = [["b3", "b7", "4", "1m"], ["b6", "b3", "b7", "4"]]
+bridge = [["4", "4", "b6", "b7"], ["b6", "b6", "b3", "b7"]]
+
+[facets.players]
+guitar = "clipped"
+
+[[facets.forms]]
+top = ["intro", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["bridge", "chorus"], ["solo"]]
+end = ["verse", "chorus", "outro"]
+
+[[facets]]
+name = "wide"
+summary = "a slow, echoing figure and a chorus big enough to stand in"
+feels = ["straight16", "halftime"]
+scales = ["major"]
+bpm = [92, 116]
+direction = """
+A stadium at dusk. One high guitar figure of three or four notes, chiming and repeating like
+an echo, runs through nearly the whole song while the chords change underneath it, so the
+same notes keep meaning something new. The bass holds long roots and lets the space do the
+work. The drums begin on toms and kick with hardly a hat, and open up only when the chorus
+does. The verse melody is hoarse and confiding, in short lines with long breaths. The
+chorus is one simple cry on long notes, high in the range, repeated until it is not about the
+words. Build by adding light and not by adding notes; keep one more step in reserve for the
+last chorus.
+"""
+
+[facets.charts.major]
+verse = [["1", "1", "4", "4"], ["1", "3m", "4", "4"]]
+prechorus = [["6m", "6m", "4", "5"]]
+chorus = [["1", "3m", "4", "4"], ["6m", "4", "1", "5"]]
+bridge = [["2m", "6m", "4", "4"], ["6m", "5", "4", "4"]]
+
+[[facets.forms]]
+top = ["intro", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["solo", "chorus"], ["bridge", "verse", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "coastal"
+summary = "windows down, major and light, with one cloud in the sky"
+feels = ["straight8", "straight16"]
+scales = ["major", "mixolydian"]
+bpm = [118, 142]
+direction = """
+The easy one, driving somewhere warm with the windows down. Bright, light on its feet and a
+little wistful. The bass has the tune as often as anyone: a rolling, singable line that never
+quite sits on the root for long. The guitars sparkle in small patterns that lock together,
+off the beat, leaving air. The drums skip along on closed hats and a dancing kick. The verse
+melody is relaxed and rhythmic; the chorus is simply glad, a short phrase that repeats and
+changes its last note each time. One chord or one bridge lets the shadow in, so that it is
+a good day being remembered and not a jingle.
+"""
+
+[facets.charts.major]
+verse = [["1", "4", "1", "4"], ["1", "2m", "4", "1"]]
+chorus = [["4", "1", "5", "6m"], ["1", "4", "6m", "5"]]
+bridge = [["6m", "3m", "4", "4m"], ["2m", "2m", "4", "5"]]
+
+[facets.players]
+hat = "closed"
+guitar = "clipped"
+
+[[facets.forms]]
+top = ["intro", "verse", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["solo", "chorus"], ["bridge", "chorus"]]
+end = ["chorus", "outro"]

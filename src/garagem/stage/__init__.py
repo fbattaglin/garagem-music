@@ -8,17 +8,23 @@ controllers (`control/`) and the setlist together, which nothing beneath it is a
 from garagem.stage.roles import (
     OPTIONAL_ROLES,
     ROLE_TO_INSTRUMENT,
+    SYNTH,
     missing_roles,
     palms_of,
     pitches_of,
+    rest_the_other_keys,
+    tracks_for,
     tracks_of,
 )
 
 __all__ = [
     "OPTIONAL_ROLES",
     "ROLE_TO_INSTRUMENT",
+    "SYNTH",
     "missing_roles",
     "palms_of",
     "pitches_of",
+    "rest_the_other_keys",
+    "tracks_for",
     "tracks_of",
 ]

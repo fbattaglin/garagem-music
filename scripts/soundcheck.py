@@ -2,6 +2,7 @@
 
     uv run python scripts/soundcheck.py                  # the whole band, E minor, straight
     uv run python scripts/soundcheck.py --only guitar    # one role; repeat --only for more
+    uv run python scripts/soundcheck.py --synth          # the keys on the SYNTH track (ADR-034)
     uv run python scripts/soundcheck.py --pocket off     # without each player's lean
     uv run python scripts/soundcheck.py --feel shuffle --seed 5
 
@@ -44,7 +45,13 @@ from garagem.daw import (
 )
 from garagem.domain import Feel, Section, SectionScore
 from garagem.engines import play_section
-from garagem.stage import ROLE_TO_INSTRUMENT, palms_of, pitches_of, tracks_of
+from garagem.stage import (
+    ROLE_TO_INSTRUMENT,
+    palms_of,
+    pitches_of,
+    rest_the_other_keys,
+    tracks_of,
+)
 from garagem.theory import parse_chart
 from garagem.transport import render_score
 
@@ -97,9 +104,11 @@ def write(
     *,
     only: frozenset[str],
     pocket: bool,
+    synth: bool = False,
 ) -> None:
     """Every scene's clips, looping. A role left out of `only` gets an empty clip: silence."""
-    tracks = tracks_of(spec)
+    tracks = tracks_of(spec, synth=synth)
+    rest_the_other_keys(daw, spec, tracks)
     keep = {ROLE_TO_INSTRUMENT[role] for role in only} if only else set(tracks)
     for scene, score in enumerate(played):
         rendered = render_score(
@@ -148,6 +157,11 @@ def main(ask: Callable[[str], str] = input) -> int:
         help="play only this role; repeat for more. The rest of the band is silent.",
     )
     parser.add_argument(
+        "--synth",
+        action="store_true",
+        help="the keyboard part on the SYNTH track instead of the organ (ADR-034)",
+    )
+    parser.add_argument(
         "--pocket",
         choices=("on", "off"),
         default="on",
@@ -175,16 +189,26 @@ def main(ask: Callable[[str], str] = input) -> int:
         if any(divergence.kind in BLOCKING for divergence in divergences):
             sys.stderr.write(render_divergences(divergences))
             return 1
+        if args.synth and any(d.kind == "missing_optional_track" for d in divergences):
+            sys.stderr.write(render_divergences(divergences))
+            return 1
         if divergences:
             sys.stderr.write("Not yet what session.toml says, which is fine while choosing:\n")
             sys.stderr.write(render_divergences(divergences))
 
         played = scores(spec, Feel(args.feel), args.seed)
-        write(daw, spec, played, only=frozenset(args.only), pocket=args.pocket == "on")
+        write(
+            daw,
+            spec,
+            played,
+            only=frozenset(args.only),
+            pocket=args.pocket == "on",
+            synth=args.synth,
+        )
         sys.stderr.write(
             f"Looping at {spec.tempo_bpm:g} BPM, {args.feel}, pocket {args.pocket}. Swap a "
             "preset in Live while it plays: click the track's name, find the sound in the "
-            "browser on the left, and drag it onto the track.\n"
+            "browser on the left, and double-click it.\n"
         )
         started = True
         conduct(daw, ask)

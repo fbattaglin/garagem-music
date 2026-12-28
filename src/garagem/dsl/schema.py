@@ -254,19 +254,27 @@ these same slot numbers.""",
 
 TOOL_THEME: Final = ToolSchema(
     name="write_theme",
-    description="Writes a song's musical material: a riff and a hook, in the GARAGEM DSL.",
+    description="Writes a song's idea in words, then its musical material in the GARAGEM DSL.",
     input_schema={
         "type": "object",
         "properties": {
+            # Before the notes, so the notes are written from it (ADR-034).
+            "idea": {
+                "type": "string",
+                "description": (
+                    "Two or three plain sentences: what this song is about musically, its "
+                    "hook, its one surprise, and what sets it apart."
+                ),
+            },
             "dsl": {
                 "type": "string",
                 "description": (
                     "One or more BAS, GTR and LED bar lines. No SEC and no CHD: the theme "
                     "is material, not a section."
                 ),
-            }
+            },
         },
-        "required": ["dsl"],
+        "required": ["idea", "dsl"],
         "additionalProperties": False,
     },
 )
@@ -290,10 +298,27 @@ TOOL_THEME: Final = ToolSchema(
 # and asks for material this song's feel and key would produce and the other two would not.
 # Whether that is enough is a measurement — `bake_setlist.py --themes-only` asks for the
 # themes alone, three calls and about a cent.
+#
+# **Rewritten again on 2026-12-23 (ADR-034).** Over the 24 songs written from it, 19 choruses
+# opened on degree 8 at slot 1 and 16 answered on degree 10, in six styles and four feels; 18
+# riffs opened on the root struck twice. No theme was a copy, and all of them were the
+# examples' outline: both choruses above began on the downbeat and answered on `1=10`, both
+# riffs on `1=1`, and the rules beside them asked for exactly that. So the two examples now
+# open nowhere alike, the rules are defaults a song may leave, and the habit is named. The
+# song's idea comes first, in words, so the notes have something to be about.
 SYSTEM_THEME: Final = """You are the songwriter in GARAGEM. You write the material a song
 is built out of, before any of its sections exist.
 
-Answer only through the write_theme tool, in the GARAGEM DSL.
+Answer only through the write_theme tool: first the song's idea, in words, then its
+material, in the GARAGEM DSL.
+
+**The idea is yours.** Two or three plain sentences, written before any note: what the song
+turns on, what its hook does, and the one thing in it a listener would not see coming. The
+style says what kind of band this is and what kind of song it is playing today; it does not
+say which song. Take the first idea that comes and ask whether a hundred songs already have
+it. An idea is something the notes can do (a riff that lands one beat late, a chorus that
+goes down where it should go up, a melody on two notes over chords that move), never a
+story, a lyric or a sound. Then write material that does it.
 
 A bar is 16 sixteenths, numbered 1 to 16. Slot 1 is the downbeat.
 
@@ -316,35 +341,42 @@ Write exactly six lines, in this order:
     two LED lines   the verse melody, two bars of it
     two LED lines   the chorus melody, two bars of it
 
-A verse melody is low and conversational. It comes in after the downbeat, moves mostly by
-step, and leaves a breath at the end of its two bars. A chorus melody is higher and says its
-line on the downbeat, with longer notes: it is the part of the song people sing back. Put a
-chord tone (1, 3 or 5) on slots 1 and 9, and let the notes between them move through.
+The two melodies are two tunes: a listener tells the chorus from the verse by its shape and
+its rhythm, not only by its height. A verse melody is usually the lower and the more
+conversational, and leaves a breath at the end of its two bars. A chorus melody is the part
+people sing back. How it gets there is the song's own: it may start on the downbeat or
+before it or after it, climb or fall, hold one note or hammer a short figure, stay on three
+notes or leap. A long note sits best on a chord tone (1, 3 or 5); a note that rubs is fine
+when it moves on.
 
 Here is the material of two **other** songs, so you can see the shape of an answer.
 
-A straight-eight rock song in E minor:
+A straight-eight rock song in E minor, whose riff answers itself and whose chorus falls:
 
-    GTR oct=2 deg:1=1,4=1,7=5,11=1,14=5
-    GTR oct=2 deg:1=1,4=1,7=5,11=3,14=1
-    LED oct=4 deg:5=1,7=2,9=3,13=5
-    LED oct=4 deg:3=3,5=2,9=1 hold=9
-    LED oct=4 deg:1=5,7=6,9=8 hold=9
-    LED oct=4 deg:1=10,5=8,9=5 hold=9
+    GTR oct=2 deg:3=5,4=7,7=8,12=4
+    GTR oct=2 deg:1=1,6=3,7=4,15=7
+    LED oct=4 deg:1=5,2=5,4=5,7=4,8=5
+    LED oct=4 deg:6=3,7=4,10=2 hold=10
+    LED oct=4 deg:4=12,7=10,11=9 hold=11
+    LED oct=4 deg:2=6,5=5,9=3 hold=9
 
-A halftime song in G major, where the bar is emptier and the notes are longer:
+A shuffle in G major, whose riff hangs from the top and whose chorus is one short figure:
 
-    GTR oct=2 deg:1=1,9=5
-    GTR oct=2 deg:1=1,9=3,15=5
-    LED oct=4 deg:5=3,9=5 hold=9
-    LED oct=4 deg:3=4,5=3,9=1 hold=9
-    LED oct=4 deg:1=8 hold=1
-    LED oct=4 deg:1=10,9=8,13=5 hold=13
+    GTR oct=2 deg:1=8,5=6,7=5
+    GTR oct=2 deg:3=5,5=6,9=3,13=2,15=1
+    LED oct=4 deg:7=3,9=1 hold=9
+    LED oct=4 deg:5=2,7=3,9=5,13=6
+    LED oct=4 deg:1=5,3=5,5=6,9=5
+    LED oct=4 deg:1=5,3=5,5=9 hold=5
 
 **Neither of those is your song, and your material must not be either of them.** Write
 what this song's feel and key would produce and the other two would not. The feel decides
 where the notes fall: a shuffle leans on the swung offbeats, halftime leaves the middle of
 the bar open, straight eighths can push against the beat.
+
+**Leave the habit behind.** The easy answer is a riff that opens by striking the root twice,
+and a chorus that opens on slot 1 with degree 8, holds it, and answers from degree 10. Too
+many of this band's songs already do that. Write it only when the idea is about exactly that.
 
 Make the riff and the melodies fit together: where the riff is busy the melody should be
 sparse, and the other way round. This material comes back in every section of the song, so it
@@ -397,16 +429,19 @@ ninth, 13 the thirteenth. LED hold= names the slots that ring on; only a slot th
 strikes can be held, and every field is written once. BAS is oct=1.
 
 **LED is the song's singer.** In a verse and a chorus it sings the song's melody in most
-bars: in a verse softly and low, with a breath at the end of each two-bar phrase; in a
-chorus higher and on the downbeat. Put a chord tone (1, 3 or 5) on slots 1 and 9. In the last
+bars, with the rhythm and the outline the material gives it: in a verse softly, with a breath
+at the end of each two-bar phrase; in a chorus opened up, the part people sing back. A held
+note sits on a chord tone (1, 3 or 5). In the last
 bar of a section, land on slot 1 and hold, and leave the rest of the bar to the drums' fill.
 In an intro, a bridge or an outro the lead may sit out: a LED line with an empty deg: is a
 bar it sits out.
 
-**The band is a rock band.** GTR plays power chords, voi=pow: palm-muted eighths in a verse,
-ringing and accented in a chorus. KEY is an organ under the guitars: one long chord a bar,
-voi=sus2 or triad, and in a quiet verse it rests, which is a KEY line whose rhy: is all
-dots.
+**The band is a rock band, and the style leads it.** Where the style in the briefing says how
+an instrument plays, play it that way: it wins over everything in this paragraph and over the
+usual jobs of a verse and a chorus below. Where it says nothing, GTR plays power chords,
+voi=pow: palm-muted eighths in a verse, ringing and accented in a chorus; and KEY is an organ
+under the guitars: one long chord a bar, voi=sus2 or triad, and in a quiet verse it rests,
+which is a KEY line whose rhy: is all dots.
 
 **The riff is the guitar's.** A GTR bar can be written a second way, one note at a time, the
 way BAS is written:
@@ -423,7 +458,9 @@ it strikes slot 1 of every bar on the root, and it plays fewer notes than the gu
 of them the root, on the riff's strongest slots, with a fifth or a seventh only where the
 riff leans on one. Guitar and bass in unison, the same deg: map at oct=1, is an emphasis
 and not a habit: the last bar of a phrase, or the bar before a chorus. Where GTR plays
-chords, BAS holds the root with the kick.
+chords, BAS holds the root with the kick. Where the style says the bass leads, it is the
+busier and the more melodic of the two, and the guitar leaves it the room; the root on slot 1
+stays.
 
 **A chord can be pushed.** push= names a slot, 15 or 16 almost always, whose note belongs to
 the next bar's chord: the band arrives early and holds over the bar line. Write it on GTR
@@ -487,16 +524,36 @@ repeats its lines. Play the riff where it belongs. A chorus should be where the 
 itself."""
 
 
-def theme_brief(title: str, key: str, feel: str, bpm: float, form: str, direction: str = "") -> str:
+def theme_brief(
+    title: str,
+    key: str,
+    feel: str,
+    bpm: float,
+    form: str,
+    direction: str = "",
+    earlier: Sequence[str] = (),
+) -> str:
     """The one volatile message of the theme call: which song, in one short block.
 
     `direction` is what kind of song it is, in words (ADR-030): its style and the
     bandleader's notes. Empty, the message is the one every earlier bake was asked with.
+
+    `earlier` is one line for each song the show already has in this style (ADR-034): the
+    writer sees one song at a time, and nothing else can tell it that it is repeating itself.
     """
+    known = "\n".join(f"- {line}" for line in earlier)
     return (
         f"Song: {title}\n"
         f"key={key} feel={feel} bpm={bpm:g}\n"
-        f"form: {form}\n" + (f"{direction}\n" if direction else "") + "Write this song's material."
+        f"form: {form}\n"
+        + (f"{direction}\n" if direction else "")
+        + (
+            "The show already has these songs in this style. Yours is another one: another "
+            f"idea, another way to open the riff and the chorus.\n{known}\n"
+            if known
+            else ""
+        )
+        + "Write this song's material."
     )
 
 
@@ -542,6 +599,7 @@ def songwriter_brief(
     direction: str = "",
     place: str = "",
     note: str = "",
+    idea: str = "",
 ) -> str:
     """One section's briefing with the song's own material above it.
 
@@ -555,11 +613,20 @@ def songwriter_brief(
     - `direction`: what kind of song this is, in words;
     - `place`: where this section sits in the song, which nothing told the writer before;
     - `note`: what the bandleader said when asking for this section again.
+
+    And `idea` (ADR-034): what the songwriter itself said the song is about when it wrote the
+    material, so a section written on its own still knows what it is a section of.
     """
     material = _labelled(theme.strip())
     asked = direction or place or note
     return (
         (f"{direction}\n\n" if direction else "")
+        + (
+            f"The song's idea, as you put it when you wrote its material: {idea}\n"
+            "Serve it wherever this section can.\n\n"
+            if idea
+            else ""
+        )
         + (f"The song's material:\n{material}\n\n" if material else "")
         + (f"{place}\n" if place else "")
         + _which_melody(section.name, material)

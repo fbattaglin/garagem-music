@@ -37,6 +37,7 @@ from garagem.daw import (
     AbletonOSCAdapter,
     UdpOscTransport,
     diff_session,
+    in_the_way,
     load_session,
     observe,
     render_divergences,
@@ -145,7 +146,7 @@ def performance() -> Iterator[Run]:
         daw.warm()
         daw.stop_playing()
 
-        divergences = diff_session(SPEC, observe(daw))
+        divergences = in_the_way(diff_session(SPEC, observe(daw)))
         assert divergences == (), f"\n{render_divergences(divergences)}"
 
         brief = SongBrief(

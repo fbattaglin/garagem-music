@@ -223,8 +223,9 @@ def test_a_bake_finds_its_concert_whoever_wrote_it(tmp_path: Path) -> None:
 # ----------------------------------------------------------------------------- styles
 
 
-def test_the_six_styles_load_and_each_can_start_a_song() -> None:
-    assert set(STYLES) == {"arena", "desert", "duo", "interlock", "riff-stops", "southern"}
+def test_the_seven_styles_load_and_each_can_start_a_song() -> None:
+    rock = {"arena", "desert", "duo", "interlock", "riff-stops", "southern"}
+    assert set(STYLES) == rock | {"groove"}
     for style in STYLES.values():
         song = sketch(style, "Untitled 1", 3)
         assert song.feel in style.feels and song.scale in style.scales
@@ -238,12 +239,14 @@ def test_a_sketch_is_the_same_song_for_the_same_seed() -> None:
     assert {sketch(style, "x", seed).key for seed in range(40)} != {sketch(style, "x", 5).key}
 
 
-def test_a_direction_describes_the_writing_and_names_no_band() -> None:
-    """The reference is for the person choosing. The songwriter is told what the band does."""
+def test_a_direction_describes_the_writing_and_the_band_is_named_beside_it() -> None:
+    """ADR-034: the songwriter is told whose manner it is, and that a tune is never theirs."""
     for style in STYLES.values():
+        assert style.reference not in style.direction
         told = direction_for(sketch(style, "x", 1), STYLES)
         assert told.startswith("Style: ")
-        assert style.reference not in told
+        assert f"The band to think of: {style.reference}." in told
+        assert "Never a riff, a melody or a song they, or anybody, already has." in told
 
 
 def test_words_of_ones_own_reach_the_songwriter_as_they_were_written() -> None:

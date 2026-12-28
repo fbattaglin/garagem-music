@@ -36,13 +36,23 @@ from garagem.setlist.setlist import (
     served,
     spec_beside,
 )
-from garagem.setlist.style import Style, direction_for, load_styles, sketch
+from garagem.setlist.style import (
+    CLASSIC,
+    Facet,
+    Style,
+    direction_for,
+    facet_for,
+    load_styles,
+    sketch,
+)
 
 __all__ = [
+    "CLASSIC",
     "FORMAT",
     "Critique",
     "CritiqueNote",
     "CritiqueVerdict",
+    "Facet",
     "Missed",
     "Setlist",
     "SetlistError",
@@ -63,6 +73,7 @@ __all__ = [
     "digest",
     "direction_for",
     "drifted",
+    "facet_for",
     "header_of",
     "lifted_for",
     "lineup",

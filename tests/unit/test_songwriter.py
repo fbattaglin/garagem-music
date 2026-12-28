@@ -8,12 +8,19 @@ a second ask for the material, and a section asked for again with a note.
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import AsyncIterator
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
+import pytest
+
 from garagem.agents import songwriter, structural
 from garagem.agents.songwriter import (
+    REMEMBERED,
+    Material,
+    Planned,
     compose_song,
     floor_answers,
     floor_sections,
@@ -21,13 +28,26 @@ from garagem.agents.songwriter import (
     plan_song,
     planned_from,
     redo,
+    remembered,
     section_message,
     theme_asked_twice,
     theme_fields,
 )
-from garagem.dsl import place_in, songwriter_brief, theme_brief
-from garagem.dsl.schema import NOT_THE_EXAMPLE
-from garagem.llm import BakedProvider, LLMProvider, Request, StreamEvent, load_catalog
+from garagem.dsl import parse_bar_line, place_in, songwriter_brief, theme_brief
+from garagem.dsl.lines import LeadLine, RiffLine
+from garagem.dsl.schema import NOT_THE_EXAMPLE, SYSTEM_THEME
+from garagem.llm import (
+    BakedProvider,
+    LLMProvider,
+    Request,
+    StopReason,
+    StreamDone,
+    StreamEvent,
+    ToolInputDelta,
+    ToolUseStart,
+    Usage,
+    load_catalog,
+)
 from garagem.setlist import Song, SongSpec, TakeStatus, load_styles
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -137,16 +157,95 @@ def test_material_the_notation_cannot_read_is_asked_for_once_more() -> None:
                 yield event
 
     provider = BadThenGood(BakedProvider({}))
-    theme, why, twice = asyncio.run(theme_asked_twice(guarded(provider), MODEL, PLANNED))
-    assert (theme, why, twice) == (good, "", True)
+    material = asyncio.run(theme_asked_twice(guarded(provider), MODEL, PLANNED))
+    assert material == Material(theme=good, twice=True)
     assert len(provider.asked) == 2
 
 
 def test_material_that_arrives_is_not_asked_for_twice() -> None:
     provider = Counting(BakedProvider(floor_answers([PLANNED], songwriter=True)))
-    _, _, twice = asyncio.run(theme_asked_twice(guarded(provider), MODEL, PLANNED))
-    assert not twice
+    assert not asyncio.run(theme_asked_twice(guarded(provider), MODEL, PLANNED)).twice
     assert len(provider.asked) == 1
+
+
+# ------------------------------------------------------- the idea, and what came before
+
+IDEA = "The riff lands a beat late, and the chorus goes down where it should go up."
+
+
+class WithAnIdea(Counting):
+    """The players' answers, with an idea in front of the material and cut into fragments."""
+
+    def __init__(self, song: Planned, cut: int = 7) -> None:
+        super().__init__(BakedProvider({}))
+        self._theme = theme_brief(**theme_fields(song))
+        self._answers = floor_answers([song], songwriter=True) | floor_answers(
+            [replace(song, idea=IDEA)], songwriter=True
+        )
+        self._cut = cut
+
+    async def stream(self, request: Request) -> AsyncIterator[StreamEvent]:
+        message = request.messages[-1].content
+        self.asked.append(message)
+        answer = {"dsl": self._answers[message]}
+        if message == self._theme:
+            answer = {"idea": f"  {IDEA}\n", **answer}
+        text = json.dumps(answer)
+        assert request.tool is not None
+        yield ToolUseStart(id="t", name=request.tool.name)
+        for at in range(0, len(text), self._cut):
+            yield ToolInputDelta(fragment=text[at : at + self._cut])
+        yield StreamDone(stop=StopReason.TOOL_USE, usage=Usage())
+
+
+@pytest.mark.parametrize("cut", [1, 7, 100_000])
+def test_the_songs_idea_is_kept_and_reaches_every_section(cut: int) -> None:
+    provider = WithAnIdea(PLANNED, cut)
+    said: list[str] = []
+    song = asyncio.run(compose_song(guarded(provider), MODEL, PLANNED, said.append))
+    assert song.idea == IDEA
+    assert song.theme and not song.missed
+    assert all(IDEA in message for message in provider.asked[1:])
+    assert any(IDEA in line for line in said)
+
+
+def test_a_section_asked_for_again_is_told_the_songs_idea() -> None:
+    song, _ = composed()
+    again = planned_from(song.model_copy(update={"idea": IDEA}), PLANNED.direction)
+    assert IDEA in section_message(again, again.asked[0], song.theme)
+    # And a song written before ideas were asked for is asked as it was.
+    before = planned_from(song, PLANNED.direction)
+    assert "idea" not in section_message(before, before.asked[0], song.theme)
+
+
+def test_the_songwriter_is_told_what_the_style_already_has_and_only_that() -> None:
+    song, _ = composed()
+    song = song.model_copy(update={"idea": IDEA})
+    lines = remembered([song], "southern", "Another")
+    assert len(lines) == 1
+    assert IDEA in lines[0] and "The riff opens deg:" in lines[0]
+    assert remembered([song], "arena", "Another") == ()
+    assert remembered([song], "southern", song.title) == (), "a song written again is not its own"
+    assert remembered([song], "", "Another") == ()
+    assert len(remembered([song] * 20, "southern", "Another")) == REMEMBERED
+
+    told = theme_brief(**theme_fields(replace(PLANNED, earlier=lines)))
+    assert lines[0] in told and told.endswith("Write this song's material.")
+
+
+def test_the_material_prompts_own_examples_do_not_open_the_way_songs_kept_opening() -> None:
+    """19 choruses of 24 opened on degree 8 at slot 1, as the old examples taught (ADR-034)."""
+    shown = [
+        parse_bar_line(line.strip())
+        for line in SYSTEM_THEME.splitlines()
+        if line.startswith("    GTR") or line.startswith("    LED")
+    ]
+    assert len(shown) == 12
+    for example in (shown[:6], shown[6:]):
+        riff, chorus = example[0], example[4]
+        assert isinstance(riff, RiffLine) and isinstance(chorus, LeadLine)
+        assert riff.degrees[0] != (0, 1)
+        assert chorus.degrees[0] != (0, 8)
 
 
 # ------------------------------------------------------------- one section, again

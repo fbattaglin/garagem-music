@@ -107,6 +107,9 @@ class SongSpec(BaseModel):
     # What kind of song (ADR-030): a style in `styles/`, or words of the person's own. It is
     # the songwriter's to read; the players do not change with it yet.
     style: str = ""
+    # Which kind of song the style's band is writing (ADR-034): a facet of `style`, or "" for
+    # its classic, which is what every song was before there were facets.
+    facet: str = ""
     # Anything else the songwriter should know, in the person's words.
     notes: str = ""
     # How the band plays its bass (ADR-033 stage C), chosen by ear in the studio: "" stops
@@ -332,9 +335,13 @@ class Song(BaseModel):
     # written with in hand (ADR-026). Optional, so `FORMAT` stays 1 and every bake made
     # before the songwriter existed still loads. Empty means nobody asked for one.
     theme: str = ""
+    # What the songwriter said the song is about before it wrote a note (ADR-034). Empty for
+    # every song written before it was asked.
+    idea: str = ""
     # What the songwriter was told when it wrote this (ADR-030). Stored so a spec that has
     # since changed its mind can be told from one that has not (`composed_as`).
     style: str = ""
+    facet: str = ""
     notes: str = ""
     takes: tuple[Take, ...] = ()
     missed: tuple[Missed, ...] = ()
@@ -422,6 +429,7 @@ def composed_as(asked: SongSpec, song: Song, set_bpm: float) -> bool:
         and asked.seed == song.seed
         and (set_bpm if asked.bpm is None else asked.bpm) == song.bpm
         and asked.style == song.style
+        and asked.facet == song.facet
         and asked.notes == song.notes
     )
 

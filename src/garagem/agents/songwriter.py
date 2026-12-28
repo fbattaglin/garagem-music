@@ -15,12 +15,15 @@ path. Here nothing is sounding, and asking again is what a person would do.
 from __future__ import annotations
 
 import asyncio
+import json
 import sys
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Final, TypedDict
+
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from garagem.agents.section import (
     BAKE_MAX_TOKENS,
@@ -40,8 +43,7 @@ from garagem.dsl import (
     theme_brief,
 )
 from garagem.dsl.errors import DslError
-from garagem.dsl.fragments import StringField
-from garagem.dsl.lines import BassLine
+from garagem.dsl.lines import BassLine, LeadLine, RiffLine
 from garagem.dsl.schema import KIND_NOTES
 from garagem.engines import Ending, completed, play_section
 from garagem.llm import (
@@ -133,6 +135,10 @@ class Planned:
     # What kind of song it is, in the words the songwriter is given (ADR-030): the style's
     # direction and the bandleader's notes. Empty for a song that names neither.
     direction: str = ""
+    # What the songwriter said the song is about (ADR-034), once it has said it.
+    idea: str = ""
+    # The songs the show already has in this style, a line each (`remembered`).
+    earlier: tuple[str, ...] = ()
 
 
 def worth_writing(section: Section) -> bool:
@@ -152,7 +158,8 @@ def worth_writing(section: Section) -> bool:
 
 
 def plan_song(song: SongSpec, bpm: float, styles: Mapping[str, Style] | None = None) -> Planned:
-    style = (styles or {}).get(song.style)
+    named = (styles or {}).get(song.style)
+    style = None if named is None else named.as_facet(song.facet)
     form, endings = (
         arranged(song, bpm)
         if style is None
@@ -165,6 +172,46 @@ def plan_song(song: SongSpec, bpm: float, styles: Mapping[str, Style] | None = N
         askable(form, worth_writing),
         direction_for(song, dict(styles or {})),
     )
+
+
+# How many songs of the same style the songwriter is reminded of: the latest ones.
+REMEMBERED: Final = 6
+
+
+def remembered(songs: Iterable[Song], style: str, title: str) -> tuple[str, ...]:
+    """A line for each song already written in `style`, but `title`: its idea and how it opens.
+
+    The songwriter is asked about one song at a time and never sees another, which is how 19
+    choruses of 24 came to open on the same note (ADR-034). The openings are given as the
+    notation says them, because that is the one thing it must not write again.
+    """
+    if not style:
+        return ()
+    lines = [
+        f'"{song.title}": {song.idea + " " if song.idea else ""}{opens}'
+        for song in songs
+        if song.style == style and song.title != title and (opens := _openings(song.theme))
+    ]
+    return tuple(lines[-REMEMBERED:])
+
+
+def _openings(theme: str) -> str:
+    """How the riff and the chorus of a six-line theme begin; "" for any other shape."""
+    lines = theme.splitlines()
+    if len(lines) != THEME_LINES:
+        return ""
+    return f"The riff opens deg:{_first_notes(lines[0])}, the chorus deg:{_first_notes(lines[4])}."
+
+
+def _first_notes(line: str) -> str:
+    parsed = parse_bar_line(line)
+    degrees = parsed.degrees if isinstance(parsed, BassLine | LeadLine | RiffLine) else ()
+    return ",".join(f"{slot + 1}={degree}" for slot, degree in (degrees or ())[:OPENING_NOTES])
+
+
+# The lines `SYSTEM_THEME` asks for, and how many notes of one are its opening.
+THEME_LINES: Final = 6
+OPENING_NOTES: Final = 3
 
 
 def plan(spec: SetlistSpec, bpm: float, styles: Mapping[str, Style] | None = None) -> list[Planned]:
@@ -186,9 +233,11 @@ def planned_from(song: Song, direction: str = "") -> Planned:
         seed=song.seed,
         bpm=song.bpm,
         style=song.style,
+        facet=song.facet,
         notes=song.notes,
     )
-    return Planned(spec, song.form, song.endings, askable(song.form, worth_writing), direction)
+    asked = askable(song.form, worth_writing)
+    return Planned(spec, song.form, song.endings, asked, direction, idea=song.idea)
 
 
 def place_of(song: Planned, index: int) -> str:
@@ -209,6 +258,7 @@ def section_message(song: Planned, index: int, theme: str, note: str = "") -> st
         direction=song.direction,
         place=place_of(song, index),
         note=note,
+        idea=song.idea,
     )
 
 
@@ -260,6 +310,7 @@ class ThemeFields(TypedDict):
     bpm: float
     form: str
     direction: str
+    earlier: tuple[str, ...]
 
 
 def theme_fields(song: Planned) -> ThemeFields:
@@ -271,6 +322,7 @@ def theme_fields(song: Planned) -> ThemeFields:
         "bpm": song.form[0].bpm,
         "form": " ".join(section.name for section in song.form),
         "direction": song.direction,
+        "earlier": song.earlier,
     }
 
 
@@ -341,8 +393,33 @@ def estimate(
 # ---------------------------------------------------------------------------- one section
 
 
-async def theme_shot(provider: LLMProvider, model: ModelSpec, song: Planned) -> tuple[str, str]:
-    """One call for the song's material (ADR-026). `(theme, why it is empty)`.
+# Two or three sentences, with room to spare. It is pasted into every section's question.
+IDEA_CHARS: Final = 700
+
+
+@dataclass(frozen=True, slots=True)
+class Material:
+    """What the theme call came back with: the song's idea and its six lines, or why not."""
+
+    theme: str = ""
+    idea: str = ""
+    # Why the theme is empty. "" when it is not.
+    why: str = ""
+    twice: bool = False
+
+
+class _ThemeAnswer(BaseModel):
+    """The tool's input as it arrives. The idea is asked for and never required: a song with
+    notes and no words is a song."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    idea: str = ""
+    dsl: str
+
+
+async def theme_shot(provider: LLMProvider, model: ModelSpec, song: Planned) -> Material:
+    """One call for the song's idea and material (ADR-026, ADR-034).
 
     A song without a theme still bakes: its sections are written with nothing above the
     briefing, the floor plays its lead, and the music degrades rather than stopping — P2,
@@ -358,47 +435,52 @@ async def theme_shot(provider: LLMProvider, model: ModelSpec, song: Planned) -> 
     fix (`phase-6-findings.md` §7).
     """
     request = theme_request_for(model, **theme_fields(song))
-    decoder = StringField()
+    fragments: list[str] = []
 
     async def drain() -> None:
         async for event in provider.stream(request):
             if event.type == "tool_input_delta":
-                decoder.feed(event.fragment)
+                fragments.append(event.fragment)
 
     try:
         await asyncio.wait_for(drain(), timeout=request.deadline_s)
     except TimeoutError:
-        return "", f"deadline_missed after {request.deadline_s:.0f}s"
-    except (ProviderError, DslError, CircuitOpenError, BudgetError) as error:
-        return "", f"{type(error).__name__}: {str(error)[:120]}"
+        return Material(why=f"deadline_missed after {request.deadline_s:.0f}s")
+    except (ProviderError, CircuitOpenError, BudgetError) as error:
+        return Material(why=f"{type(error).__name__}: {str(error)[:120]}")
 
-    lines = [line.strip() for line in decoder.value().splitlines() if line.strip()]
+    if not fragments:
+        return Material(why="the model wrote nothing")
+    try:
+        # Whole, not decoded as it arrives: offline nothing waits for the first line.
+        answer = _ThemeAnswer.model_validate(json.loads("".join(fragments)))
+    except (ValueError, ValidationError) as error:
+        return Material(why=f"unreadable answer: {str(error)[:120]}")
+    idea = " ".join(answer.idea.split())[:IDEA_CHARS]
+    lines = [line.strip() for line in answer.dsl.splitlines() if line.strip()]
     if not lines:
-        return "", "the model wrote nothing"
+        return Material(idea=idea, why="the model wrote nothing")
     for line in lines:
         try:
             parse_bar_line(line)
         except DslError as error:
-            return "", str(error)[:160]
-    return "\n".join(lines), ""
+            return Material(idea=idea, why=str(error)[:160])
+    return Material("\n".join(lines), idea)
 
 
-async def theme_asked_twice(
-    provider: LLMProvider, model: ModelSpec, song: Planned
-) -> tuple[str, str, bool]:
+async def theme_asked_twice(provider: LLMProvider, model: ModelSpec, song: Planned) -> Material:
     """The song's material, asked for once more if the first answer could not be used.
 
-    `(theme, why it is empty, whether it was asked twice)`. The show's bake lost "Low
+    The show's bake lost "Low
     Ceiling"'s theme to one line the parser refused, and its seven sections were then written
     with nothing in hand (`phase-8-findings.md` §6). A section was already asked for twice;
     the material every section is written from was not. A budget or a breaker refusal is
     still the system saying stop, and is not asked again.
     """
-    theme, why = await theme_shot(provider, model, song)
-    if theme or why.split(":", 1)[0] in NOT_RETRYABLE:
-        return theme, why, False
-    theme, why = await theme_shot(provider, model, song)
-    return theme, why, True
+    first = await theme_shot(provider, model, song)
+    if first.theme or first.why.split(":", 1)[0] in NOT_RETRYABLE:
+        return first
+    return replace(await theme_shot(provider, model, song), twice=True)
 
 
 async def shoot(
@@ -531,9 +613,13 @@ async def compose_song(
     missed: list[Missed] = []
     theme = ""
     if songwriter:
-        theme, why, twice = await theme_asked_twice(provider, model, song)
-        told = f"{len(theme.splitlines())} bar lines" if theme else f"missed: {why}"
-        emit(f"  {label} theme   {told}{' (asked twice)' if twice else ''}\n")
+        written = await theme_asked_twice(provider, model, song)
+        theme = written.theme
+        song = replace(song, idea=written.idea)
+        told = f"{len(theme.splitlines())} bar lines" if theme else f"missed: {written.why}"
+        emit(f"  {label} theme   {told}{' (asked twice)' if written.twice else ''}\n")
+        if written.idea:
+            emit(f"  the idea: {written.idea}\n")
     for index in song.asked:
         section = song.form[index]
         outcome, retried = await asked_twice(
@@ -563,7 +649,9 @@ async def compose_song(
         form=song.form,
         endings=song.endings,
         theme=theme,
+        idea=song.idea,
         style=song.spec.style,
+        facet=song.spec.facet,
         notes=song.spec.notes,
         takes=tuple(takes),
         missed=tuple(missed),
@@ -687,7 +775,7 @@ def guarded(inner: LLMProvider, catalog: list[ModelSpec], cap_usd: Decimal) -> G
 
 async def themes(
     provider: LLMProvider, model: ModelSpec, planned: list[Planned]
-) -> list[tuple[Planned, tuple[str, str]]]:
+) -> list[tuple[Planned, Material]]:
     """Every song's material, on **one** event loop.
 
     One loop, not one per song: the adapter's HTTP client binds to the loop it was first

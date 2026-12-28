@@ -216,8 +216,16 @@ MINOR_THIRD: Final = 3
 # is C minor, `4` is F major. Counted from the major scale whatever the song's own, so the
 # same word is the same chord in every style file, and a chord from outside the key (the
 # flat six and flat seven of a major-key rock chorus, the major four of a minor verse) is
-# written the way a chord inside it is.
-CHORD_NAME: Final = re.compile(r"^(b?)([1-7])(m?)$")
+# written the way a chord inside it is. A seventh is written after it (ADR-034): `1m7`,
+# `4maj7`, and `57`, the five with a flat seventh.
+CHORD_NAME: Final = re.compile(r"^(b?)([1-7])(m7|maj7|m|7|)$")
+CHORD_QUALITIES: Final[dict[str, Quality]] = {
+    "": Quality.MAJOR,
+    "m": Quality.MINOR,
+    "7": Quality.DOM7,
+    "m7": Quality.MIN7,
+    "maj7": Quality.MAJ7,
+}
 MAJOR_STEPS: Final = (0, 2, 4, 5, 7, 9, 11)
 
 # How much bigger the last chorus is than the others: one step of `dyn`, a little more
@@ -287,11 +295,11 @@ def chord_named(key: int, name: str) -> Chord:
     if match is None:
         raise TheoryError(
             f"{name!r} is not a chord a chart can name: a degree 1 to 7, a b before it "
-            "for flat, an m after it for minor, as in b7 or 6m"
+            "for flat, an m after it for minor, as in b7 or 6m, and then a 7 or a maj7"
         )
-    flat, degree, minor = match.groups()
+    flat, degree, quality = match.groups()
     root = key + MAJOR_STEPS[int(degree) - 1] - (1 if flat else 0)
-    return Chord(root=root % PITCH_CLASSES, quality=Quality.MINOR if minor else Quality.MAJOR)
+    return Chord(root=root % PITCH_CLASSES, quality=CHORD_QUALITIES[quality])
 
 
 def _following(last: str, run: int, rng: Random) -> str:

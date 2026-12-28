@@ -20,3 +20,100 @@ repeats.
 [players]
 ghosts = false
 sits_out = ["KEY", "GT2"]
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song these bands write (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "stomp"
+summary = "one riff, marched slowly until the whole street is walking with it"
+feels = ["straight8"]
+scales = ["minor"]
+bpm = [100, 124]
+direction = """
+A slow march for two people and a crowd. There is one riff, of very few notes, and it is
+played like a fact: it states itself alone, then the drum joins on nothing but the beat, then
+both of them hit it as hard as they can. The song is made of who is playing and how hard,
+never of new parts. The kick is a foot on a wooden floor. The snare may stay away for a whole
+verse. The bass is the riff's own shadow an octave down. The verse melody follows the riff's
+rhythm or talks straight across it. The chorus may have no words at all: just the riff, let
+loose, with crashes. The organ rests in every bar. Resist every temptation to add something.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "1m", "1m"], ["1m", "1m", "b6", "5"]]
+chorus = [["1m", "1m", "b6", "5"], ["1m", "b3", "b6", "5"]]
+bridge = [["b3", "4", "b3", "4"], ["4", "4", "5", "5"]]
+
+[[facets.forms]]
+top = ["riff", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo"], ["riff", "verse", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "sprint"
+summary = "two people falling down the stairs in tune"
+feels = ["straight8"]
+scales = ["major", "minor"]
+bpm = [168, 190]
+direction = """
+Garage punk at full tilt: three or four chords, thrashed, and a tune a child could shout. No
+riff to speak of, the chords are the riff, changed fast and struck hard, with one rhythm the
+guitar never lets go of. The drums bash the beat with a crash held open and simply do not
+stop until they all stop. It is joyful and slightly out of control. The melody is short,
+repeated and a little rude, starting high. Verse and chorus are nearly the same thing at two
+levels of shouting. The one arrangement idea is silence: the guitar drops out, or the drums
+do, for exactly long enough to notice. The organ rests in every bar.
+"""
+
+[facets.charts.major]
+verse = [["1", "4", "1", "4"], ["1", "b7", "4", "1"]]
+chorus = [["4", "5", "1", "1"], ["1", "b3", "4", "1"]]
+bridge = [["6m", "6m", "4", "5"], ["b7", "4", "b7", "5"]]
+
+[facets.charts.minor]
+verse = [["1m", "b7", "1m", "b7"], ["1m", "b3", "4", "4"]]
+chorus = [["b3", "b7", "1m", "4"], ["b6", "b3", "b7", "1m"]]
+bridge = [["b6", "b6", "b7", "b7"], ["4", "4", "5", "5"]]
+
+[[facets.forms]]
+top = ["intro", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["bridge", "chorus"], ["verse", "verse", "chorus"], ["solo", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "juke"
+summary = "blues with a dance floor: fuzzy, swinging, an organ in the corner"
+reference = "The Black Keys"
+feels = ["shuffle", "straight16"]
+scales = ["dorian", "mixolydian"]
+bpm = [88, 124]
+direction = """
+Blues rock that has been listening to old soul records. It swings and it is meant for
+dancing: a fat, simple beat with the snare a hair of a personality, ghost notes chattering
+between the backbeats, and a riff that is half guitar lick and half hand-clap. The guitar
+calls and something answers it: the organ, the bass, or a silence. This is the one time these
+bands let the organ in, short warm chords off the beat and not a carpet. The bass has a line
+of its own, round and repeating. The verse melody is bluesy and sly, leaning on the notes
+between major and minor. The chorus is a hook a room can sing after hearing it once.
+"""
+
+[facets.charts.minor]
+verse = [["1m7", "1m7", "1m7", "4"], ["1m7", "b3", "4", "1m7"]]
+chorus = [["4", "1m7", "b7", "1m7"], ["b3", "4", "1m7", "1m7"]]
+bridge = [["b6", "b6", "57", "57"], ["4", "4", "b3", "57"]]
+
+[facets.charts.major]
+verse = [["17", "17", "17", "47"], ["17", "b7", "4", "17"]]
+chorus = [["47", "17", "57", "17"], ["b3", "4", "17", "17"]]
+bridge = [["6m", "6m", "47", "57"], ["47", "47", "57", "57"]]
+
+[facets.players]
+ghosts = true
+sits_out = ["GT2"]
+
+[[facets.forms]]
+top = ["riff", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo", "chorus"], ["bridge", "verse", "chorus"]]
+end = ["chorus", "outro"]

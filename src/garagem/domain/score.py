@@ -120,6 +120,9 @@ class Players(BaseModel):
     ghosts: bool = True
     # The floor guitarist's figure, a name from `engines.guitar.FIGURES`. "" is its chords.
     guitar: str = ""
+    # What the keyboard player sits at (ADR-034). The notes are the same part either way: it is
+    # which of the Set's tracks they are sent to.
+    keys: Literal["organ", "synth"] = "organ"
     # Who is not in this band: they play nothing, whoever wrote them a part.
     sits_out: tuple[Instrument, ...] = ()
 

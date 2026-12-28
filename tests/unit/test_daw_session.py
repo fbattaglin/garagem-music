@@ -84,9 +84,10 @@ def test_the_shipped_session_file_loads() -> None:
     """The real file, not a fixture: a spec nobody can load is worse than none."""
     spec = load_session(SHIPPED)
 
-    names = ["DRUMS", "BASS", "GTR", "GTR 2", "KEYS", "LEAD"]
+    names = ["DRUMS", "BASS", "GTR", "GTR 2", "KEYS", "LEAD", "SYNTH"]
     assert [track.name for track in spec.tracks] == names
     assert spec.quantization is Quantization.BAR
+    assert [track.name for track in spec.tracks if track.optional] == ["SYNTH"]
     assert spec.tempo_bpm == 132.0
     assert len(spec.scenes) >= 2
 

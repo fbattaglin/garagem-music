@@ -83,6 +83,7 @@ from garagem.setlist import (
     TakeStatus,
     load_setlist,
     load_spec,
+    load_styles,
     save_setlist,
 )
 
@@ -111,6 +112,7 @@ __all__ = [
 ROOT = Path(__file__).resolve().parents[1]
 SESSION = ROOT / "session.toml"
 CATALOG = ROOT / "config" / "models.toml"
+STYLES = ROOT / "styles"
 
 DEFAULT_CAP_USD: Final = Decimal("1.00")
 
@@ -204,7 +206,8 @@ def main() -> int:
 
     bpm = load_session(SESSION).tempo_bpm
     model = composer(catalog)
-    planned = plan(spec, bpm)
+    # Until 2026-12-23 a bake left the styles out: a spec that named one was baked without it.
+    planned = plan(spec, bpm, load_styles(STYLES))
     calls = sum(len(song.asked) for song in planned)
     sections = sum(len(song.form) for song in planned)
     minutes = sum(s.total_seconds() for song in planned for s in song.form) / 60
@@ -223,6 +226,9 @@ def main() -> int:
             f"{len(song.asked)} to ask\n"
         )
     themes = len(planned) if songwriter else 0
+    if args.themes_only:
+        # Only the material is asked for, so only the material is counted and estimated.
+        calls = 0
     sys.stderr.write(
         f"{len(planned)} songs, {minutes:.1f} minutes, {sections} sections: "
         f"{calls + themes} calls to {model.id}"
@@ -277,9 +283,11 @@ def main_themes(provider: LLMProvider, model: ModelSpec, planned: list[Planned])
     eighteen times over. Three calls cost about a cent; the bake that follows costs thirty.
     """
     written = asyncio.run(themes(provider, model, planned))
-    for number, (song, (theme, why)) in enumerate(written, 1):
+    for number, (song, material) in enumerate(written, 1):
         sys.stderr.write(f"\n{number}. {song.spec.title} ({song.spec.feel}):\n")
-        sys.stderr.write(f"{theme or f'  missed: {why}'}\n")
+        if material.idea:
+            sys.stderr.write(f"{material.idea}\n")
+        sys.stderr.write(f"{material.theme or f'  missed: {material.why}'}\n")
     spent = provider.governor.snapshot() if isinstance(provider, GuardedProvider) else None
     if spent is not None:
         sys.stderr.write(f"\nno file written; spent ${spent.spent_usd:.4f}\n")

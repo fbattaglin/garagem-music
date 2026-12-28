@@ -218,9 +218,7 @@ def test_a_missing_rhythm_is_refused() -> None:
 
 
 def test_a_degree_outside_one_to_seven_is_refused() -> None:
-    from pydantic import ValidationError
-
-    with pytest.raises(ValidationError):
+    with pytest.raises(LineError, match=r"outside 1\.\.7"):
         parse_bar_line("BAS deg=9 oct=2 rhy:x...............")
 
 

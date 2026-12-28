@@ -1,6 +1,37 @@
 # Roadmap status
 
-**Current phase: 12 — whose is it** ([ADR-033](ADR-033-whose-is-it.md)), opened on 2026-11-21
+**Phase 13 — the faces of a band — closed on 2026-12-23**
+([ADR-034](ADR-034-the-faces-of-a-band.md)), on *"Achei tudo bom por enquanto."* Each style
+writes the several kinds of song its band does, the songwriter starts from an idea of its own,
+and a modern style joins the six. **Open: Phase 12, on its stage D.**
+
+Since the close, to 2026-12-28 (`phase-13-findings.md` §5 to §7): a bass bar opening on the
+octave no longer ends the studio, and the song that did it has been written; the lead is
+**GB Vintage Strat Lead Clean**, by ear; 17 songs carry an idea, in all seven styles, six of
+them approved.
+
+Carried out of Phase 13, none blocking: whether `groove` recalls its bands and whether the synth
+covers the melody, asked and not answered; KEY writes chords, so the synth has no line of its
+own; choruses that now open off the downbeat, 13 of 17.
+
+## Phase 13 exit criteria
+
+- [x] **A. The songwriter has the idea.** Six songs' material asked for on 2026-12-23 ($0.23):
+      no chorus opens the way 19 of 24 did (`phase-13-findings.md` §2). Heard the same day in
+      the two songs below: *"Os chorus estao suficientemente catchy."*
+- [x] **B, C. A style has facets.** 18 beside the six classics. `riff-stops` velvet and crooner
+      heard on 2026-12-23: *"As musicas tem uma mesma personalidade mas tem estilos diferentes,
+      assim como deve ser. Gostei bastante de ambas músicas também."*
+- [x] **D. `groove`, and a SYNTH track.** Built on 2026-12-23: the style with three facets
+      (`psych`, `dance`, `pop-soul`), the track, optional, and `interlock` neon on it. The sound
+      chosen by Fabiano: *"Vamos manter o Gentle Sixty com o Phaser Flanger."* Two songs composed
+      and heard the same day, psych ("Untitled 6") and dance ("Momma said No", approved for the
+      show): *"Achei tudo bom por enquanto."* Whether it recalls the bands behind it he did not
+      say (`phase-13-findings.md` §4).
+- [x] **Nothing regresses**: suite, `ruff`, `mypy` clean on 2026-12-23, and again on 2026-12-28
+      at 3773 passed, 27 skipped. `pytest -m live` not run.
+
+**Phase 12 — whose is it** ([ADR-033](ADR-033-whose-is-it.md)), opened on 2026-11-21
 after it was explained in sound: *"Sim, faz sentido."* 93% of every song's bars are the
 songwriter's, but the end of almost every section is a rule's: it writes its own fill in 159
 sections of 161 and the band plays one of five in 160 (`phase-12-findings.md` §1). The floor
@@ -27,8 +58,8 @@ One rule at a time, each heard on and off in a song already composed, verdict qu
 - [ ] **D. The producer's round.** Cap and rule agreed 2026-12-06 (*"aprovado"*), written in
       ADR-033 §4 before the first call: $0.60 a song at most; three approved songs heard before
       and after, kept in two of three or switched off. Built (`critique N`, `listen N before`,
-      `keep N`, `back N`), run in `--fake` only: **the API credit ran out on 2026-12-05** and
-      must be topped up first (§6).
+      `keep N`, `back N`), run in `--fake` only. The API credit that ran out on 2026-12-05 (§6)
+      is back, and songs have been composed since; **the trial has not been run.**
 - [ ] **Nothing regresses**: suite, `ruff`, `mypy` clean.
 
 **Phase 11 — songs with an identity — closed on 2026-11-21**

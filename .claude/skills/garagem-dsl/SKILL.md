@@ -69,10 +69,15 @@ model can be asked for pitches.
   beside it — writing both is refused.
 - `deg=` and `deg:` are different line forms, told apart by the separator. A lead has no
   `deg=` form: `LED ... deg=5` is refused by name.
-- Degrees are 1..7 of the *bar's chord*. A slot outside 1..16, a degree outside 1..7, a
+- In a `deg:` map degrees are 1..14 of the *bar's chord*: 8 is its root an octave up. The
+  frozen whole-bar `deg=` stops at 7. A slot outside 1..16, a degree outside its range, a
   pair that is not `slot=degree`, and a slot given two degrees are each refused by name.
 - **Truncation is measured against the four**, not the five: a section whose lead rests
   has no `LED` line, and that is complete, not cut off.
+- **A line that cannot be read is a `LineError`, never pydantic's own error**: the callers catch
+  the first and lose that line; the second ended a paid song (`phase-13-findings.md` §5).
+- **There is no synth in the notation** (ADR-034). `KEY` is the keyboard player's part, and the
+  style says which track plays it.
 - `LEAD` is last in the emission order, so nothing written before ADR-026 moves.
 
 ## Invariants the validator enforces

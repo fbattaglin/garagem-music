@@ -20,3 +20,106 @@ notes and many of them; the chorus opens up with longer notes.
 [players]
 hat = "closed"
 guitar = "clipped"
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song this band writes (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "velvet"
+summary = "slow, heavy and unhurried, a leather jacket at half speed"
+feels = ["straight8", "straight16"]
+scales = ["minor"]
+bpm = [80, 96]
+direction = """
+Slow, dark and sure of itself: heavy rock that learned its manners from hip-hop and R&B. The
+riff is a big, lazy, bending line with more air than notes, and it knows how good it is. The
+beat is the kind that makes heads nod: a deep kick, a dry backbeat like a handclap, hats kept
+small, the same two bars trusted for the whole song. Bass and guitar move as one thing and
+then leave the floor empty for the voice. The verse melody is close to the microphone, quick
+clusters of notes and then a long wait. The chorus does not speed up or crowd in; it gets
+wider, with a high backing-vocal sort of line answering the low one. Never fill a hole just
+because it is there.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "1m", "1m"], ["1m", "1m", "b6", "5m"]]
+prechorus = [["4m", "4m", "b6", "5"]]
+chorus = [["4m", "1m", "b6", "5m"], ["1m", "b3", "4", "b6"]]
+bridge = [["b6", "b6", "4m", "5"], ["b2", "b2", "1m", "1m"]]
+
+[facets.players]
+hat = "closed"
+ghosts = false
+
+[[facets.forms]]
+top = ["riff", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["solo", "chorus"], ["bridge", "verse", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "noir"
+summary = "a black-and-white film: surf guitars, tom-tom drums, a threat in the corner"
+feels = ["straight8", "shuffle"]
+scales = ["minor"]
+bpm = [104, 126]
+direction = """
+Midnight at a seaside town out of season. The guitar plays a twanging, winding low line, half
+surf and half spaghetti western, in single notes with a wide leap in it. The drums roll and
+gallop under it instead of keeping square time: a busy kick, few hats, the snare used for
+drama. The bass creeps, often by semitone. The organ is a fairground in the distance, a
+chord here and there that sours the air. The verse melody tells a story in an undertone,
+circling a few dark notes. The chorus swells like a wave and lands on the chord nobody
+wanted. A section may stop dead, wait, and go on more quietly than before.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "b2", "1m"], ["1m", "4m", "1m", "5"]]
+chorus = [["4m", "b7", "b3", "5"], ["b6", "5", "1m", "1m"]]
+bridge = [["b2", "1m", "b2", "5"], ["b6", "b2", "5", "5"]]
+solo = [["1m", "b7", "b6", "5"], ["1m", "4m", "5", "1m"]]
+
+[facets.players]
+guitar = "clipped"
+
+[[facets.forms]]
+top = ["riff", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo", "verse", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "crooner"
+summary = "a slow ballad under a chandelier, rich chords and a voice in no hurry"
+feels = ["straight8", "shuffle"]
+scales = ["major", "minor"]
+bpm = [70, 92]
+direction = """
+The band in dinner jackets: a lounge ballad with a crooked smile. The keys carry the song,
+with full, coloured chords that change position inside the bar, and the bass is melodic and
+high-minded, a second singer more than a foundation. The guitar only decorates: a phrase at
+the end of a line, one note left hanging, whole sections of silence. The drums are brushed in
+spirit, sparse and loose, with no wall of crashes anywhere. The melody is the star: long,
+winding sentences that wander across the bar line, talk for a while and then land on a note
+the chord makes beautiful. The chorus is not a lift in volume but the line the whole verse
+was walking towards. It may end without ever getting loud.
+"""
+
+[facets.charts.major]
+verse = [["1maj7", "3m7", "4maj7", "4m"], ["1maj7", "6m7", "2m7", "57"]]
+chorus = [["4maj7", "4m", "1maj7", "6m7"], ["2m7", "57", "3m7", "6m7"]]
+bridge = [["b6maj7", "b3", "4m", "57"], ["6m7", "3m7", "4maj7", "57"]]
+
+[facets.charts.minor]
+verse = [["1m7", "4m7", "b7", "b3maj7"], ["1m7", "b6maj7", "4m7", "57"]]
+chorus = [["b6maj7", "57", "1m7", "1m7"], ["4m7", "b7", "b3maj7", "57"]]
+bridge = [["b6maj7", "b3maj7", "4m7", "57"], ["b2maj7", "1m7", "b2maj7", "57"]]
+
+[facets.players]
+ghosts = false
+guitar = "ringing"
+sits_out = ["GT2"]
+
+[[facets.forms]]
+top = ["intro", "verse", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["bridge", "chorus"], ["solo", "verse", "chorus"]]
+end = ["chorus", "outro"]

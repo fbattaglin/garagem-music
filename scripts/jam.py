@@ -100,6 +100,7 @@ from garagem.daw import (
     DawUnavailableError,
     OscSettings,
     diff_session,
+    in_the_way,
     load_session,
     observe,
     render_divergences,
@@ -144,6 +145,8 @@ from garagem.stage import (  # noqa: F401 — re-exported for the tests and the 
     missing_roles,
     palms_of,
     pitches_of,
+    rest_the_other_keys,
+    tracks_for,
     tracks_of,
 )
 from garagem.stage.band import (  # noqa: F401 — re-exported for the tests
@@ -511,7 +514,6 @@ def main() -> int:
             sys.stderr.write(f"{exc}\n")
             return 1
 
-    tracks = tracks_of(spec)
     missing = missing_roles(spec)
     if missing:
         sys.stderr.write(f"{args.session.name} has no track for {missing}. Nothing to play on.\n")
@@ -539,11 +541,14 @@ def main() -> int:
             sys.stderr.write(f"{exc}\n")
             return 1
 
-        divergences = diff_session(spec, observe(daw, spec))
+        divergences = in_the_way(diff_session(spec, observe(daw, spec)))
         if divergences:
             sys.stderr.write(render_divergences(divergences))
             sys.stderr.write("Run scripts/bootstrap_set.py before playing.\n")
             return 1
+
+        tracks = tracks_of(spec) if song is None else tracks_for(spec, song, daw)
+        rest_the_other_keys(daw, spec, tracks)
 
         sys.stderr.write(render_form(form, endings))
         if controller is not None and controls is not None and cues is not None:

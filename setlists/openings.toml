@@ -1,0 +1,69 @@
+# One song in each style, for its material alone (ADR-034, stage A): does the songwriter still
+# open every chorus on the same note? Only ever asked with `--themes-only`, which writes no file:
+#
+#     uv run python scripts/bake_setlist.py setlists/openings.toml --themes-only        # estimate
+#     uv run python scripts/bake_setlist.py setlists/openings.toml --themes-only --yes  # pays
+#
+# Six styles, their classics, so what changed is the question and not the kind of song.
+
+name = "openings"
+
+[[song]]
+title = "Opening 1"
+key = 4
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 901
+bpm = 138
+style = "arena"
+
+[[song]]
+title = "Opening 2"
+key = 7
+scale = "minor"
+feel = "halftime"
+seconds = 200
+seed = 902
+bpm = 118
+style = "desert"
+
+[[song]]
+title = "Opening 3"
+key = 9
+scale = "minor"
+feel = "straight8"
+seconds = 200
+seed = 903
+bpm = 124
+style = "duo"
+
+[[song]]
+title = "Opening 4"
+key = 2
+scale = "major"
+feel = "straight16"
+seconds = 200
+seed = 904
+bpm = 148
+style = "interlock"
+
+[[song]]
+title = "Opening 5"
+key = 6
+scale = "minor"
+feel = "straight16"
+seconds = 200
+seed = 905
+bpm = 156
+style = "riff-stops"
+
+[[song]]
+title = "Opening 6"
+key = 0
+scale = "major"
+feel = "straight8"
+seconds = 200
+seed = 906
+bpm = 126
+style = "southern"

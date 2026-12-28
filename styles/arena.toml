@@ -49,3 +49,95 @@ bridge = [["b3", "4", "b6", "b7"], ["6m", "4", "b7", "5"]]
 top = ["riff", "verse", "prechorus", "chorus"]
 rounds = [["verse", "prechorus", "chorus"], ["solo"], ["verse", "prechorus", "chorus"], ["bridge"]]
 end = ["break", "chorus", "outro"]
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song this band writes (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "anthem"
+summary = "wide open and major, climbing all the way to its last chorus"
+feels = ["straight8"]
+scales = ["major"]
+bpm = [126, 146]
+direction = """
+The big-hearted side of an arena rock band: open, major, a little bruised, always moving
+forward. It is lifted by hope and not by jokes, so it never bounces and never sounds like a
+nursery rhyme. Guitars ring from the first bar; the figure that carries the song is a chiming
+one, high strings against a moving bass, and not a low riff. The drums drive from underneath
+and add something every time a section comes back, so no two choruses are the same size. The
+verse melody is patient and leaves its thought unfinished; the pre-chorus leans on one
+rising idea; the chorus answers it with the widest interval in the song. The bridge takes the
+floor away and hands it back louder.
+"""
+
+[facets.charts.major]
+verse = [["1", "1", "6m", "4"], ["1", "5", "4", "4"]]
+prechorus = [["2m", "4", "5", "5"], ["6m", "5", "4", "5"]]
+chorus = [["1", "5", "6m", "4"], ["4", "1", "5", "6m"], ["1", "b7", "4", "1"]]
+bridge = [["6m", "4", "1", "5"], ["b6", "b7", "1", "1"]]
+
+[[facets.forms]]
+top = ["intro", "verse", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "chorus", "outro"]
+
+[[facets]]
+name = "sprint"
+summary = "nearly punk: short, furious, and over before it explains itself"
+feels = ["straight8"]
+scales = ["minor"]
+bpm = [160, 176]
+direction = """
+The same band with its teeth showing: hardcore roots, two and a half minutes, nobody
+breathing. The riff is a short, ugly figure that will not stand still, down-picked and
+exact, and the whole band is on it. The drums push the front of the beat, the kick doubling
+under the riff, fills short and violent. The verse melody is barked more than sung: few
+notes, many attacks, its accents fighting the riff's. The chorus does not open wide, it
+hits harder, with one long note torn out of it. Gaps are weapons: a bar where everybody stops
+is louder than any crash. Keep the organ out until the last chorus, if it comes at all.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "b3", "4"], ["1m", "b2", "1m", "b7"]]
+prechorus = [["4", "4", "b6", "b7"]]
+chorus = [["1m", "b6", "b3", "b7"], ["b6", "b7", "1m", "b3"]]
+bridge = [["1m", "1m", "b2", "b2"], ["b6", "b6", "4", "4"]]
+
+[[facets.forms]]
+top = ["riff", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["bridge", "chorus"], ["verse", "prechorus", "chorus"], ["solo", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "slow-burn"
+summary = "almost nobody playing, then everybody at once"
+feels = ["straight8"]
+scales = ["minor", "major"]
+bpm = [76, 96]
+direction = """
+A song that starts with one person in an empty room and ends with the roof off. The first
+verse is a picked guitar figure, one note at a time, and a voice; the bass and the drums
+earn their way in and are missed until they do. Everything is a long crescendo: each section
+adds one thing and says no more than that. The drums, when they come, are slow and huge, with
+space around every stroke. The verse melody is close and plain, almost spoken. The chorus is
+the same thought with the whole band behind it, on long notes. After the loudest moment, go
+back to nearly nothing: the quiet afterwards is part of the song.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "b7", "4", "4"], ["1m", "b6", "b3", "b7"]]
+prechorus = [["b6", "b6", "b7", "b7"]]
+chorus = [["b6", "b3", "b7", "4"], ["1m", "b6", "b3", "b7"]]
+bridge = [["4m", "b6", "1m", "1m"], ["b6", "b7", "4", "4"]]
+
+[facets.charts.major]
+verse = [["1", "3m", "4", "4m"], ["1", "1", "6m", "4"]]
+prechorus = [["2m", "2m", "4", "5"]]
+chorus = [["4", "1", "5", "6m"], ["1", "5", "2m", "4"]]
+bridge = [["6m", "3m", "4", "4"], ["4m", "4m", "1", "5"]]
+
+[[facets.forms]]
+top = ["intro", "verse", "verse", "prechorus", "chorus"]
+rounds = [["verse", "chorus"], ["bridge", "chorus"], ["solo", "verse", "chorus"]]
+end = ["prechorus", "chorus", "outro"]

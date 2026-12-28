@@ -118,3 +118,20 @@ def test_a_wrong_instrument_is_reported_but_does_not_stop_the_check(
     daw = a_set(device_names=devices)
     assert run(daw, monkeypatch) == 0
     assert "wrong_instrument" in capsys.readouterr().err
+
+
+def test_the_synth_is_heard_in_the_organs_place(monkeypatch: pytest.MonkeyPatch) -> None:
+    devices = [(track.instrument or "Drift",) for track in SPEC.tracks]
+    daw = a_set(device_names=devices)
+    index = {track.role: track.index for track in SPEC.tracks}
+    run(daw, monkeypatch)
+    assert run(daw, monkeypatch, "--synth", "--only", "keys") == 0
+    assert daw.read_notes(ClipAddress(track=index["synth"], scene=2)) != ()
+    assert not daw.has_clip(ClipAddress(track=index["keys"], scene=2))
+
+
+def test_the_synth_cannot_be_checked_in_a_set_without_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    names = [track.name for track in SPEC.tracks if not track.optional]
+    daw = a_set(track_names=names, device_names=[("x",)] * len(names))
+    assert run(daw, monkeypatch, "--synth") == 1
+    assert "write_notes" not in daw.calls

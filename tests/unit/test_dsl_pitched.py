@@ -253,6 +253,32 @@ def test_a_degree_may_climb_past_the_octave() -> None:
     assert line.degrees == ((0, 1), (4, 8), (8, 13))
 
 
+def test_a_bass_bar_may_open_on_the_octave() -> None:
+    """The map allowed 8 and the bar's own degree did not, so only a first note crashed."""
+    section = a_section(bars=1, chart=parse_chart("| Em |"))
+    dsl = "BAS oct=1 deg:1=8,5=1"
+    assert bass(dsl).degree == 8
+    notes = realise(parsed_from(dsl, section), 7, straighten=False).part(Instrument.BASS).notes
+    assert notes[0].pitch - notes[1].pitch == 12
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "BAS oct=9 deg:1=1",
+        "BAS deg=0 oct=2 rhy:1",
+        "BAS deg=8 oct=2 rhy:1",
+        "GTR oct=9 deg:1=1",
+        "LED oct=9 deg:1=1",
+    ],
+)
+def test_a_number_out_of_range_refuses_the_line_and_not_the_song(line: str) -> None:
+    with pytest.raises(LineError, match="in '"):
+        parse_bar_line(line)
+    parsed = parsed_from(f"BAS deg=1 oct=1 rhy:1\n{line}", a_section(bars=2))
+    assert [violation.rule for violation in parsed.violations] == ["schema"]
+
+
 def test_fifteen_is_still_outside_the_notation() -> None:
     with pytest.raises(LineError, match=r"outside 1\.\.14"):
         parse_bar_line("LED oct=4 deg:1=15")

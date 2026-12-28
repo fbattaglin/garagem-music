@@ -12,7 +12,8 @@
 # added a fifth, LEAD, so the songwriter has somewhere to put a riff. A Set that still
 # has four plays exactly as it did — the writers map instruments through this file, so a
 # track that is not here never receives a part. ADR-028 adds an optional sixth, the second
-# guitar (role `guitar_double`); a Set without it plays one guitar.
+# guitar (role `guitar_double`); a Set without it plays one guitar. ADR-034 adds SYNTH, marked
+# `optional`: the check warns when the Set lacks it and the band plays without it.
 #
 # `instrument` is checked by name since ADR-028: some device on the track must be called
 # this, or start with it ("Analog Lab" matches Live's "Analog Lab V"). The check used to be only
@@ -124,15 +125,31 @@ sends = [0.62, 0.00]
 index = 5
 name = "LEAD"
 role = "lead"
-# The Strat again, built by the import as a lead (ADR-031 stage F): no palm mute at any
-# velocity, the heavy drive's curve so a held note sings, a brighter speaker than the rhythm
-# guitars'. "GB Warm Electric Lead" is the darker one. Before it, Core Library's
-# "Guitar Electric Clean", which was one clean sample.
-instrument = "GB Vintage Strat Lead"
+# The Strat again, built by the import as a lead: no palm mute at any velocity, hardly any
+# drive and a bright speaker. Fabiano's choice by ear, 2026-12-28 (phase-13-findings §6), over
+# "GB Vintage Strat Lead", the driven one from ADR-031 stage F, and "GB Warm Electric Lead Fuzz".
+instrument = "GB Vintage Strat Lead Clean"
 armed = false
 # In front, with the most room and the only delay (return B).
 volume = 0.78
 sends = [0.70, 0.35]
+
+[[track]]
+index = 6
+name = "SYNTH"
+role = "synth"
+# The keyboard player's other instrument (ADR-034): the same KEY part, sent here instead of to
+# the organ in the styles whose `[players]` say `keys = "synth"`. Optional: in a Set without
+# it those songs play on the organ and `garagem check` says so. The sound is a Drift preset of
+# Live's own with Live's Phaser-Flanger after it, chosen by Fabiano on 2026-12-23 over
+# "80s Tape"; the check sees the preset, not the effect. `scripts/soundcheck.py --synth`
+# compares others.
+optional = true
+instrument = "Gentle Sixty"
+armed = false
+# The fader as he left it after the sound check; the sends as written before it was heard.
+volume = 0.85
+sends = [0.50, 0.15]
 
 # Two scenes minimum: ADR-001 writes into the one that is not playing, so with a single
 # scene there is nowhere safe to write. The other six are ADR-022's layout for cues from the

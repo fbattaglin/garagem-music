@@ -31,9 +31,10 @@ from __future__ import annotations
 import asyncio
 import shlex
 import tempfile
+from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -50,6 +51,7 @@ from garagem.agents.critic import (
     revise,
 )
 from garagem.agents.songwriter import (
+    REMEMBERED,
     Planned,
     compose_song,
     estimate,
@@ -59,6 +61,7 @@ from garagem.agents.songwriter import (
     plan_song,
     planned_from,
     redo,
+    remembered,
     worth_writing,
 )
 from garagem.daw import load_session
@@ -77,6 +80,7 @@ from garagem.llm import (
 )
 from garagem.obs import EventLog
 from garagem.setlist import (
+    CLASSIC,
     Critique,
     CritiqueNote,
     CritiqueVerdict,
@@ -92,6 +96,7 @@ from garagem.setlist import (
     before_round,
     composed_as,
     direction_for,
+    facet_for,
     lifted_for,
     lineup,
     load_setlist,
@@ -114,9 +119,10 @@ BASS: Final[dict[str, str]] = {"held": "held", "short": ""}
 
 # Every word the studio knows, in the order `help` prints them.
 WORDS: Final[tuple[tuple[str, str], ...]] = (
-    ('new <style> ["notes"]', "a new song in a style; `styles` lists them"),
+    ('new <style> [facet] ["notes"]', "a new song in a style; `styles` lists them, facets too"),
     ('title N "name"', "name a song"),
     ("style N <style>", "change its style: a name from `styles`, or your own words in quotes"),
+    ("facet N <facet>", "another kind of song of the same style, at a tempo of its own"),
     ("key N <note> [major|minor]", "change its key: key 2 D minor"),
     ("tempo N <bpm>", "change its tempo"),
     ("feel N <feel>", "straight8, straight16, shuffle or halftime"),
@@ -301,15 +307,16 @@ class Studio:
             f"spent ${self._spent:.2f} of ${self._cap:.2f}{mode}"
         )
         rows = [
-            " #  song                  style       key  feel        bpm  state     written  notes"
+            f"{' #':<4}{'song':<22}{'style':<22}{'key':<5}{'feel':<12}{'bpm':<5}{'state':<10}"
+            f"{'written':<9}notes"
         ]
         for number, asked in enumerate(self._songs, start=1):
             baked = self._baked(asked.title)
             bpm = self._set_bpm if asked.bpm is None else asked.bpm
             rows.append(
-                f"{number:>2}  {asked.title[:20]:<20}  {(asked.style or '-')[:10]:<10}  "
+                f"{number:>2}  {asked.title[:20]:<20}  {_kind_of(asked)[:20]:<20}  "
                 f"{render_key(asked.key, asked.scale):<3}  {asked.feel!s:<10}  {bpm:>3g}  "
-                f"{self.state_of(asked):<8}  {self._written(baked):<7}  {asked.notes[:36]}"
+                f"{self.state_of(asked):<8}  {self._written(baked):<7}  {asked.notes[:26]}"
             )
         if not self._songs:
             rows.append("    no songs yet: new <style>, and `styles` lists the styles")
@@ -358,7 +365,8 @@ class Studio:
         return {
             "new": self._new,
             "title": lambda a: self._edit(a, "title", str, music=False),
-            "style": lambda a: self._edit(a, "style", str),
+            "style": self._style,
+            "facet": self._facet,
             "note": lambda a: self._edit(a, "notes", str),
             "tempo": lambda a: self._edit(a, "bpm", float),
             "length": lambda a: self._edit(a, "seconds", float),
@@ -409,7 +417,8 @@ class Studio:
 
     def _new(self, args: list[str]) -> str:
         if not args or args[0] not in self._styles:
-            return 'new <style> ["notes"]. ' + self._list_styles([])
+            return 'new <style> [facet] ["notes"]. ' + self._list_styles([])
+        style, rest = self._styles[args[0]], args[1:]
         # A song deleted from the concert is still in the bake, so `undo` can bring it back. Its
         # seed would sketch it again, and its title would find what was written for it.
         kept = self._setlist.songs if self._setlist is not None else ()
@@ -420,14 +429,52 @@ class Studio:
         title = next(
             f"Untitled {n}" for n in range(1, len(taken) + 2) if f"Untitled {n}" not in taken
         )
-        song = sketch(self._styles[args[0]], title, seed, " ".join(args[1:]))
+        if rest and rest[0] in style.facet_names:
+            facet, rest = rest[0], rest[1:]
+        else:
+            facet = facet_for(style, self._facets_of(style.name), seed)
+        song = sketch(style, title, seed, " ".join(rest), facet)
         self._commit([*self._songs, song])
-        self._record("song_sketched", title=title, style=song.style, seed=seed)
+        self._record("song_sketched", title=title, style=song.style, facet=song.facet, seed=seed)
         bpm = self._set_bpm if song.bpm is None else song.bpm
         return (
-            f"{len(self._songs)}. {title}: {song.style}, {render_key(song.key, song.scale)}, "
-            f"{song.feel}, {bpm:g} BPM. Change anything, then compose {len(self._songs)}."
+            f"{len(self._songs)}. {title}: {_kind_of(song)}, {render_key(song.key, song.scale)}, "
+            f"{song.feel}, {bpm:g} BPM. {_sentence(style.as_facet(song.facet).summary)} "
+            f"Change anything, then compose {len(self._songs)}."
         )
+
+    def _facets_of(self, style: str) -> Counter[str]:
+        """How many of the concert's songs in `style` are each of its facets."""
+        return Counter(song.facet or CLASSIC for song in self._songs if song.style == style)
+
+    def _style(self, args: list[str]) -> str:
+        at = self._at(args)
+        if len(args) < 2:
+            raise StudioError(f"what should song {at + 1}'s style be?")
+        # A facet is one style's: another style has never heard of it.
+        return self._change(at, {"style": " ".join(args[1:]), "facet": ""})
+
+    def _facet(self, args: list[str]) -> str:
+        """Another facet of the song's style, with its feel, scale and tempo drawn again.
+
+        A facet is a tempo before it is anything else: the slow one at the fast one's tempo is
+        neither. The title, the key, the length and the notes are the person's and stay.
+        """
+        at = self._at(args)
+        old = self._songs[at]
+        style = self._styles.get(old.style)
+        if style is None:
+            raise StudioError(f"song {at + 1} is in no style of `styles`, so it has no facets")
+        if len(args) != 2:
+            raise StudioError(f"facet N <facet>: {old.style} has {', '.join(style.facet_names)}")
+        new = sketch(style, old.title, old.seed, old.notes, args[1])
+        if new.facet == old.facet:
+            return "it already is; nothing changed"
+        said = self._change(
+            at, {"facet": new.facet, "feel": new.feel, "scale": new.scale, "bpm": new.bpm}
+        )
+        key = render_key(old.key, new.scale)
+        return f"{said} Now {_kind_of(new)}, {key}, {new.feel}, {new.bpm:g} BPM."
 
     def _edit(self, args: list[str], field: str, kind: type, *, music: bool = True) -> str:
         at = self._at(args)
@@ -477,16 +524,24 @@ class Studio:
     def _list_styles(self, args: list[str]) -> str:
         if not self._styles:
             return f"no styles in {self._files.styles}"
-        return "styles:\n" + "\n".join(
-            f"  {style.name:<11} {style.summary}"
-            + (f" ({style.reference})" if style.reference else "")
-            for style in self._styles.values()
-        )
+        lines = ["styles, and the kinds of song each one writes:"]
+        for style in self._styles.values():
+            of = f" ({style.reference})" if style.reference else ""
+            lines.append(f"  {style.name}{of}")
+            lines += [
+                f"    {name:<11} {style.as_facet(name).summary}" for name in style.facet_names
+            ]
+        return "\n".join(lines)
 
     # ------------------------------------------------------ when the songwriter writes
 
     def _plan(self, at: int) -> Planned:
-        return plan_song(self._songs[at], self._set_bpm, self._styles)
+        asked = self._songs[at]
+        written = self._setlist.songs if self._setlist is not None else ()
+        return replace(
+            plan_song(asked, self._set_bpm, self._styles),
+            earlier=remembered(written, asked.style, asked.title),
+        )
 
     def _compose(self, args: list[str]) -> str:
         if args[:1] == ["all"]:
@@ -512,12 +567,19 @@ class Studio:
             answers = floor_answers(plans, songwriter=True) if self._fake else {}
 
             async def work(provider: LLMProvider) -> list[Song]:
-                return [
-                    await compose_song(
-                        provider, self._model, song, said.append, label=song.spec.title
+                done: list[Song] = []
+                for song in plans:
+                    if not self._fake:
+                        # What this sitting has just written counts too. The players answer
+                        # by the exact question, and have no habit to be told of.
+                        now = remembered(done, song.spec.style, song.spec.title)
+                        song = replace(song, earlier=(*song.earlier, *now)[-REMEMBERED:])
+                    done.append(
+                        await compose_song(
+                            provider, self._model, song, said.append, label=song.spec.title
+                        )
                     )
-                    for song in plans
-                ]
+                return done
 
             songs = self._paid(answers, work)
             for song in songs:
@@ -919,7 +981,7 @@ class Studio:
         asked = self._songs[at]
         bpm = self._set_bpm if asked.bpm is None else asked.bpm
         lines = [
-            f"{asked.title}: {asked.style or 'no style'}, {render_key(asked.key, asked.scale)}, "
+            f"{asked.title}: {_kind_of(asked, 'no style')}, {render_key(asked.key, asked.scale)}, "
             f"{asked.feel}, {bpm:g} BPM, {self.state_of(asked)}"
         ]
         if asked.notes:
@@ -936,6 +998,8 @@ class Studio:
         lines.append(
             f"form ({clock(baked.total_seconds())}): {' '.join(s.name for s in baked.form)}"
         )
+        if baked.idea:
+            lines.append(f"the idea: {baked.idea}")
         lines.append(
             "material: a riff and two melodies of its own"
             if baked.theme
@@ -1014,6 +1078,15 @@ class Studio:
 
 def _spent_by(provider: GuardedProvider) -> Decimal:
     return provider.governor.snapshot().spent_usd
+
+
+def _kind_of(asked: SongSpec, none: str = "-") -> str:
+    """The song's style, and its facet when it is not the style's classic."""
+    return f"{asked.style or none}{'/' + asked.facet if asked.facet else ''}"
+
+
+def _sentence(words: str) -> str:
+    return f"{words[:1].upper()}{words[1:].rstrip('.')}."
 
 
 def _notes_said(reading: Critique, left: Sequence[str]) -> str:

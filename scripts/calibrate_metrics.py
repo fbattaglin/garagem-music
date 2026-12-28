@@ -55,6 +55,7 @@ from garagem.daw import (
     OscSettings,
     diff_session,
     ensure_clip,
+    in_the_way,
     load_session,
     observe,
     render_divergences,
@@ -577,7 +578,7 @@ def main() -> int:
     try:
         daw.warm()
         daw.stop_playing()
-        divergences = diff_session(spec, observe(daw))
+        divergences = in_the_way(diff_session(spec, observe(daw)))
         if divergences:
             sys.stderr.write(render_divergences(divergences))
             sys.stderr.write("Run scripts/bootstrap_set.py before listening.\n")

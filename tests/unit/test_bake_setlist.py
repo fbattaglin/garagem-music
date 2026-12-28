@@ -292,10 +292,10 @@ def test_a_theme_the_notation_cannot_read_is_dropped_rather_than_pasted_into_eve
     song = PLANNED[0]
     nonsense = {theme_brief(**bake.theme_fields(song)): "LED oct=4 deg:99=5\nBAS wat"}
     provider = guarded(BakedProvider(nonsense, name="fake"))
-    theme, why = asyncio.run(bake.theme_shot(provider, MODEL, song))
-    assert theme == ""
+    material = asyncio.run(bake.theme_shot(provider, MODEL, song))
+    assert material.theme == ""
     # And it says why: a fallback that cannot name its reason cannot be fixed.
-    assert "99" in why
+    assert "99" in material.why
 
 
 def test_a_song_with_no_theme_still_bakes_its_sections() -> None:
@@ -389,3 +389,14 @@ def test_a_fake_bake_keeps_the_name_of_the_setlist_it_stands_in_for() -> None:
     """`--fake` writes `<name>.fake.json` and exists to rehearse the real thing's playback, so
     it is the same setlist. Taking the stem would have called it `songwriter.fake`."""
     assert bake._named_after(Path("setlists/songwriter.fake.json"), "songwriter") == "songwriter"
+
+
+def test_asking_for_the_material_alone_is_estimated_as_the_material_alone(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("sys.argv", ["bake_setlist.py", "setlists/openings.toml", "--themes-only"])
+    monkeypatch.chdir(ROOT)
+    assert bake.main() == 0
+    said = capsys.readouterr().err
+    expected, _ = bake.estimate(bake.composer(CATALOG), 0, songwriter=True, songs=6)
+    assert "6 calls" in said and f"expected ~${expected:.2f}" in said and "nothing sent" in said

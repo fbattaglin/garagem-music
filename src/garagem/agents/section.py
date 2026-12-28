@@ -23,6 +23,7 @@ This module only decides *which model*, *how long* and *how many tokens*.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Final
 
 from garagem.domain import Section
@@ -145,6 +146,7 @@ def theme_request_for(
     bpm: float,
     form: str,
     direction: str = "",
+    earlier: Sequence[str] = (),
     deadline_s: float = BAKE_DEADLINE_S,
 ) -> Request:
     """One call for one song's material, before any of its sections (ADR-026).
@@ -158,7 +160,13 @@ def theme_request_for(
             Message(
                 role=Role.USER,
                 content=theme_brief(
-                    title=title, key=key, feel=feel, bpm=bpm, form=form, direction=direction
+                    title=title,
+                    key=key,
+                    feel=feel,
+                    bpm=bpm,
+                    form=form,
+                    direction=direction,
+                    earlier=earlier,
                 ),
             ),
         ),

@@ -114,9 +114,11 @@ def test_each_guitar_becomes_a_crunch_and_a_heavy_preset_and_each_bass_and_kit_o
         "GB Picked Rock Bass.adg",
         "GB SoCal Kit.adg",
         "GB Vintage Strat Heavy.adg",
+        "GB Vintage Strat Lead Clean.adg",
         "GB Vintage Strat Lead.adg",
         "GB Vintage Strat.adg",
         "GB Warm Electric Heavy.adg",
+        "GB Warm Electric Lead Fuzz.adg",
         "GB Warm Electric Lead.adg",
         "GB Warm Electric.adg",
     ]
@@ -125,7 +127,7 @@ def test_each_guitar_becomes_a_crunch_and_a_heavy_preset_and_each_bass_and_kit_o
     out = capsys.readouterr().out
     assert "double-click GB Vintage Strat." in out
     assert "double-click GB Warm Electric Heavy." in out
-    assert "double-click GB Vintage Strat Lead." in out
+    assert "double-click GB Vintage Strat Lead Clean." in out
     assert "double-click GB Picked Rock Bass." in out
     assert "double-click GB SoCal Kit." in out
     assert "palm_mute_below = 80" in out
@@ -180,6 +182,54 @@ def test_a_second_run_writes_the_same_bytes_and_leaves_nothing_stale(garageband:
     importer.main(["--user-library", str(garageband)])
 
     assert files_under(garageband) == first
+
+
+def test_a_second_run_touches_no_file_live_may_have_open(garageband: Path) -> None:
+    importer.main(["--user-library", str(garageband)])
+    sample = garageband / "Samples/GARAGEM/GB Vintage Strat/001 40.wav"
+    analysis = sample.with_name(sample.name + ".asd")
+    analysis.write_bytes(b"Live's own")
+    before = {p: (p.stat().st_ino, p.stat().st_mtime_ns) for p in garageband.rglob("*")}
+
+    importer.main(["--user-library", str(garageband)])
+
+    assert {p: (p.stat().st_ino, p.stat().st_mtime_ns) for p in garageband.rglob("*")} == before
+
+
+def test_a_sample_that_changed_loses_the_analysis_live_made_of_the_old_one(
+    garageband: Path,
+) -> None:
+    importer.main(["--user-library", str(garageband)])
+    sample = garageband / "Samples/GARAGEM/GB Vintage Strat/001 40.wav"
+    right = sample.read_bytes()
+    analysis = sample.with_name(sample.name + ".asd")
+    sample.write_bytes(b"an older cut")
+    analysis.write_bytes(b"of the older cut")
+
+    importer.main(["--user-library", str(garageband)])
+
+    assert sample.read_bytes() == right
+    assert not analysis.exists()
+
+
+@pytest.mark.parametrize(
+    ("name", "curve"),
+    [("GB Vintage Strat Lead Clean", "1"), ("GB Warm Electric Lead Fuzz", "6")],
+)
+def test_every_lead_rings_at_a_verses_velocity(garageband: Path, name: str, curve: str) -> None:
+    """A lead sings a verse at 66, where a rhythm preset plays a palm mute."""
+    importer.main(["--only", "guitar", "--user-library", str(garageband)])
+    folder = garageband / "Presets/Instruments/Instrument Rack/GARAGEM"
+    preset = ET.fromstring(gzip.decompress((folder / f"{name}.adg").read_bytes()))
+
+    lows = [
+        int(low.get("Value", "-1"))
+        for low in preset.findall(".//MultiSamplePart/VelocityRange/Min")
+    ]
+    drive = preset.find(".//Saturator/Type/Manual")
+    assert min(lows) == 1
+    assert not any("mute" in str(each.get("Value")) for each in preset.iter("Name"))
+    assert drive is not None and drive.get("Value") == curve
 
 
 def test_the_split_moves_the_palm_mute(

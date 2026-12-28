@@ -1,0 +1,169 @@
+summary = "modern and danceable: the bass sings, the drums are dry, the synth glows"
+reference = "Portugal. The Man, Tame Impala and Jungle"
+feels = ["straight16", "straight8"]
+scales = ["minor", "major"]
+bpm = [100, 122]
+
+# What the songwriter is told, with every question about a song in this style.
+direction = """
+Modern indie built from the floor up: people dance to it before they notice the words. The bass
+leads. It has the tune under the tune, a syncopated line with rests, octave jumps and slides
+between chords, and everybody else leaves it room. The drums are dry, close and steady, one good
+two-bar beat trusted for a whole section, with few crashes and short fills. The synth colours the
+air with soft chords that carry their sevenths, held in one section and pulsing on the offbeats in
+the next. The guitar is a guest: a thin line of single notes, a muted sixteenth figure, or
+nothing; never a wall of power chords, in the chorus either. The melody is short, smooth and easy
+to sing, and it comes back until it is a friend. The chorus lifts by adding a layer and opening
+the melody, not by getting louder.
+"""
+
+# How the band plays what nobody wrote for it (ADR-032): a dry closed hat, a guitar with holes in
+# it, no second guitar, and (ADR-034) the keys on the synth.
+[players]
+hat = "closed"
+guitar = "clipped"
+keys = "synth"
+sits_out = ["GT2"]
+
+[charts.minor]
+verse = [["1m7", "1m7", "4m7", "4m7"], ["1m7", "b7", "b6maj7", "b7"]]
+prechorus = [["b6maj7", "b6maj7", "5m7", "5m7"], ["4m7", "5m7", "b6maj7", "b7"]]
+chorus = [["b6maj7", "b7", "1m7", "b3"], ["4m7", "b7", "b3maj7", "b6maj7"]]
+bridge = [["b6maj7", "5m7", "4m7", "5m7"], ["4m7", "4m7", "b6maj7", "b7"]]
+solo = [["1m7", "1m7", "4m7", "4m7"]]
+
+[charts.major]
+verse = [["1maj7", "1maj7", "4maj7", "4maj7"], ["1", "6m7", "2m7", "4"]]
+prechorus = [["2m7", "2m7", "4maj7", "5"], ["6m7", "6m7", "4maj7", "5"]]
+chorus = [["4maj7", "5", "3m7", "6m7"], ["1", "5", "6m7", "4maj7"]]
+bridge = [["6m7", "3m7", "4maj7", "4m"], ["2m7", "3m7", "4maj7", "5"]]
+solo = [["1maj7", "1maj7", "4maj7", "4maj7"]]
+
+# No section for the guitar alone: this band opens on its beat.
+[[forms]]
+top = ["intro", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["break", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[forms]]
+top = ["break", "verse", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["bridge", "chorus"], ["solo", "chorus"]]
+end = ["chorus", "outro"]
+
+# ---------------------------------------------------------------------------- its facets
+# One for each of the bands behind it (ADR-034). Each `direction` stands in place of the one
+# above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "psych"
+summary = "a warm blur: a bass that sings, chords that float, one beat forever"
+reference = "Tame Impala"
+feels = ["straight16", "straight8"]
+scales = ["major", "minor"]
+bpm = [84, 118]
+direction = """
+One person alone in a room full of old synthesisers, making something enormous and lonely. The
+bass leads: a round, melodic, wandering line, high for a bass, that could be the song by itself.
+The drums are a loop with a human in it, a fat kick and a tight snare with busy little sixteenth
+kicks between them, repeating until it hypnotises, then dropping out whole and falling back in.
+The synth holds wide, slow chords with sevenths that change where the ear is not expecting it.
+The guitar is a colour, long single notes or none at all. The verse melody drifts, high and
+gentle, a little behind the beat, with long breaths. The chorus is the same dream seen from
+higher up: longer notes over richer chords. Let a section be only drums and bass, and let another
+grow for its whole length.
+"""
+
+[facets.charts.major]
+verse = [["1maj7", "3m7", "4maj7", "4m"], ["4maj7", "4maj7", "3m7", "6m7"]]
+prechorus = [["2m7", "3m7", "4maj7", "5"]]
+chorus = [["4maj7", "3m7", "2m7", "1maj7"], ["4maj7", "5", "6m7", "1maj7"]]
+bridge = [["b6maj7", "b6maj7", "b7", "b7"], ["4m", "4m", "1maj7", "1maj7"]]
+
+[facets.charts.minor]
+verse = [["1m7", "1m7", "b6maj7", "b6maj7"], ["1m7", "4", "1m7", "4"]]
+prechorus = [["4m7", "4m7", "b6maj7", "b7"]]
+chorus = [["b6maj7", "b3maj7", "b7", "1m7"], ["b3maj7", "b7", "4", "b6maj7"]]
+bridge = [["b2maj7", "b2maj7", "1m7", "1m7"], ["b6maj7", "5m7", "4m7", "4m7"]]
+
+[facets.players]
+hat = "closed"
+guitar = "ringing"
+keys = "synth"
+sits_out = ["GT2"]
+
+[[facets]]
+name = "dance"
+summary = "a disco with the lights low: kick on every beat and a tune that will not leave"
+reference = "Jungle"
+feels = ["straight16"]
+scales = ["minor"]
+bpm = [106, 124]
+direction = """
+Modern disco and soul, tight as a dance troupe. The kick is on every beat, slots 1, 5, 9 and 13,
+the snare is a clap on the backbeat and the hats run in light sixteenths; this hardly changes, and
+nobody wants it to. The bass leads: a short funky phrase of a bar or two with sixteenth pickups,
+octaves and exact silences, repeated so well that it becomes the hook. The guitar is one clipped
+high figure of two or three notes, or it is not there. The synth stabs short chords on the
+offbeats and holds them only in the chorus. The melody is a chant for several voices together, a
+few notes in a narrow range, one line said again and again with a small change the last time.
+Build by who is in and who is out: take the kick away for a few bars and give it back.
+"""
+
+[facets.charts.minor]
+verse = [["1m7", "1m7", "1m7", "1m7"], ["1m7", "1m7", "4m7", "4m7"]]
+prechorus = [["b6maj7", "b6maj7", "5m7", "5m7"]]
+chorus = [["4m7", "5m7", "1m7", "1m7"], ["b6maj7", "5m7", "1m7", "b7"]]
+bridge = [["b6maj7", "b6maj7", "4m7", "5m7"], ["4m7", "4m7", "5m7", "5m7"]]
+
+[facets.players]
+hat = "closed"
+ghosts = false
+guitar = "clipped"
+keys = "synth"
+sits_out = ["GT2"]
+
+[[facets.forms]]
+top = ["break", "verse", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["break", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "pop-soul"
+summary = "sixties soul in new sneakers: a strutting bass and a chorus for everybody"
+reference = "Portugal. The Man"
+feels = ["straight8", "shuffle"]
+scales = ["minor", "major"]
+bpm = [78, 116]
+direction = """
+A sixties soul single made this morning. The bass leads with a strut: a bouncing, walking figure
+of a few notes that is known by its second bar and never leaves. The drums are dry and simple,
+claps on the backbeat, room around every stroke. The guitar plays a small clean lick at the end
+of a line, or doubles the bass figure once, and otherwise keeps out. The synth is a small
+electric keyboard, short chords in the gaps of the singing. The verse melody is cool, half
+spoken, falsetto in spirit, sly about its rhythm. The chorus is as plain and catchy as a
+playground rhyme, one short line and its answer, everybody singing it. Stop the band for one beat
+before it lands. Short sections, no solos worth the name, and out before anybody is tired.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "4m7", "4m7"], ["1m", "b3", "4m7", "5m7"]]
+prechorus = [["4m7", "4m7", "57", "57"]]
+chorus = [["1m", "b3", "b7", "4"], ["b6", "b3", "b7", "1m"]]
+bridge = [["b6maj7", "b7", "1m", "1m"], ["4m7", "1m", "4m7", "57"]]
+
+[facets.charts.major]
+verse = [["1", "1", "6m7", "4"], ["1", "6m7", "2m7", "57"]]
+prechorus = [["2m7", "2m7", "57", "57"]]
+chorus = [["1", "3m7", "4", "5"], ["4", "1", "57", "1"]]
+bridge = [["6m7", "3m7", "4", "4m"], ["2m7", "57", "3m7", "6m7"]]
+
+[facets.players]
+hat = "closed"
+guitar = "clipped"
+keys = "synth"
+sits_out = ["GT2"]
+
+[[facets.forms]]
+top = ["break", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]

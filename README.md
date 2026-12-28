@@ -3,9 +3,9 @@
 **A rock band made of agents.** One of them is a language model, and it is the songwriter: it
 writes the songs before the show and is not in the room when they are played. Five are
 deterministic engines, and they are the players: a drummer, a bassist, two guitarists, an
-organist and a lead who sings the tune. The last one is a person, who chooses what stays in the
-setlist and conducts the band from a MIDI controller or a keyboard. They play section by
-section, live in Ableton Live, and on stage no network is needed.
+organist who doubles on synth, and a lead who sings the tune. The last one is a person, who
+chooses what stays in the setlist and conducts the band from a MIDI controller or a keyboard.
+They play section by section, live in Ableton Live, and on stage no network is needed.
 
 **This is V3: the band got a sound, and every style a band of its own.** V1 could play. V2
 could be asked for a song: say what kind, and the songwriter writes it; listen, and send the
@@ -15,16 +15,21 @@ the lead has a voice, and a style decides its own chords, its own form, the riff
 plays and who is on stage. A duo song has no organ and no second guitar; a southern one rides
 the cymbal from the chorus up.
 
+**Since V3, the bands have range.** No band worth stealing from writes one song forever. The
+Arctic Monkeys of the fast, nervous riff also made the slow one in the leather jacket, so a
+style now has *facets*: 21 of them across seven styles, each a different kind of song by the same
+band. The seventh style, `groove`, brought a synth and a bass that leads. And the songwriter now
+says what the song is about to do before it writes a note of it.
+
 ```
-> new desert "slow, and mean"
-5. Untitled 1: desert, F#m, straight8, 110 BPM. Change anything, then compose 5.
-> title 5 "Smoking and Driving"
-> compose 5
-to write Smoking and Driving: 8 call(s) to claude-opus-5-5, about $0.52 ... Type yes to go ahead.
+> new groove dance
+26. Untitled 7: groove/dance, C#m, straight16, 114 BPM. A disco with the lights low: kick on every beat and a tune that will not leave. Change anything, then compose 26.
+> title 26 "Momma said No"
+> compose 26
+to write Momma said No: 10 call(s) to claude-opus-5-5, about $0.66 ... Type yes to go ahead.
 > yes
-> listen 5
-> approve 5
-5. Smoking and Driving: approved. The show plays: Smoking and Driving.
+> listen 26
+> approve 26
 ```
 
 [![CI](https://github.com/fbattaglin/garagem-music/actions/workflows/ci.yml/badge.svg)](https://github.com/fbattaglin/garagem-music/actions/workflows/ci.yml)
@@ -54,12 +59,12 @@ Nobody in it does another's job, and that is the design.
 
 | Who | What they are | What they do |
 |---|---|---|
-| The songwriter | a frontier model (Claude Opus 5.5), offline | writes each song's guitar riff and its two melodies, then every section with them in hand, in the style it is told: chords, pushes ahead of the bar, a riff a note at a time |
+| The songwriter | a frontier model (Claude Opus 5.5), offline | has an idea first, in words: the hook, the surprise. Then the guitar riff and the two melodies, then every section with all of it in hand, in the style it is told, knowing what the show already has in that style |
 | The arranger | a deterministic engine | decides the form from the style's own: where the riff, the verse, the pre-chorus, the chorus, the break and the solo go, on the style's own chords, and how the song ends |
 | The drummer | a deterministic engine | grooves by feel, ghosts the snare between the backbeats, rides the cymbal at the climax, and fills down the toms into what comes next |
 | The bassist | a deterministic engine | holds the root on the low strings and walks when the tension rises |
 | The guitarists | two deterministic engines | power chords, palm-muted in a verse and hard-picked in a chorus, where a second, dirtier guitar doubles the first, panned apart |
-| The organist | a deterministic engine | rests in a verse and holds the chord under a chorus |
+| The organist | a deterministic engine | rests in a verse and holds the chord under a chorus; in a style that asks for it, moves to the synth |
 | The lead | a deterministic engine | sings a verse tune and a higher chorus tune on a lead guitar's voice, and takes the solo |
 | The producer | a thread | asks the songwriter ahead of time, and never makes the band wait for an answer |
 | The conductor | a person | cues the band on the next bar, shapes its energy, and keeps or vetoes what it hears |
@@ -89,15 +94,15 @@ never whether there is one.
   samples, rebuilt as Live presets by code, and the mix is written down in `session.toml`.
   Nothing is downloaded and nothing is installed.
 - **Plays in a style.** A style is a file the songwriter reads for what to write, and the
-  arranger and the players read for the chords, the form, the hat, the ghost notes and who
-  sits out.
+  arranger and the players read for the chords, the form, the hat, the ghost notes, organ or
+  synth, and who sits out. Each style has facets, the other kinds of song its band writes.
 - **Says whether it is ready.** One command checks Live, the Set, the controller and the
   setlist, and lists every problem at once, each with the step that fixes it.
 - **Measures itself.** Every decision, fallback, cue and write goes into a JSONL event log
   with its beat and its seed. Any performance can be audited and replayed.
 
 **Measured, not assumed** (`docs/architecture/phase-4-findings.md`,
-`phase-5-findings.md`, `phase-8-findings.md` to `phase-11-findings.md`):
+`phase-5-findings.md`, `phase-8-findings.md` to `phase-13-findings.md`):
 
 | | |
 |---|---|
@@ -109,8 +114,10 @@ never whether there is one.
 | The songwriter copying its prompt's example | the example's kick in 3 of 152 drum bars, down from 99 of 192 |
 | The guitar hard-picked in a chorus | 83.2% of a chorus's ringing notes, from 6.7% |
 | The bass told the riff is not its own | on beat 1 in 81% and 95% of bars, from 41% |
+| Choruses that open on the root, up high, on beat 1 | 0 of 17, from 19 of 24, once the songwriter had an idea first |
+| Songs written since styles got facets | 17 songs in 7 styles, 143 of 143 sections delivered |
 | Model output, recorded regression set | 29 of 29 sections conformant, none needing repair |
-| Test suite | 3,632 tests, network-free by construction, `mypy --strict` clean |
+| Test suite | 3,773 tests, network-free by construction, `mypy --strict` clean |
 
 **Heard, not assumed.** A musical change passes on a short listen, and the verdict is quoted
 as it was said ([ADR-019](docs/architecture/ADR-019-the-ear-is-the-instrument.md)). On the
@@ -119,7 +126,8 @@ mais arena"*. On the stage: *"Gostei muito das informacoes da tela. Foi pratico 
 On the first songs written in the studio: *"Tudo que compus e escutei até agora achei muito
 bom. Um salto comparado com V1."* On the sound: *"A banda soa estar tocando em um studio"*,
 and *"O lead finalmente ganhou uma voz e destaque."* On a song in a style with its own form:
-*"Até achei a música de teste a mais elaborada composta até agora."*
+*"Até achei a música de teste a mais elaborada composta até agora."* On two facets of one band:
+*"As musicas tem uma mesma personalidade mas tem estilos diferentes, assim como deve ser."*
 
 ## How it works
 
@@ -192,7 +200,7 @@ These are non-negotiable, and most are enforced by tests rather than by conventi
 | | |
 |---|---|
 | Python | 3.12, managed with [uv](https://docs.astral.sh/uv/) |
-| Ableton Live | 12 (Lite is enough: 5 or 6 of its 8 tracks and 8 scenes are used), with AbletonOSC |
+| Ableton Live | 12 (Lite is enough: 5 to 7 of its 8 tracks and 8 scenes are used), with AbletonOSC |
 | Operating system | macOS for performances, since Live and CoreMIDI run there. The test suite runs anywhere Python does. |
 | Sounds | GarageBand, opened once with its sounds downloaded: its guitars, basses and drum kits are rebuilt as Live presets ([ADR-029](docs/architecture/ADR-029-the-band-borrows-garagebands-library.md)) |
 | Optional | An Arturia MiniLab 3 to conduct, and an Anthropic API key to generate |
@@ -215,16 +223,18 @@ uv run python scripts/install_abletonosc.py    # installs the Remote Script
    Live.
 2. Open a Set with a MIDI track per role and an instrument on each, laid out as
    [`session.toml`](session.toml) describes: drums, bass, guitar, keys and lead, and optionally
-   a second guitar (ADR-028). `session.toml` names the instrument each track must carry, and
-   the bootstrap checks it by name. Per track it also records which notes that instrument
-   answers to, since a sampled kit lays its pieces out where its maker put them, and the mix.
-   The sounds are chosen by ear with `scripts/soundcheck.py`, which loops a verse, a bridge and
-   a chorus of the band while presets are swapped in Live. The guitars, the bass and the kit
-   are GarageBand's own, rebuilt for Lite by `scripts/import_garageband.py` (ADR-029). Nothing
-   is downloaded, but GarageBand must be installed and opened once. The import writes its
-   presets to User Library › Presets › Instruments › Instrument Rack › GARAGEM and prints which
-   goes on which track: *GB Vintage Strat* on GTR, *GB Warm Electric Heavy* on GTR 2, *GB
-   Vintage Strat Lead* on LEAD, *GB Picked Rock Bass* on BASS and *GB SoCal Kit* on DRUMS. A
+   a second guitar (ADR-028) and a synth (ADR-034). Without a SYNTH track, the songs that want
+   one play on the organ, and the check says so. `session.toml` names the instrument each track
+   must carry, and the bootstrap checks it by name. Per track it also records which notes that
+   instrument answers to, since a sampled kit lays its pieces out where its maker put them, and
+   the mix. The sounds are chosen by ear with `scripts/soundcheck.py`, which loops a verse, a
+   bridge and a chorus of the band while presets are swapped in Live. The guitars, the bass and
+   the kit are GarageBand's own, rebuilt for Lite by `scripts/import_garageband.py` (ADR-029).
+   Nothing is downloaded, but GarageBand must be installed and opened once. The import writes
+   its presets to User Library › Presets › Instruments › Instrument Rack › GARAGEM and prints
+   which goes on which track: *GB Vintage Strat* on GTR, *GB Warm Electric Heavy* on GTR 2, *GB
+   Vintage Strat Lead Clean* on LEAD, *GB Picked Rock Bass* on BASS and *GB SoCal Kit* on
+   DRUMS. The SYNTH is Live's own: Drift's *Gentle Sixty* with a Phaser-Flanger after it. A
    preset goes onto its track by clicking the track's name and double-clicking the preset,
    never by dragging.
 3. Validate the Set, and let the bootstrap repair what can be repaired safely: tempo, launch
@@ -289,7 +299,7 @@ GARAGEM · STUDIO   concert "show"   5 songs, 2 in the show (6:59)   spent $0.00
 
 | To decide | Typed |
 |---|---|
-| What kind of song | `new southern "slow build"`, then `style`, `key 5 D minor`, `tempo 5 126`, `feel`, `note`, `title` |
+| What kind of song | `new southern "slow build"` or `new riff-stops velvet`, then `facet 5 wide`, `style`, `key 5 D minor`, `tempo 5 126`, `feel`, `note`, `title` |
 | When the songwriter writes | `compose 5` or `compose all`; `redo 5` for the whole song, `redo 5 chorus "heavier"` for one kind of section |
 | Which songs play | `listen 5`, then `approve 5` or `reject 5` |
 | The concert | `move 5 1`, `drop 4` to set a song aside, `add 4`, `delete`, `undo`, `concert new "friday"` |
@@ -307,12 +317,34 @@ GARAGEM · STUDIO   concert "show"   5 songs, 2 in the show (6:59)   spent $0.00
   and keeps nothing of its own, so a concert can still be edited by hand.
 
 A style is a file in [`styles/`](styles/): what the band does in that kind of song, in words
-the songwriter is given, and the feels, scales and tempos a new song starts from. Six come
-with the band: `arena`, `desert`, `interlock`, `riff-stops`, `duo` and `southern`. Since
+the songwriter is given, and the feels, scales and tempos a new song starts from. Since
 Phase 11 ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) the rest of the band
-reads it too: its own chords in chart words (`b6`, `b7`, `1m`), its own forms, and
-`[players]`: the hat, the snare's ghost notes, the figure the guitarist falls back on, and who
-sits out. [`styles/README.md`](styles/README.md) has every field.
+reads it too: its own chords in chart words (`b6`, `b7`, `1m`, `4maj7`), its own forms, and
+`[players]`: the hat, the snare's ghost notes, the figure the guitarist falls back on, organ or
+synth, and who sits out.
+
+Seven styles come with the band, and each has facets
+([ADR-034](docs/architecture/ADR-034-the-faces-of-a-band.md)): the style as it was, `classic`,
+and three more.
+
+| Style | Thinks of | Facets, beside `classic` |
+|---|---|---|
+| `arena` | Foo Fighters | `anthem`, wide open and climbing · `sprint`, nearly punk · `slow-burn`, almost nobody, then everybody |
+| `desert` | Queens of the Stone Age | `robot`, one idea driven into a trance · `swagger`, sly and loose-hipped · `dusk`, slow, haunted, keys in the shadows |
+| `interlock` | The Strokes | `rush`, one riff pulling the song by the sleeve · `late-night`, a shrug with a broken heart in it · `neon`, eighties lights, on the synth |
+| `riff-stops` | Arctic Monkeys | `velvet`, a leather jacket at half speed · `noir`, surf guitars and a threat in the corner · `crooner`, a ballad under a chandelier |
+| `duo` | The White Stripes, The Black Keys | `stomp`, one riff, marched · `sprint`, two people falling down the stairs in tune · `juke`, blues with a dance floor |
+| `southern` | Kings of Leon | `garage`, scruffy and in a hurry · `wide`, a chorus big enough to stand in · `coastal`, windows down |
+| `groove` | Portugal. The Man, Tame Impala, Jungle | `psych`, a warm blur · `dance`, a disco with the lights low · `pop-soul`, sixties soul in new sneakers |
+
+- **Nobody has to choose.** `new arena` picks one of the facets the concert has least of, so a
+  band plays every kind of song it has before it plays one twice. `new arena anthem` names it.
+- **A facet says what kind of song, never which notes.** Those are the songwriter's, and so is
+  the idea: two or three sentences written before the music, printed by `sheet 26`.
+- **A manner may be borrowed; a riff may not.** The band is named to the songwriter with that
+  rule beside it.
+
+[`styles/README.md`](styles/README.md) has every field.
 
 ## Conducting from the MiniLab 3
 
@@ -386,7 +418,7 @@ src/garagem/
 ├── stage/       what a person runs: the studio, the ready check, the show screen, the show
 └── obs/         JSONL event log, metrics, performance report
 setlists/        concerts: what was asked (.toml) and what was written (.json)
-styles/          one file per style: what kind of song, in words and a palette
+styles/          one file per style: its kinds of song, in words, a palette, chords, forms, players
 scripts/         performance, probes, benchmarks, recording and listening tests
 tests/           unit · property · golden · regression · integration (live)
 config/          model catalogue and prices; per-session budget
@@ -415,7 +447,8 @@ evidence, or when a criterion is explicitly waived in an ADR with its threshold 
 | 7 | The arrangement: a solo section, relief in the form, an announced fill | Closed · 2026-10-10 · no deviation, no waiver |
 | 10 | The sound: a mix, guitars that hit harder, a kit that is played, a lead with a voice | Closed · 2026-11-12 · nothing installed · *"O lead finalmente ganhou uma voz e destaque"* ([ADR-031](docs/architecture/ADR-031-the-sound.md)) |
 | 11 | Songs with an identity: a style's own chords, its own form, a guitar line, its own players | **V3 · 2026-11-21** · closed, each stage heard: *"O estilo duo também me parece como deve ser"* ([ADR-032](docs/architecture/ADR-032-songs-with-an-identity.md)) |
-| 12 | How much of what is heard is the songwriter's, and how much is a rule | Open · 2026-12-05 · the songwriter's fills (*"parecem mais naturais de uma rock band"*) and crashes (*"gostei da agressividade"*) lifted for good; the bass's length is a song's choice (`bass N held`), heard on two songs; the critique cycle is next ([ADR-033](docs/architecture/ADR-033-whose-is-it.md)) |
+| 12 | How much of what is heard is the songwriter's, and how much is a rule | Open · 2026-12-06 · the songwriter's fills (*"parecem mais naturais de uma rock band"*) and crashes (*"gostei da agressividade"*) lifted for good; the bass's length is a song's choice (`bass N held`), heard on two songs; the producer's round (`critique N`) is built and waits for its trial on three songs ([ADR-033](docs/architecture/ADR-033-whose-is-it.md)) |
+| 13 | The faces of a band: facets in every style, an idea before the notes, `groove` and a synth | Closed · 2026-12-23 · *"uma mesma personalidade mas tem estilos diferentes, assim como deve ser"* · whether `groove` recalls its bands is unanswered ([ADR-034](docs/architecture/ADR-034-the-faces-of-a-band.md)) |
 | 9 | The studio: a second screen, where the show is prepared | **V2 · 2026-11-11** · used and heard: *"Um salto comparado com V1"* · two criteria open ([ADR-030](docs/architecture/ADR-030-the-studio.md)) |
 | 8 | The MVP: modern rock parts and sound, a melody, and a stage you can run | **V1 · 2026-11-11** · not gated: the whole setlist in one run is carried forward ([ADR-028](docs/architecture/ADR-028-the-mvp-stage.md), [ADR-029](docs/architecture/ADR-029-the-band-borrows-garagebands-library.md)) |
 
@@ -464,9 +497,22 @@ through. Rules written for the floor and for the old live model still sit on eve
 section: a fill forced into its last bar, a crash forced onto its first downbeat. In Phase 11
 three bugs were a rule overwriting the songwriter: a fill over a stop it wrote, a repair that
 undid a chord it pushed early, and a live-era rule that left a fast song with nothing
-composed. Phase 12 measures how much of what is heard is the songwriter's, turns those rules
-off one at a time in songs already composed, and keeps each only if the song is worse
-without it. The floor itself stays as it is.
+composed. Phase 12 measured how much of what is heard is the songwriter's and turned those rules
+off one at a time in songs already composed. The fills and the crashes went back to the
+songwriter for good, and how long the bass rings is now each song's own choice. The floor itself
+stays as it is.
+
+**Then the songwriter turned out to have a habit.** In 24 songs across six styles, 19 choruses
+opened on the same note in the same place, and all 24 riffs began on the root. The model was not
+short of ideas; the prompt had two examples with one outline, and rules that asked for it. Phase
+13 gave it examples that open nowhere alike, a look at what the show already has, and a line to
+say what the song is before writing it. None of the 17 songs since opens its chorus that way. 13
+of them now start the chorus off the downbeat, which may be the next habit, and is written down
+as one.
+
+**What is open.** The producer's round, built and not yet tried on a song that matters; whether
+`groove` recalls the bands behind it; a synth that can play a line and not only chords; and
+from V1, still, the whole setlist in one run.
 
 The current phase and its evidence are tracked in
 [`docs/architecture/STATUS.md`](docs/architecture/STATUS.md).
@@ -477,7 +523,7 @@ The current phase and its evidence are tracked in
   principles and roadmap
 - [`docs/architecture/README.md`](docs/architecture/README.md): an index of every
   Architecture Decision Record
-- `phase-0-findings.md` … `phase-11-findings.md`: what the measurements and integrations
+- `phase-0-findings.md` … `phase-13-findings.md`: what the measurements and integrations
   actually showed, as opposed to what the baseline assumed
 - [`CLAUDE.md`](CLAUDE.md): working conventions for AI-assisted development in this
   repository

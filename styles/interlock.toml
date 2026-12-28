@@ -22,3 +22,98 @@ lifts by the melody climbing, not by the band getting louder.
 hat = "closed"
 ghosts = false
 guitar = "clipped"
+
+# ---------------------------------------------------------------------------- its facets
+# The other kinds of song this band writes (ADR-034). Each `direction` stands in place of the
+# one above, and what a facet leaves out is the style's own.
+
+[[facets]]
+name = "rush"
+summary = "minor and insistent, one riff pulling the whole song by the sleeve"
+feels = ["straight8"]
+scales = ["minor"]
+bpm = [150, 166]
+direction = """
+The wiry band when something is wrong: minor, tense, urgent, and still perfectly neat. A
+single-note guitar line opens the song and never really leaves; it is the kind of riff a
+listener hums before the words. Bass and drums run underneath in tight eighths that do not
+flinch. In the verse the voice is bored and close, on few notes, over a band that is not
+bored at all. The chorus breaks out by the melody straining at the top of its range while
+the machine underneath stays exactly the same size. The second guitar idea arrives in the
+solo, which is a composed tune and could be sung. Nothing is wasted and nothing rings on.
+"""
+
+[facets.charts.minor]
+verse = [["1m", "1m", "4m", "4m"], ["1m", "b3", "b7", "4"]]
+chorus = [["b6", "b7", "5m", "1m"], ["4m", "b7", "b3", "b6"]]
+bridge = [["b6", "b6", "b3", "b7"], ["4m", "5m", "b6", "b7"]]
+solo = [["1m", "4m", "b7", "b3"], ["b6", "b3", "4m", "5"]]
+
+[[facets.forms]]
+top = ["riff", "verse", "chorus"]
+rounds = [["riff", "verse", "chorus"], ["solo", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]
+
+[[facets]]
+name = "late-night"
+summary = "mid-tempo and half asleep, a shrug with a broken heart in it"
+feels = ["straight8", "shuffle"]
+scales = ["major"]
+bpm = [100, 120]
+direction = """
+The last song before the lights come on. Mid-tempo, soulful in a careless way, everybody a
+little behind the beat and nobody trying to impress. The guitars trade small, clean figures,
+two or three notes each, that only make a chord when heard together. The bass is warm and
+walks. The drums could be a beatbox in the corner: simple, soft, no crash unless it is meant.
+The harmony is sweeter than this band usually allows, with a minor chord where a major one
+was expected. The melody drawls: long phrases that start late, trail off, and hide the hook
+in the middle of the line instead of at its start. The chorus barely gets louder; it gets
+sadder, or kinder.
+"""
+
+[facets.charts.major]
+verse = [["1", "3m", "4", "4m"], ["1maj7", "6m", "2m", "5"]]
+chorus = [["4", "4m", "1", "6m"], ["2m", "5", "1", "17"]]
+bridge = [["6m", "3m", "4", "5"], ["4", "3m", "2m", "5"]]
+
+[[facets.forms]]
+top = ["intro", "verse", "verse", "chorus"]
+rounds = [["verse", "chorus"], ["solo", "chorus"], ["bridge", "verse", "chorus"]]
+end = ["chorus", "outro"]
+
+[[facets]]
+name = "neon"
+summary = "eighties lights: pulsing keys, sixteenths, and a melody that aches"
+feels = ["straight16", "straight8"]
+scales = ["major", "minor"]
+bpm = [112, 136]
+direction = """
+The same gears, lit in neon. The keys are at the front for once: a short pulsing figure or a
+little arpeggio in steady notes that the whole song hangs from, not a held chord in the
+background. The guitars answer it in tiny muted stabs and thin high lines, in the holes. The
+bass plays octaves and slips between them. The drums are dry and even as a drum machine, with
+no swing and no fills worth the name. The verse melody is conversational and jumps where it
+should step; the chorus floats above the pulse on long notes, bittersweet, happy music with
+sad chords. Let the parts enter one at a time and leave the same way.
+"""
+
+[facets.charts.major]
+verse = [["1", "6m", "3m", "4"], ["4", "5", "3m", "6m"]]
+chorus = [["4", "5", "6m", "3m"], ["2m", "5", "3m", "6m"]]
+bridge = [["4m", "1", "4m", "5"], ["6m", "4", "2m", "5"]]
+
+[facets.charts.minor]
+verse = [["1m", "b6", "b3", "b7"], ["1m", "5m", "4m", "b7"]]
+chorus = [["b6", "b7", "5m", "1m"], ["4m", "b7", "b3", "b6"]]
+bridge = [["b6", "5m", "4m", "b7"], ["b3", "b7", "4", "4"]]
+
+[facets.players]
+hat = "closed"
+ghosts = false
+guitar = "clipped"
+keys = "synth"
+
+[[facets.forms]]
+top = ["intro", "verse", "prechorus", "chorus"]
+rounds = [["verse", "prechorus", "chorus"], ["solo", "chorus"], ["bridge", "chorus"]]
+end = ["break", "chorus", "outro"]

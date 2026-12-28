@@ -35,6 +35,7 @@ from garagem.daw import (
     OscSettings,
     apply_session,
     diff_session,
+    in_the_way,
     load_session,
     observe,
     render_divergences,
@@ -103,7 +104,7 @@ def main() -> int:
         sys.stderr.write(render_divergences(left))
         if not args.apply and any(divergence.fixable for divergence in left):
             sys.stderr.write("Re-run with --apply to fix the lines marked `fix:`.\n")
-        return 1
+        return 1 if in_the_way(left) else 0
     finally:
         daw.close()
 

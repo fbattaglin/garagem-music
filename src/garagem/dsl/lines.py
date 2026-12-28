@@ -26,7 +26,7 @@ from __future__ import annotations
 import re
 from typing import Final, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from garagem.domain import (
     ATTACK,
@@ -141,7 +141,8 @@ class BassLine(BaseModel):
 
     model_config = FROZEN
 
-    degree: int = Field(ge=1, le=7)
+    # As high as the map goes: a bar whose first note is the octave is on degree 8.
+    degree: int = Field(ge=1, le=TOP_DEGREE)
     octave: int = Field(ge=0, le=8)
     rhythm: Grid
     # 0-indexed here; the wire says 1.
@@ -368,7 +369,21 @@ def check_chd(chart: Chart, asked: Section) -> tuple[Violation, ...]:
 
 
 def parse_bar_line(line: str) -> BarLine:
-    """One `DRM`, `BAS`, `GTR`, `KEY` or `LED` line into its typed form."""
+    """One `DRM`, `BAS`, `GTR`, `KEY` or `LED` line into its typed form.
+
+    A number the line's own model will not hold (`oct=9`) is a refused line like any other.
+    Let out as pydantic's error it passed every caller that catches a `LineError`, and one
+    bass bar ended a studio session with a song half paid for (`phase-13-findings.md` §5).
+    """
+    try:
+        return _parsed(line)
+    except ValidationError as error:
+        first = error.errors()[0]
+        field = ".".join(str(part) for part in first["loc"]) or "line"
+        raise LineError(f"{tag_of(line)}: {field}: {first['msg']}, in {line!r}") from error
+
+
+def _parsed(line: str) -> BarLine:
     parts = line.split()
     if not parts:
         raise LineError("an empty line is not a bar line")
@@ -449,8 +464,12 @@ def _bass(parts: list[str], line: str) -> BassLine:
             pushes=pushes,
         )
 
+    degree = _integer(fields, "deg", line)
+    if not 1 <= degree <= DEGREES:
+        # GARAGEM/0.1's own bound, kept: only the map climbs past the octave.
+        raise LineError(f"BAS: deg={degree} is outside 1..{DEGREES}, in {line!r}")
     return BassLine(
-        degree=_integer(fields, "deg", line),
+        degree=degree,
         octave=octave,
         rhythm=_grid(_required(fields, "rhy", line), line),
         ghosts=ghosts,

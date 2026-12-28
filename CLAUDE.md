@@ -19,8 +19,9 @@ written to a file is in English.
   surfaces, the show's setlist. Every
   failure at once, each with its fix. `--fix` sets what the bootstrap would; nothing otherwise.
 - `uv run garagem studio` — the screen that prepares the show (ADR-030): what kind of song
-  (`new <style>`, `style`, `key`, `tempo`, `note`), when the songwriter writes (`compose`,
-  `redo N chorus "heavier"`, each waiting for `yes`), which songs play (`listen`, `approve`,
+  (`new <style> [facet]`, `facet`, `style`, `key`, `tempo`, `note`), when the songwriter writes
+  (`compose`, `redo N chorus "heavier"`, each waiting for `yes`; it writes an idea of the song
+  before its notes, and `sheet N` prints it, ADR-034), which songs play (`listen`, `approve`,
   `reject`) and in what order (`move`, `drop`). Its fills and crashes are played as the
   songwriter wrote them (ADR-033); `listen N held bass` holds each bass note until the next one,
   and `bass N held` keeps it so for that song in the show. `critique N` has a producer read
@@ -45,6 +46,7 @@ written to a file is in English.
   volume, pan and sends as lines to paste into `session.toml`.
 - `uv run python scripts/soundcheck.py` — loops a verse, a bridge and a chorus of the band so
   its sounds can be chosen by ear while presets are swapped in Live (ADR-028). `--only ROLE`,
+  `--synth` (the keys on the SYNTH track, ADR-034),
   `--pocket off`. Writes the first three scenes before playing; never changes `session.toml`.
 - `uv run python scripts/import_garageband.py` — rebuilds GarageBand's guitars, basses and Drum
   Kit Designer kits as Live 12 Lite presets in the User Library (ADR-029). Reads Apple's files,
@@ -52,7 +54,8 @@ written to a file is in English.
   `--dry-run` shows the zones; `--palm-mute-below` must match `session.toml`. `--hard-from` is
   where the guitar's hard pick begins (ADR-031); a test holds it where the band writes a chorus.
   The bass and the kit come with a Compressor and a Saturator; each guitar also comes as a
-  lead, with no palm mute. A rebuilt preset must be loaded
+  lead, with no palm mute, the Strat as a clean lead too and the Warm Electric as a fuzz. It
+  writes only what changed. A rebuilt preset must be loaded
   onto its track again: click the track's name, double-click the preset. Never drag.
 - `uv run python scripts/probe_live.py` — walks every AbletonOSC address the adapter uses
   and reports what came back. Read-only; the cheapest place to find a wrong constant.
@@ -117,7 +120,9 @@ Run `ruff` and `mypy` before any commit.
 - `styles/` — one file per style: the direction the songwriter is given, and a palette, and
   (ADR-032) the style's own chords, in chart words: `b6`, `b7`, `1m`, and its own form:
   `[[forms]]`, which may use `riff`, `prechorus` and `break`, and its players: `[players]`,
-  the hat, the ghost notes, the floor guitar's figure and who sits out
+  the hat, the ghost notes, the floor guitar's figure, organ or synth, and who sits out; and
+  (ADR-034) its `[[facets]]`: the other kinds of song its band writes, each with a direction of
+  its own. A facet says what kind of song, never which notes
 - `src/garagem/obs/` — JSONL event log, metrics, latency rig, TUI
 - `src/garagem/stage/` — the application layer a person runs: roles to tracks, (ADR-028) the
   ready check, the show screen and the show, and (ADR-030) the studio. The only package that wires the others

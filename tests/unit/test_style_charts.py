@@ -53,13 +53,17 @@ def style(**changes: object) -> Style:
         ("b3", Chord(root=7, quality=Quality.MAJOR)),
         ("6m", Chord(root=1, quality=Quality.MINOR)),
         ("4", Chord(root=9, quality=Quality.MAJOR)),
+        ("1m7", Chord(root=4, quality=Quality.MIN7)),
+        ("4maj7", Chord(root=9, quality=Quality.MAJ7)),
+        ("57", Chord(root=11, quality=Quality.DOM7)),
+        ("b77", Chord(root=2, quality=Quality.DOM7)),
     ],
 )
 def test_a_chart_word_is_the_same_chord_whatever_the_songs_scale(name: str, chord: Chord) -> None:
     assert chord_named(E, name) == chord
 
 
-@pytest.mark.parametrize("name", ["", "8", "0", "#4", "bb7", "7b", "IV", "4M"])
+@pytest.mark.parametrize("name", ["", "8", "0", "#4", "bb7", "7b", "IV", "4M", "17m", "1m9"])
 def test_a_word_that_names_no_chord_says_how_one_is_written(name: str) -> None:
     with pytest.raises(TheoryError, match="b7 or 6m"):
         chord_named(E, name)

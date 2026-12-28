@@ -354,3 +354,15 @@ def test_garagem_commands_prints_the_cheat_sheet(capsys: pytest.CaptureFixture[s
     assert cli.main(["commands", "--commands", str(COMMANDS), "--controller", str(CONTROLLER)]) == 0
     sheet = capsys.readouterr().out
     assert "solo" in sheet and "(pad 5)" in sheet
+
+
+def test_a_set_without_the_synth_is_ready_with_a_warning() -> None:
+    tracks = [track for track in load_session(SESSION).tracks if not track.optional]
+    daw = matching_daw(
+        track_names=[track.name for track in tracks],
+        device_names=[(track.instrument,) for track in tracks],
+    )
+    findings = check(probes(daw))
+    assert kinds(findings) == {"set_missing_optional_track"}
+    assert ready(findings)
+    assert every_problem_says_what_to_do(findings)

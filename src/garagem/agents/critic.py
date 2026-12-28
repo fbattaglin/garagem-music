@@ -159,6 +159,8 @@ def critic_message(song: Song, planned: Planned) -> str:
         "Sections not shown below are the band's own and are not yours to note.",
         "",
     ]
+    if song.idea:
+        lines += [f"The song's idea, in the songwriter's words: {song.idea}", ""]
     if song.theme:
         lines += [
             "The song's material: the riff first, then two bars of the verse melody and two "
